@@ -1,0 +1,285 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "memo",
+ "name": "Internal Memo",
+ "language": "en",
+ "format": "docx",
+ "header": {
+  "title": "Memo",
+  "subtitle": "{{memo_number}}",
+  "details": [
+   "{{date}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "sender_information",
+   "title": "Sender Information",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "From",
+     "value": "{{from}}"
+    },
+    {
+     "label": "Department",
+     "value": "{{from_department}}"
+    },
+    {
+     "label": "Position",
+     "value": "{{from_position}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "recipient_information",
+   "title": "Recipient Information",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "To",
+     "value": "{{to}}"
+    },
+    {
+     "label": "Department",
+     "value": "{{to_department}}"
+    },
+    {
+     "label": "Position",
+     "value": "{{to_position}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "subject",
+   "title": "Subject",
+   "kind": "text",
+   "paragraphs": [
+    "{{subject}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "body",
+   "title": "Body",
+   "kind": "text",
+   "paragraphs": [
+    "{{body}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "Item",
+     "Description"
+    ],
+    "rows": [
+     [
+      "{{item}}",
+      "{{description}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "actions_required",
+   "title": "Actions Required",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{actions}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "actions",
+   "charts": []
+  },
+  {
+   "id": "attachments",
+   "title": "Attachments",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{attachments}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "attachments",
+   "charts": []
+  },
+  {
+   "id": "signature",
+   "title": "Signature",
+   "kind": "signature",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [
+    "{{from}}, {{from_position}}",
+    "{{cc}}, {{cc_position}}"
+   ],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Georgia",
+  "heading_font": "Cambria",
+  "body_size": 11.5,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.35,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "left",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": true,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F5F7FA"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.24,
+  "margin_bottom": 2.24,
+  "margin_left": 2.54,
+  "margin_right": 2.54,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "memo",
+ "fill": null,
+ "hints": {
+  "body": "write: the message: what, why, and what readers must do; only facts given",
+  "actions": "list specific actions required from the recipient",
+  "attachments": "list any documents attached to the memo"
+ }
+}

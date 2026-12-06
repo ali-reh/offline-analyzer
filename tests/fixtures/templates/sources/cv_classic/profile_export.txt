@@ -1,0 +1,10 @@
+PROFILE EXPORT
+
+Name: Omar Saleh
+Location: Tripoli, Lebanon
+Phone: +961 70 555 018
+Email: omar.saleh@example.org
+Date of birth: 12 March 2001
+Headline: Junior accountant looking for a first full-time role in audit.
+Skills: Excel, QuickBooks, financial reporting, payroll
+Languages: Arabic (native), English (fluent), French (basic)

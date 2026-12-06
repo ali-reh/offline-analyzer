@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Refactor Plan</title>
+<style>
+:root {
+  --bg: #f6f6f7; --canvas: #ffffff; --panel: #fafafb; --sunken: #f1f1f3; --desk: #eceef1;
+  --line: #e6e6e9; --line-strong: #d6d6db;
+  --text: #18181b; --text-2: #52525b; --text-3: #8a8a93;
+  --accent: #4f46e5; --accent-hover: #4338ca; --accent-soft: #eef0ff; --accent-text: #ffffff;
+  --ok: #15803d; --ok-soft: #e9f8ee; --warn: #b45309; --warn-soft: #fff7e6;
+  --paper: #ffffff; --paper-text: #1f2328; --paper-line: #dfe3e8; --blank: #fff3c4; --blank-text: #7a5a00; --fill: #e6f6ea;
+  --shadow-lg: 0 18px 50px rgba(17, 17, 26, 0.12), 0 2px 8px rgba(17, 17, 26, 0.06);
+  --shadow-sm: 0 1px 2px rgba(17, 17, 26, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09090b; --canvas: #111113; --panel: #151518; --sunken: #1c1c20; --desk: #0b0b0d;
+    --line: #26262b; --line-strong: #34343a;
+    --text: #ececef; --text-2: #a1a1aa; --text-3: #71717a;
+    --accent: #8b8cf8; --accent-hover: #a5a6fb; --accent-soft: rgba(139, 140, 248, 0.14); --accent-text: #0b0b10;
+    --ok: #4ade80; --ok-soft: rgba(74, 222, 128, 0.12); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.12);
+    --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #09090b; --canvas: #111113; --panel: #151518; --sunken: #1c1c20; --desk: #0b0b0d;
+  --line: #26262b; --line-strong: #34343a;
+  --text: #ececef; --text-2: #a1a1aa; --text-3: #71717a;
+  --accent: #8b8cf8; --accent-hover: #a5a6fb; --accent-soft: rgba(139, 140, 248, 0.14); --accent-text: #0b0b10;
+  --ok: #4ade80; --ok-soft: rgba(74, 222, 128, 0.12); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.12);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+a { color: var(--accent); }
+.wrap { max-width: 1260px; margin: 0 auto; padding: 32px 16px 72px; }
+.top { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+h1 { font-size: 1.75rem; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; }
+.lead { color: var(--text-2); margin: 0; max-width: 68ch; }
+.theme { margin-left: auto; display: inline-flex; background: var(--sunken); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.theme button { border: none; background: none; color: var(--text-2); padding: 5px 12px; border-radius: 7px; font-size: 0.85rem; cursor: pointer; }
+.theme button.on { background: var(--canvas); color: var(--text); box-shadow: var(--shadow-sm); }
+.points { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 24px 0 28px; }
+.point { display: flex; gap: 12px; align-items: flex-start; }
+.point .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.point b { display: block; font-weight: 600; }
+.point span { color: var(--text-2); font-size: 0.9rem; }
+.note { color: var(--text-3); font-size: 0.85rem; margin: 0 0 10px; }
+svg.i { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.i.lg { width: 18px; height: 18px; }
+
+/* ---------- the app window ---------- */
+.app { background: var(--canvas); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-lg);
+  height: 700px; display: flex; flex-direction: column; overflow: hidden; position: relative; font-size: 14px; }
+.chrome { height: 34px; display: flex; align-items: center; padding: 0 14px; font-size: 12px; color: var(--text-3); border-bottom: 1px solid var(--line); }
+.chrome .win { margin-left: auto; display: flex; gap: 18px; }
+.topbar { height: 52px; display: flex; align-items: center; gap: 2px; padding: 0 12px; border-bottom: 1px solid var(--line); position: relative; z-index: 10; }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; margin-right: 12px; }
+.menu { position: relative; }
+.menu > button { height: 32px; padding: 0 11px; border: none; background: none; border-radius: 8px; color: var(--text-2); font-weight: 500; cursor: default; position: relative; }
+.menu > button:hover, .menu.open > button { background: var(--sunken); color: var(--text); }
+.menu.current > button { color: var(--text); }
+.menu.current > button::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: -11px; height: 2px; border-radius: 2px; background: var(--accent); }
+.drop { position: absolute; top: calc(100% + 8px); left: 0; width: 330px; background: var(--canvas); border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: var(--shadow-lg); padding: 6px; display: none; }
+.menu.open .drop { display: block; animation: pop 0.12s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.item { display: grid; grid-template-columns: 32px 1fr auto; column-gap: 10px; align-items: center; width: 100%; text-align: left;
+  border: none; background: none; border-radius: 8px; padding: 7px 8px; cursor: default; }
+.item .ic { grid-row: span 2; width: 32px; height: 32px; border-radius: 8px; background: var(--sunken); color: var(--text-2); display: grid; place-items: center; }
+.item .t { font-weight: 500; color: var(--text); }
+.item .d { grid-column: 2 / 4; color: var(--text-3); font-size: 12.5px; line-height: 1.35; }
+.item:hover, .item:focus, .item.sel { background: var(--sunken); outline: none; }
+.item:hover .ic, .item:focus .ic, .item.sel .ic { background: var(--accent-soft); color: var(--accent); }
+kbd { font: 11px/1 "Segoe UI", system-ui, sans-serif; color: var(--text-3); background: var(--canvas); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 3px 5px; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 1px 8px; }
+.sep { height: 1px; background: var(--line); margin: 6px 8px; }
+.tools { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.search { display: flex; align-items: center; gap: 8px; width: 270px; height: 34px; padding: 0 8px 0 11px; border-radius: 9px; border: 1px solid var(--line);
+  background: var(--panel); color: var(--text-3); cursor: text; margin-right: 6px; }
+.search span { flex: 1; text-align: left; }
+.ibtn { height: 34px; min-width: 34px; padding: 0 9px; border-radius: 9px; border: none; background: none; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; cursor: default; position: relative; }
+.ibtn:hover { background: var(--sunken); color: var(--text); }
+.ibtn .count { font-size: 12px; }
+.ibtn .amber { position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--canvas); }
+.main { flex: 1; min-height: 0; display: flex; background: var(--canvas); }
+.view { flex: 1; min-height: 0; display: none; }
+.view.on { display: flex; }
+
+/* chat */
+.chat { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.scrollbox { flex: 1; overflow-y: auto; }
+.column { max-width: 760px; margin: 0 auto; padding: 28px 24px 12px; display: flex; flex-direction: column; gap: 18px; }
+.hello { text-align: center; padding: 48px 0 8px; }
+.hello .logo { margin: 0 auto 14px; width: 40px; height: 40px; border-radius: 12px; }
+.hello h3 { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; }
+.hello p { color: var(--text-2); margin: 0; }
+.hello p a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.starts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
+.start { display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--canvas); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.start:hover { border-color: var(--line-strong); background: var(--panel); }
+.start .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--sunken); color: var(--text-2); display: grid; place-items: center; flex: none; }
+.start:hover .ic { background: var(--accent-soft); color: var(--accent); }
+.start b { display: block; font-weight: 600; }
+.start span { color: var(--text-3); font-size: 13px; }
+.u { align-self: flex-end; max-width: 80%; background: var(--sunken); padding: 9px 14px; border-radius: 16px 16px 4px 16px; }
+.a { display: flex; gap: 12px; align-items: flex-start; }
+.a .av { width: 26px; height: 26px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; margin-top: 1px; }
+.a .body { flex: 1; min-width: 0; }
+.cite { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12.5px; color: var(--text-2); background: var(--sunken); border-radius: 7px; padding: 3px 9px; }
+.composer { padding: 10px 24px 18px; }
+.box { max-width: 760px; margin: 0 auto; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--canvas); box-shadow: var(--shadow-sm); padding: 10px 10px 8px 14px; }
+.box:focus-within { border-color: var(--accent); }
+.box input { width: 100%; border: none; outline: none; background: none; color: var(--text); font: inherit; font-size: 14.5px; padding: 4px 0 10px; }
+.box input::placeholder { color: var(--text-3); }
+.box .row { display: flex; align-items: center; gap: 6px; }
+.scope { height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--text-2); font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; cursor: default; }
+.send { margin-left: auto; width: 32px; height: 32px; border-radius: 10px; border: none; background: var(--accent); color: var(--accent-text); display: grid; place-items: center; cursor: pointer; }
+.send:hover { background: var(--accent-hover); }
+.under { text-align: center; color: var(--text-3); font-size: 12px; margin-top: 8px; }
+
+/* action cards */
+.card { border: 1px solid var(--line); border-radius: 14px; background: var(--canvas); overflow: hidden; }
+.card .head { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px 6px; }
+.card .head .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.card .head b { display: block; font-weight: 600; }
+.card .head span { color: var(--text-3); font-size: 13px; }
+.card ul { list-style: none; margin: 4px 0 0; padding: 0 16px 0 62px; color: var(--text-2); font-size: 13.5px; }
+.card li { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
+.card li svg { margin-top: 3px; color: var(--text-3); }
+.card table { width: calc(100% - 78px); margin: 6px 16px 0 62px; border-collapse: collapse; font-size: 13px; }
+.card td { padding: 6px 0; border-bottom: 1px solid var(--line); color: var(--text-2); }
+.card td:last-child { color: var(--text); text-align: right; }
+.card .foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 16px 14px 62px; }
+.btn { height: 32px; padding: 0 13px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--canvas); color: var(--text); font-weight: 500; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { background: var(--sunken); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.quiet { border-color: transparent; background: none; color: var(--text-2); }
+.btn.quiet:hover { background: var(--sunken); color: var(--text); }
+.seg { display: inline-flex; background: var(--sunken); border-radius: 9px; padding: 3px; margin: 6px 16px 0 62px; }
+.seg button { border: none; background: none; color: var(--text-2); padding: 4px 11px; border-radius: 7px; font-size: 13px; cursor: pointer; }
+.seg button.on { background: var(--canvas); color: var(--text); box-shadow: var(--shadow-sm); }
+.progress { flex: 1; min-width: 200px; }
+.progress .track { height: 6px; border-radius: 999px; background: var(--sunken); overflow: hidden; }
+.progress .track i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width 0.3s; }
+.progress small { color: var(--text-3); font-size: 12.5px; }
+.state { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 3px 10px; }
+.state.ok { color: var(--ok); background: var(--ok-soft); }
+.state.off { color: var(--text-3); background: var(--sunken); }
+
+/* chat + live document */
+.split { flex: 1; display: grid; grid-template-columns: minmax(320px, 400px) 1fr; min-width: 0; }
+.side { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line); background: var(--panel); }
+.side .column { padding: 18px 16px 8px; gap: 14px; }
+.side .composer { padding: 8px 12px 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.chip { height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--canvas); color: var(--text-2); font-size: 12.5px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.use { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.qnum { font-size: 12px; color: var(--text-3); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.work { display: flex; flex-direction: column; min-width: 0; background: var(--desk); }
+.workbar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--canvas); flex-wrap: wrap; }
+.workbar .title b { display: block; font-weight: 600; }
+.workbar .title span { color: var(--text-3); font-size: 12.5px; }
+.spacer { flex: 1; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.step { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-3); font-size: 13px; background: var(--canvas); }
+.step i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11.5px; font-weight: 700; background: var(--sunken); color: var(--text-3); }
+.step.now { border-color: var(--accent); color: var(--text); font-weight: 600; }
+.step.now i { background: var(--accent); color: var(--accent-text); }
+.step.done i { background: var(--ok-soft); color: var(--ok); }
+.stepline { width: 12px; height: 1px; background: var(--line-strong); }
+.tabs { display: inline-flex; background: var(--sunken); border-radius: 9px; padding: 3px; }
+.tabs button { border: none; background: none; color: var(--text-2); padding: 4px 11px; border-radius: 7px; font-size: 13px; }
+.tabs button.on { background: var(--canvas); color: var(--text); box-shadow: var(--shadow-sm); }
+.desk { flex: 1; overflow-y: auto; padding: 24px; }
+.page { --head: #1f3864; background: var(--paper); color: var(--paper-text); max-width: 620px; margin: 0 auto; padding: 44px 52px; border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 8px 30px rgba(0, 0, 0, 0.08); font: 13.5px/1.6 Georgia, "Times New Roman", serif; }
+.page h4 { color: var(--head); font-size: 22px; text-align: center; margin: 0 0 18px; }
+.page h5 { color: var(--head); font-size: 15px; margin: 18px 0 6px; }
+.page p { margin: 4px 0; }
+.page table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 12.5px; }
+.page th, .page td { border: 1px solid var(--paper-line); padding: 5px 7px; text-align: left; }
+.page th { background: #edf2fa; }
+.blank { background: var(--blank); color: var(--blank-text); border-radius: 3px; padding: 0 5px; font: 12px "Segoe UI", system-ui, sans-serif; }
+.filled { background: var(--fill); border-radius: 3px; padding: 0 3px; animation: glow 1.6s ease-out; }
+@keyframes glow { from { background: #b9ecc6; } }
+.chart { display: flex; align-items: flex-end; gap: 12px; height: 96px; padding: 6px 6px 0; border-left: 1px solid var(--paper-line); border-bottom: 1px solid var(--paper-line); }
+.chart i { width: 36px; border-radius: 3px 3px 0 0; background: var(--head); display: block; }
+
+/* documents */
+.docs { flex: 1; overflow: auto; padding: 22px 28px; }
+.docs .bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.docs h3 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+.filter { height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--canvas); color: var(--text-2); font-size: 12.5px; }
+table.list { width: 100%; border-collapse: collapse; }
+table.list th { text-align: left; font-weight: 500; color: var(--text-3); font-size: 12.5px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+table.list td { padding: 11px 10px; border-bottom: 1px solid var(--line); }
+table.list tr:hover td { background: var(--panel); }
+.tag { font-size: 12px; border-radius: 999px; padding: 2px 9px; background: var(--sunken); color: var(--text-2); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.muted { color: var(--text-3); }
+
+/* palette and popovers */
+.overlay { position: absolute; inset: 0; background: rgba(9, 9, 11, 0.4); backdrop-filter: blur(2px); display: none; align-items: flex-start; justify-content: center; padding-top: 96px; z-index: 30; }
+.overlay.on { display: flex; }
+.palette { width: min(600px, 92%); background: var(--canvas); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.palette .in { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--text-3); }
+.palette input { flex: 1; border: none; outline: none; background: none; color: var(--text); font: inherit; font-size: 15px; padding: 15px 0; }
+.palette .list { max-height: 330px; overflow-y: auto; padding: 6px; }
+.palette .group { font-size: 11.5px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 10px 4px; }
+.pop { position: absolute; right: 12px; top: 92px; width: 310px; background: var(--canvas); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lg); padding: 14px; display: none; z-index: 25; }
+.pop.on { display: block; animation: pop 0.12s ease-out; }
+.pop b { display: block; margin-bottom: 4px; }
+.pop p { color: var(--text-2); margin: 0 0 10px; font-size: 13.5px; }
+
+/* the plan */
+h2 { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.01em; margin: 44px 0 12px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.panel { background: var(--canvas); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.panel h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 600; }
+.panel ul { margin: 0; padding-left: 18px; color: var(--text-2); }
+.panel li { margin: 4px 0; }
+details { background: var(--canvas); border: 1px solid var(--line); border-radius: 14px; margin: 10px 0; }
+summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; margin-left: auto; color: var(--text-3); font-weight: 400; font-size: 1.2rem; }
+details[open] summary::after { content: "−"; }
+details .inner { padding: 0 18px 16px; overflow-x: auto; }
+table.map { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.map th { text-align: left; font-weight: 500; color: var(--text-3); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+table.map td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text-2); }
+table.map td:first-child { color: var(--text); font-weight: 500; }
+.decide { background: var(--accent-soft); border-radius: 14px; padding: 18px 22px; }
+.decide ol { margin: 6px 0 0; padding-left: 20px; }
+.decide li { margin: 6px 0; }
+footer { color: var(--text-3); font-size: 0.85rem; margin-top: 40px; }
+.coverbar { display: flex; gap: 8px; margin: 14px 0 10px; }
+.coverbar input { flex: 1; height: 40px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--canvas); color: var(--text); font: inherit; padding: 0 14px; }
+.coverbar input:focus { outline: none; border-color: var(--accent); }
+.count-pill { font-size: 12px; font-weight: 600; color: var(--text-3); background: var(--sunken); border-radius: 999px; padding: 2px 9px; }
+.where { color: var(--text); }
+.how { white-space: nowrap; }
+.yes { color: var(--ok); font-weight: 600; }
+.retired { color: var(--text-3); font-style: italic; }
+@media (max-width: 900px) {
+  .app { height: auto; }
+  .main { min-height: 600px; }
+  .split { grid-template-columns: 1fr; }
+  .side { border-right: none; border-bottom: 1px solid var(--line); min-height: 380px; }
+  .search { width: auto; }
+  .search span, .search kbd { display: none; }
+  .topbar { overflow-x: auto; }
+  .drop { position: fixed; left: 16px; right: 16px; top: 140px; width: auto; }
+  .starts { grid-template-columns: 1fr; }
+  .card ul, .card .foot, .seg { padding-left: 16px; margin-left: 16px; }
+  .card table { width: calc(100% - 32px); margin-left: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Offline Analyzer, redesigned</h1>
+      <p class="lead">Menus across the top, a chat that can do everything, and calm chat views for writing proposals
+        and designing templates. Try the mock-up, then read the plan below it.</p>
+    </div>
+    <div class="theme" role="group" aria-label="Theme">
+      <button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button><button type="button" data-t="">System</button>
+    </div>
+  </div>
+
+  <div class="points">
+    <div class="point"><div class="ic"><svg class="i lg" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div><div><b>Menus across the top</b><span>File · Chat · Documents · Templates · Tools, opening on hover, click or keyboard.</span></div></div>
+    <div class="point"><div class="ic"><svg class="i lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>Do it from the chat</b><span>Import, organize, export: a card shows what will happen; you confirm; Undo after.</span></div></div>
+    <div class="point"><div class="ic"><svg class="i lg" viewBox="0 0 24 24"><path d="M4 3h10l6 6v12H4z"/><path d="M14 3v6h6"/></svg></div><div><b>Chat views for documents</b><span>Write a proposal or design a template: chat on the left, the page live on the right.</span></div></div>
+    <div class="point"><div class="ic"><svg class="i lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><div><b>Ctrl+K for anything</b><span>One box for commands, documents and questions.</span></div></div>
+  </div>
+
+  <p class="note">Rest the mouse on a menu, click a starting card, type "import", "organize" or "export", or press Ctrl+K. Templates → Write a document and Templates → Design a template open the two new chat views.</p>
+
+  <div class="app" id="app">
+    <div class="chrome"><span>Offline Analyzer — eval-library — no network</span><span class="win"><span>—</span><span>▢</span><span>✕</span></span></div>
+    <div class="topbar" id="topbar" role="menubar">
+      <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M9 13h6M9 17h4"/></svg></div>
+      <div class="tools">
+        <button class="search" id="searchBtn" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search or run a command</span><kbd>Ctrl K</kbd></button>
+        <button class="ibtn" id="tasksBtn" type="button" title="Tasks running"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg><span class="count" id="taskCount"></span></button>
+        <button class="ibtn" id="healthBtn" type="button" title="Health: 1 warning"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9.5C1.5 7 5 3.5 8.5 5c1.5.6 2.6 1.8 3.5 3 .9-1.2 2-2.4 3.5-3C19 3.5 22.5 7 21 11.5 19 16.5 12 21 12 21z"/></svg><span class="amber"></span></button>
+        <button class="ibtn" id="gearBtn" type="button" title="Settings (Ctrl+,)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+      </div>
+    </div>
+
+    <div class="main">
+      <!-- Chat: the home -->
+      <section class="view on" id="v-chat">
+        <div class="chat">
+          <div class="scrollbox" id="chatScroll">
+            <div class="column" id="chatCol">
+              <div class="hello" id="hello">
+                <div class="logo"><svg class="i lg" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z"/><path d="M9 13h6M9 17h4"/></svg></div>
+                <h3>Good morning</h3>
+                <p><a href="#" data-go="docs">16 documents</a> · <a href="#" data-go="docs">1 needs review</a> · last import 14 Sep</p>
+                <div class="starts">
+                  <button class="start" data-say="Import my Downloads folder"><span class="ic"><svg class="i lg" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg></span><span><b>Import files</b><span>Bring in a folder or a few files</span></span></button>
+                  <button class="start" data-say="Organize my documents by category and year"><span class="ic"><svg class="i lg" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span><b>Organize into folders</b><span>By category and year, with a plan first</span></span></button>
+                  <button class="start" data-say="Export all contracts as CSV"><span class="ic"><svg class="i lg" viewBox="0 0 24 24"><path d="M12 16V4M7 8l5-5 5 5M4 21h16"/></svg></span><span><b>Export</b><span>Contracts as a CSV spreadsheet</span></span></button>
+                  <button class="start" data-say="Write a project proposal"><span class="ic"><svg class="i lg" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/></svg></span><span><b>Write a proposal</b><span>Guided, one question at a time</span></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="composer">
+            <form class="box" id="chatForm">
+              <input id="chatInput" placeholder='Ask about your documents, or say what to do…' aria-label="Message">
+              <div class="row">
+                <button class="ibtn" type="button" title="Attach files to this message"><svg class="i" viewBox="0 0 24 24"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l8.6-8.6a4 4 0 0 1 5.7 5.7l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+                <button class="scope" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h10l6 6v12H4z"/></svg>All documents<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+                <button class="send" type="submit" title="Send (Enter)"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+              </div>
+            </form>
+            <div class="under">Changes to your files are always shown first and wait for your OK.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Documents -->
+      <section class="view" id="v-docs">
+        <div class="docs">
+          <div class="bar"><h3>Documents</h3><span class="muted">16</span><span class="spacer"></span>
+            <button class="filter" type="button">Category ▾</button><button class="filter" type="button">Status ▾</button><button class="filter" type="button">Date ▾</button>
+            <button class="btn primary" type="button" id="docsImport"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>Import</button></div>
+          <table class="list">
+            <tr><th>Name</th><th>Category</th><th>Pages</th><th>Status</th><th>Modified</th></tr>
+            <tr><td>Master Services Agreement — Redline v4.pdf</td><td>Contracts</td><td class="muted">61</td><td><span class="tag">Analyzed</span></td><td class="muted">4 Sep 2026</td></tr>
+            <tr><td>Insurance Renewal Schedule 2026.pdf</td><td>Finance</td><td class="muted">23</td><td><span class="tag">Analyzed</span></td><td class="muted">12 Jun 2026</td></tr>
+            <tr><td>Board Minutes — 14 May 2026.docx</td><td>Minutes</td><td class="muted">6</td><td><span class="tag">Analyzed</span></td><td class="muted">15 May 2026</td></tr>
+            <tr><td>Procurement Policy Update — Q3 briefing.pptx</td><td>Policy</td><td class="muted">19</td><td><span class="tag">Analyzed</span></td><td class="muted">22 Jul 2026</td></tr>
+            <tr><td>Authorisation letter (scan).jpg</td><td>Authorisations</td><td class="muted">1</td><td><span class="tag warn">Needs review</span></td><td class="muted">12 Aug 2026</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- Write a document (a proposal) -->
+      <section class="view" id="v-doc">
+        <div class="split">
+          <div class="side">
+            <div class="scrollbox" id="docScroll"><div class="column" id="docCol"></div></div>
+            <div class="composer">
+              <div class="chips" id="docChips"></div>
+              <form class="box" id="docForm">
+                <input id="docInput" placeholder="Type your answer…" aria-label="Your answer">
+                <div class="row">
+                  <button class="ibtn" type="button" title="Add your files: an old CV, notes, a letter"><svg class="i" viewBox="0 0 24 24"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l8.6-8.6a4 4 0 0 1 5.7 5.7l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+                  <button class="send" type="submit"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="work">
+            <div class="workbar">
+              <div class="title"><b>FYP proposal</b><span id="docProgress">3 of 9 filled</span></div>
+              <span class="spacer"></span>
+              <div class="stepper" id="stepper">
+                <span class="step now"><i>1</i>Approve</span><span class="stepline"></span>
+                <span class="step"><i>2</i>Generate</span><span class="stepline"></span>
+                <span class="step"><i>3</i>Preview</span><span class="stepline"></span>
+                <span class="step"><i>4</i>Download</span>
+              </div>
+              <button class="ibtn" type="button" title="Versions, house style, lock, delete"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+            </div>
+            <div class="desk">
+              <div class="page" id="docPage">
+                <h4>Final Year Project Proposal</h4>
+                <p><b>Project title:</b> <span class="filled">Calculator</span></p>
+                <p><b>University:</b> <span class="blank" data-f="university">University</span> &nbsp; <b>Faculty:</b> <span class="blank" data-f="faculty">Faculty</span></p>
+                <p><b>Supervisor:</b> <span class="blank" data-f="supervisor">Supervisor</span> &nbsp; <b>Date:</b> <span class="filled">1 July 2026</span></p>
+                <h5>Students</h5>
+                <table><tr><th>Name</th><th>ID</th><th>Email</th></tr><tr><td><span class="filled">Rana Aoun</span></td><td><span class="blank" data-f="id">ID</span></td><td><span class="blank" data-f="email">Email</span></td></tr></table>
+                <h5>Abstract</h5><p><span class="blank" data-f="abstract">A short summary of the project</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Design a template -->
+      <section class="view" id="v-studio">
+        <div class="split">
+          <div class="side">
+            <div class="scrollbox" id="studioScroll"><div class="column" id="studioCol"></div></div>
+            <div class="composer">
+              <div class="chips">
+                <button class="chip" type="button" data-studio="blue">Headings dark blue</button>
+                <button class="chip" type="button" data-studio="green">Headings green</button>
+                <button class="chip" type="button" data-studio="timeline">Add a timeline</button>
+                <button class="chip" type="button" data-studio="chart">Add a bar chart</button>
+              </div>
+              <form class="box" id="studioForm">
+                <input id="studioInput" placeholder="Say what to change…" aria-label="Change the template">
+                <div class="row"><span class="spacer"></span><button class="send" type="submit"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+              </form>
+            </div>
+          </div>
+          <div class="work">
+            <div class="workbar">
+              <div class="title"><b>New template</b><span>Draft 2 · 21 places to fill</span></div>
+              <div class="tabs"><button class="on" type="button">Preview</button><button type="button">Real pages</button></div>
+              <span class="spacer"></span>
+              <button class="btn quiet" type="button">Undo</button>
+              <button class="btn" type="button">Extract</button>
+              <button class="btn primary" type="button">Save to templates</button>
+            </div>
+            <div class="desk">
+              <div class="page" id="studioPage">
+                <h4>Final Year Project Proposal</h4>
+                <p><b>Project title:</b> <span class="blank">Project title</span></p>
+                <p><b>University:</b> <span class="blank">University</span> &nbsp; <b>Faculty:</b> <span class="blank">Faculty</span></p>
+                <p><b>Supervisor:</b> <span class="blank">Supervisor</span> &nbsp; <b>Date:</b> <span class="blank">Date</span></p>
+                <h5>Students</h5>
+                <table><tr><th>Name</th><th>ID</th><th>Email</th></tr><tr><td><span class="blank">Name</span></td><td><span class="blank">ID</span></td><td><span class="blank">Email</span></td></tr></table>
+                <h5>Abstract</h5><p><span class="blank">A short summary of the project</span></p>
+                <h5>Budget</h5>
+                <table><tr><th>Item</th><th>Cost</th></tr><tr><td><span class="blank">Item</span></td><td><span class="blank">Cost</span></td></tr></table>
+                <div id="studioMore"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="pop" id="tasksPop"><b>Tasks running</b><p id="tasksText">Nothing is running.</p></div>
+    <div class="pop" id="healthPop"><b>1 thing to fix</b><p>The OCR model is not installed, so scanned pages import as empty text.</p><button class="btn" type="button">Show me how</button></div>
+    <div class="pop" id="gearPop"><b>Settings</b><p>One window with tabs: Health, Preferences, House style, Saved details, What answers record.</p><button class="btn" type="button">Open settings</button></div>
+
+    <div class="overlay" id="overlay">
+      <div class="palette" role="dialog" aria-label="Search or run a command">
+        <div class="in"><svg class="i lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="palInput" placeholder="Search or run a command…"><kbd>Esc</kbd></div>
+        <div class="list" id="palList"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>What changes</h2>
+  <div class="cols">
+    <div class="panel"><h3>Menus across the top</h3><ul>
+      <li><b>File</b> (import, organize, export, undo) · <b>Chat</b> · <b>Documents</b> · <b>Templates</b> · <b>Tools</b>. The menu of the view you are in is underlined.</li>
+      <li>Opens after the mouse rests 0.3 s, at once on click, and with the keyboard (Alt, arrows, Enter, Esc). With one open, moving across switches at once.</li>
+      <li>Right: search (Ctrl+K), tasks, health, settings. The sidebar's width goes back to your content.</li>
+    </ul></div>
+    <div class="panel"><h3>The chat does everything</h3><ul>
+      <li>Say it in English or Arabic: import, organize, undo, export, find, open, write a proposal, design a template, restyle, change a setting.</li>
+      <li>Anything that changes files shows a card first: what, how many, where to. You press the one main button, or Cancel.</li>
+      <li>Then it runs under Tasks with progress in the card, and ends with what happened and Undo where possible. The menus still do all of it too.</li>
+    </ul></div>
+    <div class="panel"><h3>Calm, focused look</h3><ul>
+      <li>Neutral greys with one accent colour (indigo), used only for the main button, the current place and focus.</li>
+      <li>The chat is one centred column, like ChatGPT and Claude: the assistant's replies are plain text, only your messages sit in bubbles.</li>
+      <li>A document is always white paper, in light and dark: the dark-on-dark previews are gone.</li>
+    </ul></div>
+  </div>
+
+  <h2>Nothing is lost</h2>
+  <p class="lead" id="coverSummary">Every use case of today's app, taken from its screens, and where it lives in the new design.</p>
+  <div class="coverbar">
+    <input id="coverFilter" placeholder="Find a use case: export, OCR, rename, version…" aria-label="Find a use case">
+    <button type="button" class="btn quiet" id="coverOpen">Open all</button>
+  </div>
+  <div id="cover"></div>
+
+  <h2>Details</h2>
+  <details><summary>Where each of today's screens goes</summary><div class="inner"><table class="map">
+    <tr><th>Today</th><th>After</th><th>From</th></tr>
+    <tr><td>Overview</td><td>The chat's start page: greeting, library at a glance, four starting cards</td><td>Chat · app start</td></tr>
+    <tr><td>Ask</td><td>The chat, which can now also do actions</td><td>Chat · Ctrl+K · Ctrl+N</td></tr>
+    <tr><td>Documents (+ a document opened)</td><td>Full-width list; a document opens in a panel from the right</td><td>Documents → All documents</td></tr>
+    <tr><td>Search</td><td>Kept; also in Ctrl+K and the chat</td><td>Documents → Search (Ctrl+F)</td></tr>
+    <tr><td>Entities</td><td>"People &amp; places"</td><td>Documents → People &amp; places</td></tr>
+    <tr><td>Import · Organize · Export</td><td>Short dialogs, or the chat; progress in Tasks; Organize keeps its plan view</td><td>File menu · chat</td></tr>
+    <tr><td>Templates</td><td>The template library</td><td>Templates → Library</td></tr>
+    <tr><td>Filling a document</td><td>The <b>Write a document</b> chat view (above)</td><td>Templates · chat</td></tr>
+    <tr><td>Create a template (window)</td><td>The <b>Design a template</b> chat view (above)</td><td>Templates · chat</td></tr>
+    <tr><td>Settings &amp; health</td><td>Settings with tabs instead of one long page</td><td>Gear (Ctrl+,) · health · Tools</td></tr>
+  </table></div></details>
+  <details><summary>What the chat can be asked to do</summary><div class="inner"><table class="map">
+    <tr><th>Say</th><th>What happens</th><th>Asks first</th></tr>
+    <tr><td>"Import my Downloads folder"</td><td>Card: how many files, which kinds, which need OCR → Import → Open Documents</td><td>Yes</td></tr>
+    <tr><td>"Organize contracts by year"</td><td>Card with the plan, Copy or Move → Apply → Undo</td><td>Yes</td></tr>
+    <tr><td>"Undo the last organize"</td><td>Card: what goes back → Undo</td><td>Yes</td></tr>
+    <tr><td>"Export contracts as CSV"</td><td>Card: what, format, where → Export → Show in folder</td><td>Yes</td></tr>
+    <tr><td>"Find the lease with 60 days notice"</td><td>Results in the chat; click to open</td><td>No</td></tr>
+    <tr><td>"Write a project proposal"</td><td>Opens Write a document; the questions start</td><td>No</td></tr>
+    <tr><td>"Make a template for meeting minutes"</td><td>Opens Design a template with that description</td><td>No</td></tr>
+    <tr><td>"Restyle report.docx" · "use dark theme"</td><td>Card → Apply</td><td>Yes</td></tr>
+  </table></div></details>
+  <details><summary>How it gets built: four steps, each shown to you before the next</summary><div class="inner"><table class="map">
+    <tr><th>Step</th><th>What</th></tr>
+    <tr><td>1. Top bar</td><td>Menus with hover, click and keyboard; Ctrl+K; tasks, health, settings; sidebar removed; Settings as tabs; Arabic mirrored; the new colours</td></tr>
+    <tr><td>2. Chat actions</td><td>The chat understands import / organize / undo / export / find / open / restyle / settings, shows a card, runs it under Tasks, offers Undo; the chat becomes the start page</td></tr>
+    <tr><td>3. Chat views</td><td>Write a document and Design a template as full-screen chat views with the live page</td></tr>
+    <tr><td>4. Polish</td><td>Documents' side panel, People &amp; places, banners, screenshots in light, dark and Arabic, the full test suite</td></tr>
+  </table></div></details>
+  <details><summary>Sources</summary><div class="inner"><ul style="color:var(--text-2);margin:0;padding-left:18px">
+    <li><a href="https://learn.microsoft.com/windows/apps/design/controls/menus">Microsoft: menus and menu bars</a> · <a href="https://learn.microsoft.com/fi-fi/windows/apps/design/input/keyboard-accelerators">keyboard accelerators</a></li>
+    <li><a href="https://baymard.com/research-articles/dropdown-menu-flickering-issue">Baymard: hover delay</a> · <a href="https://www.nngroup.com/articles/timing-exposing-content">NN/g: timing</a> · <a href="https://codelight.eu/dropdown-navigation-hover-andorvs-click-revisited">Codelight: hover and click</a></li>
+    <li><a href="https://www.zartis.com/human-in-the-loop-ui-patterns-designing-intentional-friction-for-safer-ai-products/">Zartis: confirmation checkpoints</a> · <a href="https://docs.copilotkit.ai/channels/interactive/human-in-the-loop">CopilotKit: approve cards</a> · <a href="https://yuv.ai/blog/design-systems-for-ai">yuv.ai: preview first</a></li>
+    <li><a href="https://ux.hubtel.com/design-system/components/command-palette/">Hubtel: command palette</a> · <a href="https://dev.to/thekitbase/cmdk-is-the-new-hamburger-menu-why-command-palettes-are-taking-over-saas-81d">DEV: Cmd+K</a></li>
+  </ul></div></details>
+
+  <h2>Your call</h2>
+  <div class="decide"><ol>
+    <li><b>The chat as the start page</b>, replacing Overview? I recommend yes.</li>
+    <li><b>Menu names:</b> File · Chat · Documents · Templates · Tools. Rename any.</li>
+    <li><b>Which first:</b> step 1 (top bar and colours) or step 3 (the chat views for proposals and templates)?</li>
+  </ol></div>
+  <footer>Design sketch, 3 November 2026. Wording, data and behaviour come from the app.</footer>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const P = {
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    doc: '<path d="M4 3h10l6 6v12H4z"/><path d="M14 3v6h6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    users: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/>',
+    alert: '<path d="M12 3 2 21h20z"/><path d="M12 10v4M12 18h.01"/>',
+    down: '<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>',
+    folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
+    up: '<path d="M12 16V4M7 8l5-5 5 5M4 21h16"/>',
+    undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+    grid: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+    spark: '<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
+    pen: '<path d="M4 20h4L20 8l-4-4L4 16z"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+    brush: '<path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 1-1 2-2 2 2 2 7 2 9-1 1-2 1-4-2-6z"/>',
+    id: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h4"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+    check: '<path d="M5 12l5 5 9-10"/>',
+    dot: '<circle cx="12" cy="12" r="2"/>',
+    file: '<path d="M4 3h10l6 6v12H4z"/>',
+  };
+  const svg = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24">${P[n] || ""}</svg>`;
+
+  const MENUS = [
+    { label: "File", view: null, items: [
+      { i: "down", t: "Import…", d: "Files or a folder: PDF, Word, slides, images, scans", k: "Ctrl+O", run: () => say("Import my Downloads folder") },
+      { i: "grid", t: "Import a template…", d: "A Word file or PDF form, into your templates", run: () => show("docs") },
+      { i: "folder", t: "Organize into folders…", d: "A plan first; nothing moves until you apply", run: () => say("Organize my documents by category and year") },
+      { i: "up", t: "Export…", d: "CSV, JSONL, text, or a copy of the library", k: "Ctrl+E", run: () => say("Export all contracts as CSV") },
+      { sep: true },
+      { i: "undo", t: "Undo last organize", d: "Puts the files back where they were", run: () => say("Undo the last organize") },
+    ] },
+    { label: "Chat", view: "chat", items: [
+      { i: "chat", t: "New chat", d: "Ask about your documents, or say what to do", k: "Ctrl+N", run: () => show("chat") },
+      { i: "clock", t: "Recent chats", d: "Pick up where you left off", run: () => show("chat") },
+    ] },
+    { label: "Documents", view: "docs", items: [
+      { i: "doc", t: "All documents", d: "Every document, its summary, text and people", k: "Ctrl+1", run: () => show("docs") },
+      { i: "search", t: "Search", d: "By words or by meaning", k: "Ctrl+F", run: () => openPalette() },
+      { i: "clock", t: "Saved searches", d: "Searches you kept, one click away", run: () => openPalette() },
+      { i: "users", t: "People & places", d: "Who and what your documents mention", run: () => show("docs") },
+      { i: "alert", t: "Needs review", d: "Scans to check, pages to correct", badge: "1", run: () => show("docs") },
+    ] },
+    { label: "Templates", view: "doc", alsoView: "studio", items: [
+      { i: "pen", t: "Write a document", d: "A proposal, a CV, a report: I ask, you answer", k: "Ctrl+Shift+N", run: () => show("doc") },
+      { i: "spark", t: "Design a template", d: "Describe it, see it drawn, change it by chatting", run: () => show("studio") },
+      { i: "grid", t: "Template library", d: "Your templates; right-click one for more", run: () => show("docs") },
+      { i: "list", t: "Fill from a list…", d: "One document per row of a spreadsheet", run: () => say("Fill the certificate template from my list") },
+    ] },
+    { label: "Tools", view: null, items: [
+      { i: "brush", t: "House style", d: "The look every document gets", run: () => togglePop("gearPop") },
+      { i: "file", t: "Restyle a Word file…", d: "A copy in your house style, and its PDF", run: () => say("Restyle report.docx in my house style") },
+      { i: "id", t: "Your saved details", d: "Facts offered to new documents", run: () => togglePop("gearPop") },
+      { sep: true },
+      { i: "gear", t: "Settings", d: "Models, language, theme, preferences", k: "Ctrl+,", run: () => togglePop("gearPop") },
+    ] },
+  ];
+
+  // ---------- the menu bar: open on a resting pointer (0.3 s), on click, or from the keyboard
+  const bar = $("#topbar"), tools = $(".tools", bar);
+  let openMenu = null, openTimer = 0, closeTimer = 0;
+  const menus = MENUS.map((m) => {
+    const el = document.createElement("div");
+    el.className = "menu";
+    el.innerHTML = `<button type="button" aria-haspopup="true" aria-expanded="false">${m.label}</button><div class="drop" role="menu"></div>`;
+    const drop = $(".drop", el);
+    m.items.forEach((it) => {
+      if (it.sep) { drop.insertAdjacentHTML("beforeend", '<div class="sep"></div>'); return; }
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "item"; b.setAttribute("role", "menuitem");
+      b.innerHTML = `<span class="ic">${svg(it.i)}</span><span class="t">${it.t}</span>${it.badge ? `<span class="badge">${it.badge}</span>` : it.k ? `<kbd>${it.k}</kbd>` : "<span></span>"}<span class="d">${it.d}</span>`;
+      b.addEventListener("click", () => { close(); it.run(); });
+      drop.appendChild(b);
+    });
+    bar.insertBefore(el, tools);
+    const btn = $("button", el);
+    btn.addEventListener("mouseenter", () => {
+      clearTimeout(closeTimer);
+      if (openMenu && openMenu !== el) open(el);
+      else if (!openMenu) openTimer = setTimeout(() => open(el), 300);
+    });
+    btn.addEventListener("mouseleave", () => { clearTimeout(openTimer); closeTimer = setTimeout(close, 350); });
+    drop.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+    drop.addEventListener("mouseleave", () => { closeTimer = setTimeout(close, 350); });
+    btn.addEventListener("click", () => (openMenu === el ? close() : open(el)));
+    btn.addEventListener("keydown", (e) => { if (["ArrowDown", "Enter", " "].includes(e.key)) { e.preventDefault(); open(el); first(el); } });
+    drop.addEventListener("keydown", (e) => {
+      const items = [...drop.querySelectorAll(".item")], at = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); items[(at + 1) % items.length].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); items[(at - 1 + items.length) % items.length].focus(); }
+      if (e.key === "Escape") { close(); btn.focus(); }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const i = menus.indexOf(el), next = menus[(i + (e.key === "ArrowRight" ? 1 : menus.length - 1)) % menus.length];
+        open(next); first(next);
+      }
+    });
+    return el;
+  });
+  function open(el) {
+    clearTimeout(openTimer); clearTimeout(closeTimer);
+    menus.forEach((m) => { m.classList.toggle("open", m === el); $("button", m).setAttribute("aria-expanded", m === el); });
+    openMenu = el;
+  }
+  function close() { menus.forEach((m) => { m.classList.remove("open"); $("button", m).setAttribute("aria-expanded", "false"); }); openMenu = null; }
+  function first(el) { const i = el.querySelector(".item"); if (i) i.focus(); }
+  document.addEventListener("click", (e) => {
+    if (openMenu && !openMenu.contains(e.target)) close();
+    if (!e.target.closest(".pop, .ibtn")) togglePop(null);
+  });
+
+  // ---------- views
+  const VIEWS = { chat: "#v-chat", docs: "#v-docs", doc: "#v-doc", studio: "#v-studio" };
+  function show(name) {
+    Object.entries(VIEWS).forEach(([k, s]) => $(s).classList.toggle("on", k === name));
+    menus.forEach((el, n) => el.classList.toggle("current", MENUS[n].view === name || MENUS[n].alsoView === name));
+    if (name === "doc" && !$("#docCol").children.length) startGuide();
+    if (name === "studio" && !$("#studioCol").children.length) startStudio();
+  }
+  document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); show(a.dataset.go); }));
+  $("#docsImport").addEventListener("click", () => say("Import my Downloads folder"));
+
+  // ---------- popovers and tasks
+  function togglePop(id) {
+    ["tasksPop", "healthPop", "gearPop"].forEach((p) => { const el = $("#" + p); el.classList.toggle("on", p === id && !el.classList.contains("on")); });
+  }
+  $("#tasksBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePop("tasksPop"); });
+  $("#healthBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePop("healthPop"); });
+  $("#gearBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePop("gearPop"); });
+  let running = 0;
+  function task(label, on) {
+    running += on ? 1 : -1;
+    $("#taskCount").textContent = running ? String(running) : "";
+    $("#tasksText").textContent = running ? label : "Nothing is running.";
+  }
+
+  // ---------- chat
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function you(col, text) { const d = document.createElement("div"); d.className = "u"; d.textContent = text; col.appendChild(d); scroll(col); }
+  function me(col, html) {
+    const d = document.createElement("div"); d.className = "a";
+    d.innerHTML = `<span class="av">${svg("spark")}</span><div class="body">${html}</div>`;
+    col.appendChild(d); scroll(col); return d;
+  }
+  function scroll(col) { const box = col.closest(".scrollbox"); if (box) box.scrollTop = box.scrollHeight; }
+  function say(text) { show("chat"); ask(text); }
+  function ask(text) {
+    const col = $("#chatCol"), hello = $("#hello");
+    if (hello) hello.remove();
+    you(col, text);
+    const t = text.toLowerCase();
+    setTimeout(() => {
+      if (/undo/.test(t)) undoCard(col);
+      else if (/import/.test(t)) importCard(col);
+      else if (/organi[sz]e|sort/.test(t)) organizeCard(col);
+      else if (/export/.test(t)) exportCard(col);
+      else if (/restyle/.test(t)) restyleCard(col);
+      else if (/proposal|write a|fill/.test(t)) { me(col, "Opening <b>Write a document</b> with your FYP proposal template. I'll ask one question at a time."); setTimeout(() => show("doc"), 700); }
+      else if (/template/.test(t)) { me(col, "Opening <b>Design a template</b> with that description."); setTimeout(() => show("studio"), 700); }
+      else me(col, `The vendor must indemnify the company against third-party claims arising from its services, capped at twelve months of fees.<br><span class="cite">${svg("doc")}Master Services Agreement — Redline v4, page 28</span>`);
+    }, 400);
+  }
+  function card(col, icon, title, sub, body, goText) {
+    const holder = me(col, `<div class="card"><div class="head"><span class="ic">${svg(icon, "i lg")}</span><div><b>${title}</b><span>${sub}</span></div></div>${body}<div class="foot"><button class="btn primary" type="button">${goText}</button><button class="btn quiet" type="button">Cancel</button></div></div>`);
+    return $(".card", holder);
+  }
+  const bullets = (lines) => `<ul>${lines.map((l) => `<li>${svg("check")}<span>${l}</span></li>`).join("")}</ul>`;
+  function wire(c, label, steps, done) {
+    const foot = $(".foot", c);
+    $(".btn.quiet", foot).addEventListener("click", () => { foot.innerHTML = '<span class="state off">Cancelled · nothing changed</span>'; });
+    $(".btn.primary", foot).addEventListener("click", () => {
+      foot.innerHTML = '<div class="progress"><div class="track"><i></i></div><small></small></div>';
+      const fill = $(".track i", foot), note = $("small", foot);
+      task(label, true);
+      let n = 0;
+      const tick = setInterval(() => {
+        n += 1; fill.style.width = `${Math.round((n / steps.length) * 100)}%`; note.textContent = steps[n - 1];
+        if (n >= steps.length) { clearInterval(tick); task(label, false); setTimeout(() => { foot.innerHTML = done; }, 300); }
+      }, 450);
+    });
+  }
+  function importCard(col) {
+    const c = card(col, "down", "Import 23 files from Downloads", "C:\\Users\\user\\Downloads",
+      bullets(["18 PDF, 3 Word, 2 images", "The 2 scans are read with OCR", "The files stay where they are; about a minute"]), "Import 23 files");
+    wire(c, "Importing 23 files", ["Reading invoice_0457.pdf", "Reading lease-2026.pdf", "Summarizing 12 of 23", "Indexing for search", "Finishing"],
+      `<span class="state ok">${svg("check")}Imported 21 files</span><span class="muted" style="font-size:13px">2 need a password</span><button class="btn" type="button">Open Documents</button>`);
+  }
+  function organizeCard(col) {
+    const c = card(col, "folder", "Organize 16 documents", "Into Documents\\Organized, by category and year",
+      `<div class="seg"><button class="on" type="button">Copy</button><button type="button">Move</button></div>
+       <table><tr><td>MSA-redline-v4.pdf</td><td>Contracts\\2026</td></tr><tr><td>insurance-2026.pdf</td><td>Finance\\2026</td></tr>
+       <tr><td>minutes-2026-05-14.docx</td><td>Minutes\\2026</td></tr><tr><td class="muted">and 13 more</td><td class="muted">1 guess to check</td></tr></table>`, "Copy 16 files");
+    const seg = c.querySelectorAll(".seg button"), go = $(".btn.primary", c);
+    seg.forEach((b) => b.addEventListener("click", () => { seg.forEach((x) => x.classList.toggle("on", x === b)); go.textContent = `${b.textContent} 16 files`; }));
+    wire(c, "Organizing 16 files", ["Contracts", "Finance", "Minutes", "Policy", "Finishing"],
+      `<span class="state ok">${svg("check")}Done</span><button class="btn" type="button">Show folder</button><button class="btn quiet" type="button">Undo</button>`);
+  }
+  function exportCard(col) {
+    const c = card(col, "up", "Export 4 contracts", "To Documents\\Exports\\contracts.csv",
+      `<div class="seg"><button class="on" type="button">CSV</button><button type="button">JSONL</button><button type="button">Text</button><button type="button">Library copy</button></div>${bullets(["Name, category, dates, summary and the people in each"])}`, "Export");
+    const seg = c.querySelectorAll(".seg button");
+    seg.forEach((b) => b.addEventListener("click", () => seg.forEach((x) => x.classList.toggle("on", x === b))));
+    wire(c, "Exporting 4 contracts", ["Collecting", "Writing", "Finishing"], `<span class="state ok">${svg("check")}Saved contracts.csv</span><button class="btn" type="button">Show in folder</button>`);
+  }
+  function undoCard(col) {
+    const c = card(col, "undo", "Undo the last organize", "Today at 16:20 · 16 copies", bullets(["The 16 copies are removed", "The originals were never moved"]), "Undo it");
+    wire(c, "Undoing the organize", ["Removing copies", "Finishing"], `<span class="state ok">${svg("check")}Undone</span>`);
+  }
+  function restyleCard(col) {
+    const c = card(col, "brush", "Restyle report.docx", "In your house style", bullets(["A copy is made beside it, with its PDF", "The file you gave is not changed"]), "Restyle");
+    wire(c, "Restyling report.docx", ["Styling", "Making the PDF"], `<span class="state ok">${svg("check")}Made report (styled).docx and .pdf</span><button class="btn" type="button">Show in folder</button>`);
+  }
+  document.querySelectorAll(".start").forEach((b) => b.addEventListener("click", () => ask(b.dataset.say)));
+  $("#chatForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("#chatInput").value.trim(); if (v) { $("#chatInput").value = ""; ask(v); } });
+
+  // ---------- design a template
+  const page = $("#studioPage"), more = $("#studioMore"), scol = $("#studioCol");
+  function startStudio() {
+    you(scol, "A proposal template for an FYP project with a budget and a timeline");
+    me(scol, "Here is a first draft: project details, students, abstract and a budget. Tell me what to change; the page on the right follows.");
+  }
+  const STUDIO = {
+    blue: ["Make the headings dark blue", "Done: headings are dark blue.", () => page.style.setProperty("--head", "#1f3864")],
+    green: ["Make the headings green", "Done: headings are dark green.", () => page.style.setProperty("--head", "#1b5e20")],
+    timeline: ["Add a timeline", "Added a timeline table: task, start, end.", () => more.insertAdjacentHTML("beforeend", '<h5>Timeline</h5><table><tr><th>Task</th><th>Start</th><th>End</th></tr><tr><td><span class="blank">Task</span></td><td><span class="blank">Start</span></td><td><span class="blank">End</span></td></tr></table>')],
+    chart: ["Add a bar chart", "Added a bar chart drawn from the budget table.", () => more.insertAdjacentHTML("beforeend", '<h5>Budget by item</h5><div class="chart"><i style="height:70%"></i><i style="height:40%"></i><i style="height:85%"></i><i style="height:25%"></i></div>')],
+  };
+  function studio(key, typed) {
+    const [said, reply, apply] = STUDIO[key] || [typed, "Done. In the app, the draft changes as you say.", () => {}];
+    you(scol, typed || said);
+    setTimeout(() => { apply(); me(scol, reply); }, 380);
+  }
+  document.querySelectorAll("[data-studio]").forEach((c) => c.addEventListener("click", () => studio(c.dataset.studio)));
+  $("#studioForm").addEventListener("submit", (e) => {
+    e.preventDefault(); const v = $("#studioInput").value.trim(); if (!v) return; $("#studioInput").value = "";
+    const t = v.toLowerCase();
+    studio(/green/.test(t) ? "green" : /blue/.test(t) ? "blue" : /timeline/.test(t) ? "timeline" : /chart|graph/.test(t) ? "chart" : "", v);
+  });
+
+  // ---------- write a document: one question at a time
+  const QUESTIONS = [
+    { f: "university", name: "University", chips: ["Antonine University"], from: "from your saved details", fix: (a) => (/^anton/i.test(a) ? "Antonine University" : a) },
+    { f: "faculty", name: "Faculty", chips: ["Engineering"] },
+    { f: "supervisor", name: "Supervisor", chips: ["Dr. Karim Nassar"] },
+    { f: "id", name: "Student ID", chips: ["20231187"] },
+    { f: "email", name: "Email", chips: ["rana.aoun@ua.edu.lb"] },
+    { f: "abstract", name: "Abstract", chips: ["A calculator app for students that shows each step"] },
+  ];
+  let qi = 0, filled = 3;
+  const dcol = $("#docCol");
+  function startGuide() {
+    me(dcol, "Let's fill your FYP proposal. The title, the date and your name came from your saved details. Answer below, pick a suggestion, or skip.");
+    nextQuestion();
+  }
+  function nextQuestion() {
+    const chips = $("#docChips"); chips.innerHTML = "";
+    if (qi >= QUESTIONS.length) {
+      me(dcol, "That's everything. Press <b>Approve</b> above the page, then Generate, Preview and Download.");
+      return;
+    }
+    const q = QUESTIONS[qi];
+    me(dcol, `<div class="qnum">Question ${qi + 1} of ${QUESTIONS.length}</div>What should go in <b>${q.name}</b>?${q.from ? ` <span class="muted">(Suggestion ${q.from})</span>` : ""}`);
+    q.chips.forEach((c) => chip(chips, c, "chip use", () => answer(c)));
+    chip(chips, "Skip", "chip", () => answer("Skip"));
+    chip(chips, "What should I write?", "chip", () => answer("What should I write?"));
+  }
+  function chip(box, text, cls, run) { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.addEventListener("click", run); box.appendChild(b); }
+  function answer(text) {
+    const q = QUESTIONS[qi]; if (!q) return;
+    you(dcol, text);
+    if (text === "What should I write?") { setTimeout(() => me(dcol, `Write the ${q.name.toLowerCase()} as it should appear in the proposal, for example: <i>${q.chips[0]}</i>.`), 300); return; }
+    qi += 1;
+    if (text !== "Skip") {
+      const value = q.fix ? q.fix(text) : text;
+      const spot = $(`#docPage [data-f="${q.f}"]`);
+      if (spot) { spot.className = "filled"; spot.textContent = value; }
+      filled += 1; $("#docProgress").textContent = `${filled} of 9 filled`;
+      if (value !== text) setTimeout(() => me(dcol, `Put in <b>${q.name}</b>: ${esc(value)}`), 220);
+    }
+    setTimeout(nextQuestion, 520);
+  }
+  $("#docForm").addEventListener("submit", (e) => { e.preventDefault(); const v = $("#docInput").value.trim(); if (v) { $("#docInput").value = ""; answer(v); } });
+
+  // ---------- Ctrl+K
+  const COMMANDS = MENUS.flatMap((m) => m.items.filter((i) => !i.sep).map((i) => ({ ...i, group: m.label })));
+  let sel = 0, shown = [];
+  function openPalette() { $("#overlay").classList.add("on"); $("#palInput").value = ""; sel = 0; draw(); $("#palInput").focus(); }
+  function closePalette() { $("#overlay").classList.remove("on"); }
+  function draw() {
+    const raw = $("#palInput").value.trim(), q = raw.toLowerCase();
+    shown = COMMANDS.filter((c) => !q || (c.t + " " + c.d).toLowerCase().includes(q));
+    if (q) shown.push({ i: "chat", t: `Ask "${raw}"`, d: "Send it to the chat", group: "Chat", run: () => say(raw) });
+    sel = Math.max(0, Math.min(sel, shown.length - 1));
+    let last = "", html = "";
+    shown.forEach((c, n) => {
+      if (c.group !== last) { html += `<div class="group">${c.group}</div>`; last = c.group; }
+      html += `<button type="button" class="item${n === sel ? " sel" : ""}" data-n="${n}"><span class="ic">${svg(c.i)}</span><span class="t">${c.t}</span>${c.k ? `<kbd>${c.k}</kbd>` : "<span></span>"}<span class="d">${c.d}</span></button>`;
+    });
+    $("#palList").innerHTML = html;
+    $("#palList").querySelectorAll(".item").forEach((b) => b.addEventListener("click", () => run(+b.dataset.n)));
+  }
+  function run(n) { const c = shown[n]; closePalette(); if (c) c.run(); }
+  $("#palInput").addEventListener("input", () => { sel = 0; draw(); });
+  $("#palInput").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); draw(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(sel - 1, 0); draw(); }
+    if (e.key === "Enter") { e.preventDefault(); run(sel); }
+    if (e.key === "Escape") closePalette();
+  });
+  $("#overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") closePalette(); });
+  $("#searchBtn").addEventListener("click", openPalette);
+  document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); } });
+
+  // ---------- theme switch for this page
+  const root = document.documentElement, themes = document.querySelectorAll(".theme button");
+  function theme(t) {
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    themes.forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+    try { localStorage.setItem("refactor-theme", t); } catch (e) { /* private window */ }
+  }
+  let saved = "";
+  try { saved = localStorage.getItem("refactor-theme") || ""; } catch (e) { saved = ""; }
+  themes.forEach((b) => b.addEventListener("click", () => theme(b.dataset.t)));
+  theme(saved);
+  show("chat");
+})();
+</script>
+<script>
+(() => {
+  // Every use case of today's app (from its buttons, menus and shortcuts) -> where it is in the new design.
+  // [what you do, where it lives now, also by chat?]
+  const C = [
+    ["Overview", [
+      ["See how many documents, by category", "Chat start page (counts) · Documents → filter by category", "yes"],
+      ["See what needs review, and Review all", "Documents → Needs review (badge in the menu) · link on the start page", "yes"],
+      ["See health warnings and How to fix", "Health icon, top right → How to fix · Settings → Health", ""],
+      ["See the last import", "Start page line · File → Import shows the last run", "yes"],
+      ["See recent documents", "Documents (newest first) · Ctrl+K lists recent documents", "yes"],
+      ["Start here: import, ask, fill a template", "Chat start page: the four starting cards", "yes"],
+      ["Refresh", "Documents → Refresh (F5)", ""],
+    ]],
+    ["Documents", [
+      ["Filter by type, status, date, category; clear filters", "Documents → All documents: filter pills", "yes"],
+      ["Select documents, select all (Ctrl+A), deselect", "Documents list: check boxes, Ctrl+A", ""],
+      ["Select for export", "Documents list → Export selected · File → Export → Selected", "yes"],
+      ["Open a document: summary, text, entities", "Documents list → side panel with Summary · Text · People tabs", "yes"],
+      ["Turn pages", "Side panel → Text tab: page arrows", ""],
+      ["Open the file; show it in its folder", "Side panel buttons · right-click a row", "yes"],
+      ["Ask about this document", "Side panel → Ask about it (opens the chat scoped to it)", "yes"],
+      ["Change category", "Side panel → ⋯ · right-click a row", "yes"],
+      ["Summarize again", "Side panel → ⋯", "yes"],
+      ["Remove from library", "Side panel → ⋯ · right-click (asks first, Undo)", "yes"],
+      ["Open a person or place in Entities", "Side panel → People tab → Open in People & places", ""],
+      ["Review the text of a scan: next / previous word, change word, keep word, it's correct", "Side panel → Text tab → Review the text (as today)", ""],
+      ["Click any word to change it; save changes; undo changes", "Side panel → Text tab (as today)", ""],
+    ]],
+    ["Search", [
+      ["Search by words, by meaning, or both", "Documents → Search (Ctrl+F) · quick results in Ctrl+K", "yes"],
+      ["Filter by type, status, date, category, language", "Search view: filter pills", "yes"],
+      ["Match case (Aa), whole word (ab)", "Search view: toggles in the search box", ""],
+      ["Previous / next hit; open in Documents", "Search view: result list and hit arrows", ""],
+      ["Save this search; reuse a saved search", "Search view → Save this search · Documents menu → Saved searches", ""],
+      ["Export the results", "Search view → Export results · File → Export → Search results", "yes"],
+      ["Search by meaning instead; try again", "Search view (as today)", ""],
+    ]],
+    ["Import", [
+      ["Choose files; choose a folder", "File → Import… (Ctrl+O) · Documents → Import button", "yes"],
+      ["Follow progress; cancel", "Tasks icon, top right (progress and Cancel) · the chat's import card", "yes"],
+      ["Enter a password for a protected file; skip a file", "A prompt in the import card and in Tasks", "yes"],
+      ["Try again after a failure", "The import card · Tasks", "yes"],
+      ["Quit while importing: keep importing or stop and quit", "Asked when closing the window (as today)", ""],
+    ]],
+    ["Organize", [
+      ["Copy or move into category and year folders", "File → Organize… (plan view) · chat card", "yes"],
+      ["See the plan; change a row's category", "Organize plan view (as today) · chat card → See the whole plan", "yes"],
+      ["Apply; finalize a move", "Organize plan view · chat card", "yes"],
+      ["Undo the last run", "File → Undo last organize · Undo in the chat card", "yes"],
+    ]],
+    ["Export", [
+      ["Export everything, a category, the search results, or the selected documents", "File → Export… (Ctrl+E) · chat card", "yes"],
+      ["Choose the format: TXT, JSONL, CSV, SQLite", "Export dialog · chat card", "yes"],
+      ["With or without the full text", "Export dialog · chat card", "yes"],
+      ["Choose where it is saved", "Export dialog → Change… · chat card → Change where", "yes"],
+    ]],
+    ["Templates", [
+      ["Add a template (upload a Word or PDF form)", "Templates → Template library → Add a template · File → Import a template…", "yes"],
+      ["Create a template with the model", "Templates → Design a template", "yes"],
+      ["Rename a template; change its category", "Template library → template details", "yes"],
+      ["Filter templates by category", "Template library: filter pills", ""],
+      ["Start a document from a template", "Templates → Write a document · right-click a template", "yes"],
+      ["New version, duplicate, archive, delete", "Template library → right-click (as today)", "yes"],
+      ["Extract as a template (a clean blank to send)", "Right-click · Design a template → Extract", "yes"],
+      ["Fill from a list", "Templates → Fill from a list… · right-click", "yes"],
+      ["Open or delete a document already started", "Template library → its documents · Ctrl+K · chat \"open my CV\"", "yes"],
+    ]],
+    ["Filling a document", [
+      ["Add files; paste text; remove a source", "Write a document: paperclip in the chat · Your information drawer (ⓘ)", "yes"],
+      ["Read my files", "Your information drawer · chat \"read my files\"", "yes"],
+      ["Write the rest for me (sample data, filler text, placeholders, empty)", "Your information drawer · chat \"fill the rest\"", "yes"],
+      ["Use saved details; save to my details", "Suggestion chips in the chat · Your information drawer", "yes"],
+      ["Update from new sources", "Banner in the Your information drawer when there are new files", "yes"],
+      ["Fill another template from the same facts; push a value to the linked document", "⋯ menu over the page", "yes"],
+      ["Answer the guide's questions: skip, what should I write?, go back, stop, go over it again", "The chat (as today)", "yes"],
+      ["Talk freely; rewrite a part (\"make the profile shorter\"); stop an answer", "The chat · Rewrite in the chat box", "yes"],
+      ["See every field and its status; edit a value; see its source", "Click a value on the page · ⋯ → All fields", "yes"],
+      ["Lock a value", "Click a value → Lock · ⋯ → All fields", "yes"],
+      ["Things to check; back to chat", "Badge on Approve; the list opens under the stepper", "yes"],
+      ["Approve, Generate, Preview, Download", "The stepper over the page", "yes"],
+      ["Preview → change something, or download", "Step 3 Preview (as today)", ""],
+      ["Versions: compare, restore, undo restore, rename, delete", "⋯ → Versions", "yes"],
+      ["Suggest improvements; accept or dismiss each", "The chat posts them as cards with Accept / Dismiss", "yes"],
+      ["Use my house style for this document", "⋯ menu", "yes"],
+      ["Delete this document", "⋯ menu (asks first)", "yes"],
+    ]],
+    ["Create a template", [
+      ["Describe it and draft it; answer its first questions", "Design a template: the chat", "yes"],
+      ["Change it by saying so (colours, rows, charts)", "Design a template: the chat", "yes"],
+      ["Preview and real pages; the list of changes", "Design a template: Preview / Real pages tabs; changes are the chat itself", ""],
+      ["Stop while it works", "Stop in the chat box · Tasks", ""],
+      ["Extract as a template; save to the library", "Design a template: buttons over the page", "yes"],
+    ]],
+    ["Entities", [
+      ["List people, organisations, places; filter by kind", "Documents → People & places", "yes"],
+      ["Edit or delete a record", "People & places (as today)", ""],
+      ["Merge duplicates, merge into…, keep separate, check again", "People & places (as today)", ""],
+    ]],
+    ["Ask", [
+      ["Ask; stop an answer; ask again after an error", "Chat (the start page)", "yes"],
+      ["New chat; the list of saved chats; open one", "Chat → New chat (Ctrl+N) · Chat → Recent chats (a list slides in on the left)", ""],
+      ["Rename a chat; delete it (with Undo)", "The chats list · right-click a chat", ""],
+      ["Scope: all documents, a category, one document", "The scope pill in the chat box", "yes"],
+      ["Open a cited page", "Source links under each answer (as today)", ""],
+      ["Thumbs up / down on an answer", "Under each answer (as today)", ""],
+      ["Attach files to a message; open; add to my library too; remove", "Paperclip in the chat box; chips in the message (as today)", "yes"],
+      ["See the import that is still running", "Tasks icon · link in the answer", ""],
+    ]],
+    ["Settings & health", [
+      ["See every health check; check again; check everything again", "Settings → Health tab · Health icon, top right", "yes"],
+      ["Summary language by document language; add a language", "Settings → Preferences", "yes"],
+      ["GPU or CPU; OCR languages; data folder", "Settings → Preferences", "yes"],
+      ["Theme; interface language (English / Arabic)", "Settings → Preferences · chat \"use dark theme\"", "yes"],
+      ["What answers record; forget it", "Settings → Answers tab", "yes"],
+      ["Your saved details: edit, delete, delete all", "Tools → Your saved details · Settings tab", "yes"],
+      ["House style: describe it, set it, sample, save", "Tools → House style · Settings tab", "yes"],
+      ["Restyle a Word file", "Tools → Restyle a Word file…", "yes"],
+    ]],
+    ["Everywhere", [
+      ["Ctrl+K: commands and documents", "The search box, top right (extended: questions and actions too)", ""],
+      ["Ctrl+1 … Ctrl+0 to go to a screen; Ctrl+F to search", "Kept, and shown in the menus", ""],
+      ["Tasks running, with progress and Cancel", "Tasks icon, top right", ""],
+      ["Status bar: models, Neo4j, network, document count", "Stays at the bottom", ""],
+      ["\"Done\" messages with Undo", "Kept", ""],
+      ["Back where you left off when the app opens", "Kept", ""],
+      ["Arabic: everything right to left", "Kept; the top bar mirrors too", ""],
+      ["Collapse the sidebar", "Retired: there is no sidebar; the top bar takes no width", "retired"],
+    ]],
+  ];
+  const root = document.getElementById("cover");
+  let total = 0, byChat = 0;
+  C.forEach(([screen, rows]) => {
+    total += rows.filter((r) => r[2] !== "retired").length;
+    byChat += rows.filter((r) => r[2] === "yes").length;
+    const d = document.createElement("details");
+    d.innerHTML = `<summary>${screen}<span class="count-pill">${rows.length}</span></summary><div class="inner"><table class="map"><tr><th>What you do today</th><th>Where it is in the new design</th><th>By chat</th></tr>${rows
+      .map(([what, where, chat]) => `<tr data-q="${(screen + " " + what + " " + where).toLowerCase().replace(/"/g, "")}"><td>${what}</td><td class="${chat === "retired" ? "retired" : "where"}">${where}</td><td class="how">${chat === "yes" ? '<span class="yes">Yes</span>' : chat === "retired" ? "" : '<span class="muted">Menu</span>'}</td></tr>`)
+      .join("")}</table></div>`;
+    root.appendChild(d);
+  });
+  document.getElementById("coverSummary").innerHTML =
+    `Every use case of today's app, taken from its screens, buttons and shortcuts: <b>${total} kept</b>, ${byChat} of them also doable by just asking in the chat, and one retired (collapsing the sidebar, since there is no sidebar).`;
+  const filter = document.getElementById("coverFilter");
+  filter.addEventListener("input", () => {
+    const q = filter.value.trim().toLowerCase();
+    root.querySelectorAll("details").forEach((d) => {
+      let hits = 0;
+      d.querySelectorAll("tr[data-q]").forEach((tr) => { const on = !q || tr.dataset.q.includes(q); tr.style.display = on ? "" : "none"; hits += on; });
+      d.style.display = hits ? "" : "none";
+      d.open = !!q && hits > 0;
+    });
+  });
+  document.getElementById("coverOpen").addEventListener("click", (e) => {
+    const all = [...root.querySelectorAll("details")], open = !all.every((d) => d.open);
+    all.forEach((d) => (d.open = open));
+    e.target.textContent = open ? "Close all" : "Open all";
+  });
+})();
+</script>
+</body>
+</html>

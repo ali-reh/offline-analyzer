@@ -1,0 +1,12 @@
+name = "General"
+match = []
+style = "neutral"
+prompt = """Fill the document with exactly what the user gave; do not add facts."""
+required_sections = []
+
+[[rules]]
+kind = "pattern"
+fields = ["email"]
+regex = '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+severity = "warning"
+message = "is not an email address"

@@ -1,0 +1,249 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "invoice",
+ "name": "Invoice",
+ "language": "en",
+ "format": "docx",
+ "header": {
+  "title": "Invoice",
+  "subtitle": "{{company_name}}",
+  "details": [
+   "{{company_address}}",
+   "{{company_email}}",
+   "{{company_phone}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "invoice_details",
+   "title": "Invoice details",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "Invoice number",
+     "value": "{{invoice_number}}"
+    },
+    {
+     "label": "Date",
+     "value": "{{invoice_date}}"
+    },
+    {
+     "label": "Due date",
+     "value": "{{due_date}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "bill_to",
+   "title": "Bill to",
+   "kind": "text",
+   "paragraphs": [
+    "{{client_name}}",
+    "{{client_address}}",
+    "{{client_email}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "items",
+   "title": "Items",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "Description",
+     "Quantity",
+     "Unit price",
+     "Amount"
+    ],
+    "rows": [
+     [
+      "{{items.description}}",
+      "{{items.quantity}}",
+      "{{items.unit_price}}",
+      "{{items.amount}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "items",
+   "charts": []
+  },
+  {
+   "id": "totals",
+   "title": "Totals",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "Subtotal",
+     "value": "{{subtotal}}"
+    },
+    {
+     "label": "Tax",
+     "value": "{{tax}}"
+    },
+    {
+     "label": "Total",
+     "value": "{{total}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "payment",
+   "title": "Payment",
+   "kind": "text",
+   "paragraphs": [
+    "{{payment_terms}}",
+    "{{bank_details}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Georgia",
+  "heading_font": "Cambria",
+  "body_size": 11.5,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.35,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "left",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": true,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F5F7FA"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.2,
+  "margin_bottom": 2.2,
+  "margin_left": 2.5,
+  "margin_right": 2.5,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "invoice",
+ "fill": null,
+ "hints": {
+  "items.description": "what was sold or done",
+  "items.quantity": "how many",
+  "items.unit_price": "price of one",
+  "items.amount": "quantity x unit price",
+  "payment_terms": "e.g. Payment within 30 days",
+  "bank_details": "bank and account, if given",
+  "company_name": "who sends the invoice",
+  "client_name": "who pays",
+  "invoice_number": "the invoice number",
+  "invoice_date": "date issued",
+  "due_date": "date payment is due",
+  "items": "one row per item billed",
+  "subtotal": "sum of amounts",
+  "tax": "tax amount or rate, if given",
+  "total": "amount to pay"
+ }
+}

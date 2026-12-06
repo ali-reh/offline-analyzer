@@ -1,0 +1,20 @@
+name = "CV"
+match = ["cv", "curriculum vitae", "resume", "résumé", "السيرة الذاتية"]
+style = "concise"
+prompt = """This is a CV. Keep each entry short and factual, start experience lines
+with what the person did, and never add a job, degree or skill the user did not give."""
+required_sections = ["Experience", "Education"]
+
+[[rules]]
+kind = "chronology"
+fields = ["experience", "education"]
+max_gap_months = 12
+severity = "warning"
+message = "the dates are out of order or leave a gap of more than a year"
+
+[[rules]]
+kind = "pattern"
+fields = ["email"]
+regex = '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+severity = "warning"
+message = "is not an email address"

@@ -1,0 +1,368 @@
+{
+ "create": {
+  "run": 100,
+  "passed": 90,
+  "rate": 90.0,
+  "seconds": 1225,
+  "failures": [
+   {
+    "id": "create-cv_two_column-2",
+    "said": "2 colum resume template",
+    "problems": [
+     "template cv, not cv_two_column"
+    ]
+   },
+   {
+    "id": "create-cover_letter-2",
+    "said": "covr letter template",
+    "problems": [
+     "template letter, not cover_letter"
+    ]
+   },
+   {
+    "id": "create-designed-3",
+    "said": "a job description template",
+    "problems": [
+     "crashed: RuntimeError: Could not connect to Ollama at http://127.0.0.1:11434: HTTP Error 500: Internal Server Error",
+     "p\\offline-analyzer\\offline-analyzer\\src\\offline_analyzer\\llm\\ollama.py\", line 82, in chat\n    reply = self._send(payload, on_token)\n  File \"C:\\Users\\user\\Desktop\\offline-analyzer\\offline-analyzer\\src\\offline_analyzer\\llm\\ollama.py\", line 136, in _send\n    raise RuntimeError(message) from exc\nRuntimeError: Could not connect to Ollama at http://127.0.0.1:11434: HTTP Error 500: Internal Server Error\n"
+    ]
+   },
+   {
+    "id": "create-designed-8",
+    "said": "a weekly timesheet template",
+    "problems": [
+     "crashed: RuntimeError: Could not connect to Ollama at http://127.0.0.1:11434: HTTP Error 500: Internal Server Error",
+     "p\\offline-analyzer\\offline-analyzer\\src\\offline_analyzer\\llm\\ollama.py\", line 82, in chat\n    reply = self._send(payload, on_token)\n  File \"C:\\Users\\user\\Desktop\\offline-analyzer\\offline-analyzer\\src\\offline_analyzer\\llm\\ollama.py\", line 136, in _send\n    raise RuntimeError(message) from exc\nRuntimeError: Could not connect to Ollama at http://127.0.0.1:11434: HTTP Error 500: Internal Server Error\n"
+    ]
+   },
+   {
+    "id": "create-designed-18",
+    "said": "a recipe card template",
+    "problems": [
+     "only 1 sections"
+    ]
+   },
+   {
+    "id": "create-designed-20",
+    "said": "a gym membership form template",
+    "problems": [
+     "crashed: RuntimeError: Could not connect to Ollama at http://127.0.0.1:11434: HTTP Error 500: Internal Server Error",
+     "p\\offline-analyzer\\offline-analyzer\\src\\offline_analyzer\\llm\\ollama.py\", line 82, in chat\n    reply = self._send(payload, on_token)\n  File \"C:\\Users\\user\\Desktop\\offline-analyzer\\offline-analyzer\\src\\offline_analyzer\\llm\\ollama.py\", line 136, in _send\n    raise RuntimeError(message) from exc\nRuntimeError: Could not connect to Ollama at http://127.0.0.1:11434: HTTP Error 500: Internal Server Error\n"
+    ]
+   },
+   {
+    "id": "create-designed-21",
+    "said": "a delivery note template",
+    "problems": [
+     "only 1 sections"
+    ]
+   },
+   {
+    "id": "create-wish-3",
+    "said": "a cv template with a volunteering section and a references section",
+    "problems": [
+     "wish not applied: two sections"
+    ]
+   },
+   {
+    "id": "create-wish-6",
+    "said": "a memo template in Times New Roman with narrow margins",
+    "problems": [
+     "wish not applied: TNR, narrow"
+    ]
+   },
+   {
+    "id": "create-wish-7",
+    "said": "a cover letter template on letter size paper",
+    "problems": [
+     "wish not applied: Letter"
+    ]
+   }
+  ]
+ },
+ "fill": {
+  "run": 117,
+  "passed": 115,
+  "rate": 98.3,
+  "seconds": 1430,
+  "failures": [
+   {
+    "id": "fill-cover-1",
+    "said": "Write a cover letter for Omar Saad (omar.saad@example.com, +961 71 222 333) applying for the Backend Developer job at Ne",
+    "problems": [
+     "missing: Backend Developer"
+    ]
+   },
+   {
+    "id": "fill-invoice-1",
+    "said": "Make an invoice from Cedar Web to Byblos Bakery, invoice number INV-104, dated 3 November 2026, due 3 December 2026: web",
+    "problems": [
+     "invented number 180"
+    ]
+   }
+  ]
+ },
+ "edit-styling": {
+  "run": 121,
+  "passed": 118,
+  "rate": 97.5,
+  "seconds": 142,
+  "failures": [
+   {
+    "id": "style-vague-1",
+    "said": "everything looks cramped",
+    "problems": [
+     "the change asked for is not there"
+    ]
+   },
+   {
+    "id": "style-vague-5",
+    "said": "les marges sont trop grandes",
+    "problems": [
+     "the change asked for is not there",
+     "not changed: I could not make that change: set_margins: no margin value or change given. Can you say it another way?"
+    ]
+   },
+   {
+    "id": "style-vague-11",
+    "said": "no colours, keep it black",
+    "problems": [
+     "the change asked for is not there"
+    ]
+   }
+  ]
+ },
+ "edit-structure": {
+  "run": 100,
+  "passed": 84,
+  "rate": 84.0,
+  "seconds": 207,
+  "failures": [
+   {
+    "id": "structure-34",
+    "said": "change Beirut to Dubai",
+    "problems": [
+     "the change is not there"
+    ]
+   },
+   {
+    "id": "structure-35",
+    "said": "replace Cedar Retail with Cedar Group",
+    "problems": [
+     "the change is not there"
+    ]
+   },
+   {
+    "id": "structure-36",
+    "said": "correct 'Byblos Bank' to 'Bank of Byblos'",
+    "problems": [
+     "the change is not there"
+    ]
+   },
+   {
+    "id": "structure-37",
+    "said": "change 2018 - 2021 to 2017 - 2021",
+    "problems": [
+     "the change is not there"
+    ]
+   },
+   {
+    "id": "structure-model-3",
+    "said": "remove my first job",
+    "problems": [
+     "the change is not there (Done: Removed the section 'Experience'. It is 1 page. Still missing: links, certifications.)"
+    ]
+   },
+   {
+    "id": "structure-model-4",
+    "said": "add a line to the summary saying I mentor juniors",
+    "problems": [
+     "the change is not there (Done: Summary: added a line. It is 1 page. Still missing: links, certifications.)"
+    ]
+   },
+   {
+    "id": "structure-model-12",
+    "said": "my linkedin is linkedin.com/in/someone",
+    "problems": [
+     "the change is not there (Done: {{links}} = ''. It is 1 page. Still missing: certifications.)"
+    ]
+   },
+   {
+    "id": "structure-model-13",
+    "said": "change my job title at the top to Senior Analyst",
+    "problems": [
+     "the change is not there (I could not make that change: set_header: no text given. Can you say it another way?)"
+    ]
+   },
+   {
+    "id": "structure-model-17",
+    "said": "shorten the summary",
+    "problems": [
+     "the change is not there (Done: Summary reworded (1 part). It is 1 page. Still missing: links, certifications.)"
+    ]
+   },
+   {
+    "id": "structure-model-20",
+    "said": "I finished a PMP certification in 2024",
+    "problems": [
+     "the change is not there (I could not make that change: add_section: there is already a section called 'Certifications'. Can you say it another wa)"
+    ]
+   },
+   {
+    "id": "structure-model-21",
+    "said": "my phone number changed to +961 76 555 444",
+    "problems": [
+     "the change is not there (I could not make that change: set_field: there is no field {{phone}}. Can you say it another way?)"
+    ]
+   },
+   {
+    "id": "structure-model-1-3",
+    "said": "remove my first job",
+    "problems": [
+     "the change is not there (Done: Removed the section 'Experience'. It is 1 page. Still missing: links, certifications.)"
+    ]
+   },
+   {
+    "id": "structure-model-1-4",
+    "said": "add a line to the summary saying I mentor juniors",
+    "problems": [
+     "the change is not there (Done: Summary: added a line. It is 1 page. Still missing: links, certifications.)"
+    ]
+   },
+   {
+    "id": "structure-model-2-3",
+    "said": "remove my first job",
+    "problems": [
+     "the change is not there (Done: Removed the section 'Experience'. It is 1 page. Still missing: links, summary, certifications.)"
+    ]
+   },
+   {
+    "id": "structure-model-2-4",
+    "said": "add a line to the summary saying I mentor juniors",
+    "problems": [
+     "the change is not there (Done: Summary: added a line. It is 1 page. Still missing: links, summary, certifications.)"
+    ]
+   },
+   {
+    "id": "structure-model-3-3",
+    "said": "remove my first job",
+    "problems": [
+     "the change is not there (Done: Removed the section 'Experience'. It is 1 page. Still missing: links, certifications.)"
+    ]
+   }
+  ]
+ },
+ "fit": {
+  "run": 104,
+  "passed": 104,
+  "rate": 100.0,
+  "seconds": 53,
+  "failures": []
+ },
+ "chains": {
+  "run": 121,
+  "passed": 109,
+  "rate": 90.1,
+  "seconds": 159,
+  "failures": [
+   {
+    "id": "chain-0-step-13",
+    "said": "change Beirut to Dubai",
+    "problems": [
+     "step 13 'change Beirut to Dubai' not there (I could not make that change: replace_text: 'Beirut' is not in the document. Can you say it another )"
+    ]
+   },
+   {
+    "id": "chain-1-step-12",
+    "said": "make the font a bit smaller",
+    "problems": [
+     "step 12 'make the font a bit smaller' not there (Done: Font size 10.5 -> 10 pt (headings and title with it). It is 1 page. Still missing: links, cert)"
+    ]
+   },
+   {
+    "id": "chain-1-step-21",
+    "said": "make the name stand out",
+    "problems": [
+     "step 21 'make the name stand out' not there (Done: Title 21.25 -> 25.25 pt; Title: bold. It is 1 page. Still missing: links, certifications.)"
+    ]
+   },
+   {
+    "id": "chain-2-step-9",
+    "said": "make the font a bit smaller",
+    "problems": [
+     "step 9 'make the font a bit smaller' not there (Done: Font size 10.5 -> 10 pt (headings and title with it). It is 1 page. Still missing: links, summ)"
+    ]
+   },
+   {
+    "id": "chain-2-step-15",
+    "said": "make the name stand out",
+    "problems": [
+     "step 15 'make the name stand out' not there (Done: Title 21.25 -> 25.25 pt; Title: bold. It is 1 page. Still missing: links, summary, certificati)"
+    ]
+   },
+   {
+    "id": "chain-3-step-4",
+    "said": "change Beirut to Dubai",
+    "problems": [
+     "step 4 'change Beirut to Dubai' not there (I could not make that change: replace_text: 'Beirut' is not in the document. Can you say it another )"
+    ]
+   },
+   {
+    "id": "chain-3-step-6",
+    "said": "make the font a bit smaller",
+    "problems": [
+     "step 6 'make the font a bit smaller' not there (Done: Font size 10.5 -> 10 pt (headings and title with it). It is 1 page. Still missing: links, cert)"
+    ]
+   },
+   {
+    "id": "chain-3-step-12",
+    "said": "make the name stand out",
+    "problems": [
+     "step 12 'make the name stand out' not there (Done: Title 21.25 -> 25.25 pt; Title: bold. It is 1 page. Still missing: links, certifications.)"
+    ]
+   },
+   {
+    "id": "chain-4-step-1",
+    "said": "change Beirut to Dubai",
+    "problems": [
+     "step 1 'change Beirut to Dubai' not there (I could not make that change: replace_text: 'Beirut' is not in the document. Can you say it another )"
+    ]
+   },
+   {
+    "id": "chain-4-step-3",
+    "said": "make the font a bit smaller",
+    "problems": [
+     "step 3 'make the font a bit smaller' not there (Done: Font size 10.5 -> 10 pt (headings and title with it). It is 1 page. Still missing: links, cert)"
+    ]
+   },
+   {
+    "id": "chain-4-step-9",
+    "said": "make the name stand out",
+    "problems": [
+     "step 9 'make the name stand out' not there (Done: Title 21.25 -> 25.25 pt; Title: bold. It is 1 page. Still missing: links, certifications.)"
+    ]
+   },
+   {
+    "id": "chain-4-step-23",
+    "said": "rename summary to Profile",
+    "problems": [
+     "step 23 'rename summary to Profile' not there (Done: Renamed 'Summary' -> 'Profile'. It is 1 page. Still missing: links, certifications.)"
+    ]
+   }
+  ]
+ },
+ "in-place": {
+  "run": 100,
+  "passed": 100,
+  "rate": 100.0,
+  "seconds": 391,
+  "failures": []
+ },
+ "export": {
+  "run": 100,
+  "passed": 100,
+  "rate": 100.0,
+  "seconds": 122,
+  "failures": []
+ }
+}

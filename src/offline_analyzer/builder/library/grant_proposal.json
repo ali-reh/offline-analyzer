@@ -1,0 +1,616 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "grant_proposal",
+ "name": "Grant proposal",
+ "language": "en",
+ "format": "docx",
+ "header": {
+  "title": "{{project_title}}",
+  "subtitle": "Grant application",
+  "details": []
+ },
+ "sections": [
+  {
+   "id": "application_summary",
+   "title": "Application summary",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "Applicant organisation",
+     "value": "{{organization}}"
+    },
+    {
+     "label": "Project title",
+     "value": "{{project_title}}"
+    },
+    {
+     "label": "Submitted to",
+     "value": "{{funder}}"
+    },
+    {
+     "label": "Funding programme",
+     "value": "{{funding_programme}}"
+    },
+    {
+     "label": "Amount requested",
+     "value": "{{amount_requested}}"
+    },
+    {
+     "label": "Total project cost",
+     "value": "{{total_project_cost}}"
+    },
+    {
+     "label": "Project duration",
+     "value": "{{duration}}"
+    },
+    {
+     "label": "Location",
+     "value": "{{location}}"
+    },
+    {
+     "label": "Date of submission",
+     "value": "{{date}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "project_summary",
+   "title": "Project summary",
+   "kind": "text",
+   "paragraphs": [
+    "{{project_summary}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "applicant",
+   "title": "About the applicant",
+   "kind": "text",
+   "paragraphs": [
+    "{{organization_profile}}",
+    "**Legal status and registration:** {{registration_number}}",
+    "**Year established:** {{year_established}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "need",
+   "title": "Statement of need",
+   "kind": "text",
+   "paragraphs": [
+    "{{need_statement}}",
+    "{{need_evidence}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "goal",
+   "title": "Project goal",
+   "kind": "text",
+   "paragraphs": [
+    "{{project_goal}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "objectives",
+   "title": "Objectives",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{objectives}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "objectives",
+   "charts": []
+  },
+  {
+   "id": "activities",
+   "title": "Activities",
+   "kind": "entries",
+   "paragraphs": [],
+   "items": [],
+   "entries": [
+    {
+     "title": "{{activities.activity}}",
+     "org": "",
+     "location": "",
+     "dates": "{{activities.timing}}",
+     "text": "{{activities.description}}",
+     "bullets": []
+    }
+   ],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "activities",
+   "charts": []
+  },
+  {
+   "id": "beneficiaries",
+   "title": "Beneficiaries",
+   "kind": "text",
+   "paragraphs": [
+    "{{beneficiaries}}",
+    "**Direct beneficiaries:** {{direct_beneficiaries}}",
+    "**Indirect beneficiaries:** {{indirect_beneficiaries}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "budget",
+   "title": "Budget",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "Budget line",
+     "Quantity",
+     "Unit cost",
+     "Total"
+    ],
+    "rows": [
+     [
+      "{{budget.item}}",
+      "{{budget.quantity}}",
+      "{{budget.unit_cost}}",
+      "{{budget.total}}"
+     ]
+    ],
+    "total_row": true
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "budget",
+   "charts": [
+    {
+     "type": "pie",
+     "title": "Share of the budget by line",
+     "column": 3
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "Monitoring and evaluation",
+   "kind": "text",
+   "paragraphs": [
+    "{{monitoring_evaluation}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "indicators",
+   "title": "Indicators",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "Indicator",
+     "Baseline",
+     "Target"
+    ],
+    "rows": [
+     [
+      "{{indicators.indicator}}",
+      "{{indicators.baseline}}",
+      "{{indicators.target}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "indicators",
+   "charts": []
+  },
+  {
+   "id": "sustainability",
+   "title": "Sustainability",
+   "kind": "text",
+   "paragraphs": [
+    "{{sustainability}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "capacity",
+   "title": "Organisational capacity",
+   "kind": "text",
+   "paragraphs": [
+    "{{organizational_capacity}}",
+    "{{track_record}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "contact",
+   "title": "Contact details",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "Contact person",
+     "value": "{{contact_name}}"
+    },
+    {
+     "label": "Position",
+     "value": "{{contact_position}}"
+    },
+    {
+     "label": "Email",
+     "value": "{{email}}"
+    },
+    {
+     "label": "Phone",
+     "value": "{{phone}}"
+    },
+    {
+     "label": "Address",
+     "value": "{{address}}"
+    },
+    {
+     "label": "Website",
+     "value": "{{website}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "signature",
+   "title": "Authorised signature",
+   "kind": "signature",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [
+    "{{signatory_name}}, {{signatory_position}}"
+   ],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Calibri",
+  "heading_font": "Georgia",
+  "body_size": 11.0,
+  "heading_size": 13.5,
+  "title_size": 24.0,
+  "line_height": 1.2,
+  "paragraph_spacing": 6.0,
+  "section_spacing": 15.0,
+  "align": "left",
+  "title_align": "left",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#0B5563",
+  "text_color": "#262626",
+  "table_header_color": "#D3E9EC"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.2,
+  "margin_bottom": 2.2,
+  "margin_left": 2.3,
+  "margin_right": 2.3,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [
+  {
+   "target": "document",
+   "name": "",
+   "prop": "page_numbers",
+   "value": "bottom right"
+  }
+ ],
+ "source_template": "grant_proposal",
+ "fill": null,
+ "hints": {
+  "organization": "the applicant organisation's name",
+  "project_title": "write: the project's title as given; if none is given, a short descriptive title (under 12 words) from the request",
+  "funder": "the funder or donor the application is submitted to",
+  "funding_programme": "the funder's grant programme or call, as given",
+  "amount_requested": "the grant amount requested, with its currency",
+  "total_project_cost": "the full cost of the project with its currency, if given",
+  "duration": "how long the project runs, e.g. 18 months",
+  "location": "where the project takes place: city, region, country",
+  "date": "the date of submission",
+  "project_summary": "write: the project in 3-4 sentences: the need, what will be done, for whom and the expected change; no figures, names or claims that were not given",
+  "organization_profile": "write: who the applicant is: its mission, where it works and its main programmes, 3-4 sentences, from the facts given",
+  "registration_number": "the organisation's registration number or legal status, as given",
+  "year_established": "the year the organisation was founded",
+  "need_statement": "write: the need or problem the project responds to and who is affected, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "need_evidence": "write: the evidence of the need that is given (data, studies, assessments, consultations), 2-3 sentences, figures only as given; null if none is given",
+  "project_goal": "write: the overall goal of the project, one sentence",
+  "objectives": "write: 3-5 specific, measurable objectives, each one sentence starting with a verb, from the facts given; numbers and dates only as given",
+  "activities": "the main activities, one per entry, in the order they happen",
+  "activities.activity": "the activity's short name, as given",
+  "activities.timing": "when it happens (month, quarter or dates), only if given; else null",
+  "activities.description": "write: what the activity involves and what it produces, 1-2 sentences, from the facts given",
+  "beneficiaries": "write: who the project serves and how they are selected, 2-3 sentences, from the facts given",
+  "direct_beneficiaries": "the number and kind of direct beneficiaries, as given (e.g. 120 women farmers)",
+  "indirect_beneficiaries": "the number and kind of indirect beneficiaries, as given",
+  "budget": "one row per budget line, as given, in the order given; when the sources give the overall total, end with a row whose item is 'Total' and whose total is that amount (never add up the lines yourself)",
+  "budget.item": "the budget line: what the money pays for, as given",
+  "budget.quantity": "how many, with the unit if given (e.g. 3 workshops, 12 months); else null",
+  "budget.unit_cost": "the cost of one unit with its currency, as given; else null",
+  "budget.total": "the line's total with its currency, as given",
+  "monitoring_evaluation": "write: how progress and results will be tracked and reported to the funder, 2-3 sentences, from the facts given",
+  "indicators": "one row per indicator, as given",
+  "indicators.indicator": "what is measured",
+  "indicators.baseline": "the value at the start, as given; else null",
+  "indicators.target": "the target value, as given",
+  "sustainability": "write: how the work continues after the grant ends (ownership, funding, skills), 2-3 sentences, from the facts given",
+  "organizational_capacity": "write: the staff, systems and partnerships that let the organisation deliver the project, 2-3 sentences, from the facts given",
+  "track_record": "write: similar projects carried out before, with funders and results only as given, 2-3 sentences; null if none are given",
+  "contact_name": "the contact person's full name",
+  "contact_position": "the contact person's position or title",
+  "email": "the contact email address",
+  "phone": "the contact phone number",
+  "address": "the organisation's postal address",
+  "website": "the organisation's website, as written",
+  "signatory_name": "who signs for the organisation (e.g. the director), if given",
+  "signatory_position": "the signatory's position"
+ }
+}

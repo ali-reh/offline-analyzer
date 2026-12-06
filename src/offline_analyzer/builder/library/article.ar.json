@@ -1,0 +1,293 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "article",
+ "name": "مقال",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "{{headline}}",
+  "subtitle": "{{standfirst}}",
+  "details": [
+   "بقلم: {{author_name}}",
+   "{{publication}}",
+   "{{publication_date}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "lead",
+   "title": "المقدمة",
+   "kind": "text",
+   "paragraphs": [
+    "{{lead_paragraph}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": 16.0,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "part_1",
+   "title": "{{section_1_heading}}",
+   "kind": "text",
+   "paragraphs": [
+    "{{section_1_text}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "pull_quote",
+   "title": "اقتباس",
+   "kind": "text",
+   "paragraphs": [
+    "«{{pull_quote}}»"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": 19.0,
+    "font": null,
+    "bold": true,
+    "italic": null,
+    "align": "center",
+    "space_before": 10.0,
+    "color": "#9B1B30"
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "part_2",
+   "title": "{{section_2_heading}}",
+   "kind": "text",
+   "paragraphs": [
+    "{{section_2_text}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "part_3",
+   "title": "{{section_3_heading}}",
+   "kind": "text",
+   "paragraphs": [
+    "{{section_3_text}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "part_4",
+   "title": "{{section_4_heading}}",
+   "kind": "text",
+   "paragraphs": [
+    "{{section_4_text}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "conclusion",
+   "title": "الخاتمة",
+   "kind": "text",
+   "paragraphs": [
+    "{{conclusion}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "about_author",
+   "title": "نبذة عن الكاتب",
+   "kind": "text",
+   "paragraphs": [
+    "{{author_bio}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": 13.5,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": 18.0,
+    "color": "#595959"
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Sakkal Majalla",
+  "heading_font": null,
+  "body_size": 15.0,
+  "heading_size": 18.0,
+  "title_size": 32.0,
+  "line_height": 1.2,
+  "paragraph_spacing": 8.0,
+  "section_spacing": 12.0,
+  "align": "right",
+  "title_align": "right",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": false,
+  "compact_entries": false,
+  "accent": "#9B1B30",
+  "text_color": "#222222",
+  "table_header_color": null
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.5,
+  "margin_bottom": 2.5,
+  "margin_left": 2.6,
+  "margin_right": 2.6,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "article",
+ "fill": null,
+ "hints": {
+  "headline": "write: the article's title as given; if none is given, a sharp headline under 12 words",
+  "standfirst": "write: one sentence under the headline that sums up the article's argument or story, under 30 words",
+  "author_name": "the writer's full name",
+  "publication": "the newspaper, magazine or website it is written for, if given",
+  "publication_date": "the date of publication, if given",
+  "lead_paragraph": "write: the opening paragraph: a strong first sentence that draws the reader in, then the article's main point, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "section_1_heading": "write: a short sub-heading for part 1 of the body (under 8 words)",
+  "section_1_text": "write: part 1 of the body: the context, or the first argument, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "section_2_heading": "write: a short sub-heading for part 2 of the body (under 8 words)",
+  "section_2_text": "write: part 2 of the body: the main evidence or the core of the argument, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "section_3_heading": "write: a short sub-heading for part 3 of the body (under 8 words)",
+  "section_3_text": "write: part 3 of the body: the other side, the implications or what should change, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "section_4_heading": "write: a short sub-heading for part 4 of the body (under 8 words); only if the facts given cover a further point -- else null",
+  "section_4_text": "write: part 4 of the body: a further point, 3-4 sentences, from the facts given; no figures, names or claims that were not given; only if the facts given cover a further point -- else null",
+  "pull_quote": "write: the article's key line: one striking sentence under 25 words, taken word for word from what you wrote in the body parts; no new claim",
+  "conclusion": "write: the closing paragraph: back to the main point, ending on a clear final thought or call, 2-3 sentences",
+  "author_bio": "write: one or two sentences about the author (name, role, expertise), only as given; null if nothing about the author is given"
+ }
+}

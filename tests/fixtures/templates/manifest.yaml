@@ -1,0 +1,291 @@
+# What each template fixture holds and what its sources say (TF2).
+#
+# The templates and the PDF/DOCX sources are built by scripts/make_template_fixtures.py.
+# The .txt sources and this file are written by hand. tests/unit/test_template_fixtures.py
+# checks the three against each other.
+#
+# template:
+#   file        the template, in this folder
+#   category    CV | Cover letter | Internship report | Business proposal | Contract | Form
+#   fill        docx | pdf_form | none (none: stored and previewed, never filled; D1)
+#   sources     files in sources/<file stem>/ that fill it
+#
+# field:
+#   key         the field's name
+#   kind        text | paragraph | date | list | table_row
+#               (list: repeated paragraphs, each item a string; table_row: a repeated
+#               table row, each item a mapping of its columns)
+#   style       how the template marks the blank:
+#                 placeholder        {{key}}
+#                 bracket            [Key]
+#                 merge_field        «Key», as a MERGEFIELD
+#                 content_control    a Word content control (w:sdt); markers are its w:tag
+#                 blank_line         Label: ____ (or dots, or underlined spaces); markers are the label
+#                 empty_cell         an empty cell beside a label cell; markers are the label
+#                 placeholder_row    a table row of placeholders, repeated once per item
+#                 empty_rows         empty rows under a header row, one per item; markers are the header
+#                 repeat_paragraph   a paragraph (a bullet) repeated once per item
+#                 form_widget        a PDF form field; markers are its field names
+#   markers     what the template shows, as Word or a PDF reader shows it
+#   where       every part it appears in: body | table | header | footer
+#   split       true when a marker is broken across runs in the XML
+#   status      what the sources give: found | missing | uncertain
+#   expected    the value, as the sources write it; null unless found
+#   candidates  for uncertain: the values the sources disagree on
+#   written     true when the value is prose the model writes, not a fact it finds
+#               (flow.md, open question 1); such fields are missing from every source
+#   leave_blank true for a line filled by hand after printing (a signature)
+#   columns     for a table_row: one key per column; items are mappings of those keys
+#   max_items   a cap the template's layout sets (three bullets)
+
+templates:
+  - file: cv_modern.docx
+    category: CV
+    fill: docx
+    sources: [old_cv.pdf, notes.txt]
+    fields:
+      - {key: full_name, kind: text, style: placeholder, markers: ["{{full_name}}"], where: [header, body], status: found, expected: Maya Rahal}
+      - {key: email, kind: text, style: placeholder, markers: ["{{email}}"], where: [body], status: found, expected: maya.rahal@example.com}
+      - {key: phone, kind: text, style: placeholder, markers: ["{{phone}}"], where: [body], split: true, status: missing, expected: null}
+      - {key: city, kind: text, style: placeholder, markers: ["{{city}}"], where: [body], status: found, expected: Beirut}
+      - {key: profile_summary, kind: paragraph, style: placeholder, markers: ["{{profile_summary}}"], where: [body], written: true, status: missing, expected: null}
+      - key: experience
+        kind: table_row
+        style: placeholder_row
+        markers: ["{{job_title}}", "{{company}}", "{{job_years}}"]
+        where: [table]
+        columns: [job_title, company, job_years]
+        status: found
+        expected:
+          - {job_title: Junior Developer, company: Northwind Labs, job_years: 2023-2024}
+          - {job_title: Software Intern, company: Bluefin Systems, job_years: "2022"}
+      - key: education
+        kind: table_row
+        style: empty_rows
+        markers: [Degree, Institution, Year]
+        where: [table]
+        columns: [degree, institution, year]
+        # One item over two empty rows: filling has to drop the row it does not use.
+        status: found
+        expected:
+          - {degree: BSc in Computer Science, institution: Cedar Valley University, year: {status: uncertain, candidates: ["2025", "2026"]}}
+      - {key: skills, kind: text, style: placeholder, markers: ["{{skills}}"], where: [body], status: found, expected: "Python, SQL, Git, Docker"}
+      - {key: date, kind: date, style: placeholder, markers: ["{{date}}"], where: [footer], split: true, status: missing, expected: null}
+
+  - file: cv_classic.docx
+    category: CV
+    fill: docx
+    sources: [profile_export.txt]
+    fields:
+      - {key: full_name, kind: text, style: bracket, markers: ["[Full Name]"], where: [body], status: found, expected: Omar Saleh}
+      - {key: street_address, kind: text, style: bracket, markers: ["[Street Address]"], where: [body], status: missing, expected: null}
+      - {key: city, kind: text, style: bracket, markers: ["[City]"], where: [body], status: found, expected: Tripoli}
+      - {key: phone, kind: text, style: bracket, markers: ["[Phone Number]"], where: [body], split: true, status: found, expected: +961 70 555 018}
+      - {key: email, kind: text, style: bracket, markers: ["[Email Address]"], where: [body], status: found, expected: omar.saleh@example.org}
+      - {key: date_of_birth, kind: date, style: bracket, markers: ["[DD/MM/YYYY]"], where: [body], status: found, expected: 12 March 2001}
+      - {key: objective, kind: paragraph, style: bracket, markers: ["[Write one or two sentences about the role you want.]"], where: [body], written: true, status: missing, expected: null}
+      - key: skills
+        kind: list
+        style: repeat_paragraph
+        markers: ["[Skill 1]", "[Skill 2]", "[Skill 3]"]
+        where: [body]
+        # Four in the source, three bullets in the template.
+        max_items: 3
+        status: found
+        expected: [Excel, QuickBooks, financial reporting, payroll]
+      - {key: languages, kind: text, style: bracket, markers: ["[Languages]"], where: [body], status: found, expected: "Arabic (native), English (fluent), French (basic)"}
+
+  - file: cover_letter.docx
+    category: Cover letter
+    fill: docx
+    sources: [job_ad.txt, about_me.txt]
+    fields:
+      - {key: sender_name, kind: text, style: placeholder, markers: ["{{sender_name}}"], where: [body], status: found, expected: Maya Rahal}
+      - {key: sender_email, kind: text, style: placeholder, markers: ["{{sender_email}}"], where: [body], status: found, expected: maya.rahal@example.com}
+      - {key: letter_date, kind: date, style: placeholder, markers: ["{{letter_date}}"], where: [body], status: missing, expected: null}
+      # Bold, dark blue, Calibri 12: the formatting the filled value has to keep.
+      - {key: recipient_name, kind: text, style: placeholder, markers: ["{{recipient_name}}"], where: [body], status: found, expected: Ms. Dana Aziz}
+      - {key: company_name, kind: text, style: placeholder, markers: ["{{company_name}}"], where: [body], status: found, expected: Bluefin Retail Co.}
+      - {key: company_address, kind: text, style: placeholder, markers: ["{{company_address}}"], where: [body], status: found, expected: "22 Harbour Street, Byblos"}
+      - {key: position, kind: text, style: placeholder, markers: ["{{position}}"], where: [body], status: found, expected: Backend Developer}
+      - {key: job_source, kind: text, style: placeholder, markers: ["{{job_source}}"], where: [body], status: found, expected: Cedar Jobs board}
+      - {key: letter_body, kind: paragraph, style: placeholder, markers: ["{{letter_body}}"], where: [body], written: true, status: missing, expected: null}
+
+  - file: internship_report.docx
+    category: Internship report
+    fill: docx
+    sources: [weekly_log.docx, supervisor_note.txt]
+    fields:
+      # A content control in the body and a [bracket] in the footer: one field, two styles.
+      - {key: student_name, kind: text, style: content_control, markers: [student_name, "[Student Name]"], where: [body, footer], status: found, expected: Maya Rahal}
+      - {key: student_id, kind: text, style: content_control, markers: [student_id], where: [body], status: found, expected: "20231187"}
+      - {key: company_name, kind: text, style: content_control, markers: [company_name], where: [header, body], status: found, expected: Northwind Labs}
+      - {key: supervisor_name, kind: text, style: content_control, markers: [supervisor_name], where: [body], status: found, expected: Eng. Karim Nassar}
+      - {key: supervisor_email, kind: text, style: content_control, markers: [supervisor_email], where: [body], status: missing, expected: null}
+      - {key: start_date, kind: date, style: content_control, markers: [start_date], where: [body], status: found, expected: 1 July 2026}
+      - {key: end_date, kind: date, style: content_control, markers: [end_date], where: [body], status: found, expected: 31 August 2026}
+      - {key: department, kind: text, style: content_control, markers: [department], where: [body], status: found, expected: Engineering}
+      - {key: introduction, kind: paragraph, style: bracket, markers: ["[Introduce the company and your role.]"], where: [body], written: true, status: missing, expected: null}
+      - key: tasks
+        kind: table_row
+        style: empty_rows
+        markers: [Week, Main task]
+        where: [table]
+        columns: [week, main_task]
+        # Four items over one empty row: filling has to add rows.
+        status: found
+        expected:
+          - {week: Week 1, main_task: Set up the development environment and read the codebase}
+          - {week: Week 2, main_task: Wrote unit tests for the invoice module}
+          - {week: Week 3, main_task: Built a CSV export for the reporting tool}
+          - {week: Week 4, main_task: Presented the export feature to the team}
+      - {key: conclusion, kind: paragraph, style: bracket, markers: ["[Summarise what you learned.]"], where: [body], written: true, status: missing, expected: null}
+
+  - file: business_proposal.docx
+    category: Business proposal
+    fill: docx
+    sources: [meeting_notes.txt, pricing.txt]
+    fields:
+      - {key: client_name, kind: text, style: empty_cell, markers: [Client, "{{client_name}}"], where: [header, table], status: found, expected: Cedar Bakery}
+      - {key: project_title, kind: text, style: empty_cell, markers: [Project title], where: [table], status: found, expected: Online Ordering Website}
+      - {key: prepared_by, kind: text, style: empty_cell, markers: [Prepared by], where: [table], status: found, expected: Northwind Labs}
+      - {key: proposal_date, kind: date, style: empty_cell, markers: [Date], where: [table], status: missing, expected: null}
+      # "Contact person" is merged down over both rows; the label is the pair.
+      - {key: contact_name, kind: text, style: empty_cell, markers: [Contact person, Name], where: [table], status: found, expected: Rami Sfeir}
+      - {key: contact_email, kind: text, style: empty_cell, markers: [Contact person, Email], where: [table], status: found, expected: rami.sfeir@example.com}
+      # The value cell is merged across two columns.
+      - {key: project_summary, kind: paragraph, style: empty_cell, markers: [Summary], where: [table], written: true, status: missing, expected: null}
+      - key: budget
+        kind: table_row
+        style: empty_rows
+        markers: [Item, Quantity, Unit price, Total]
+        where: [table]
+        columns: [item, quantity, unit_price, total]
+        status: found
+        expected:
+          - {item: Website design, quantity: "1", unit_price: "3,000 USD", total: "3,000 USD"}
+          - {item: Ordering and pickup module, quantity: "1", unit_price: "6,400 USD", total: "6,400 USD"}
+          - {item: Hosting and support (months), quantity: "12", unit_price: 250 USD, total: "3,000 USD"}
+      # The pricing sheet and the call disagree: uncertain, never a silent pick.
+      - {key: grand_total, kind: text, style: empty_cell, markers: [Grand total], where: [table], status: uncertain, expected: null, candidates: ["12,400 USD", "11,900 USD"]}
+      - {key: timeline, kind: text, style: blank_line, markers: ["Timeline:"], where: [body], status: found, expected: 8 weeks}
+
+  - file: service_contract.docx
+    category: Contract
+    fill: docx
+    sources: [deal_summary.txt]
+    fields:
+      - {key: agreement_date, kind: date, style: merge_field, markers: [«Agreement_Date»], where: [body], status: missing, expected: null}
+      # Three times each, and the provider as a complex field, the others as w:fldSimple.
+      - {key: provider_name, kind: text, style: merge_field, markers: [«Provider_Name»], where: [body], status: found, expected: Northwind Labs SARL}
+      - {key: client_name, kind: text, style: merge_field, markers: [«Client_Name»], where: [body], status: found, expected: Bluefin Retail Co.}
+      - {key: service_description, kind: paragraph, style: merge_field, markers: [«Service_Description»], where: [body], status: found, expected: "maintenance and support of the Bluefin online store, up to 20 hours a month"}
+      - {key: fee_amount, kind: text, style: merge_field, markers: [«Fee_Amount»], where: [body], status: found, expected: "3,500 USD per month"}
+      - {key: payment_days, kind: text, style: merge_field, markers: [«Payment_Days»], where: [body], status: found, expected: "30"}
+      - {key: start_date, kind: date, style: merge_field, markers: [«Start_Date»], where: [body], status: found, expected: 1 November 2026}
+      - {key: end_date, kind: date, style: merge_field, markers: [«End_Date»], where: [body], status: found, expected: 31 October 2027}
+      - {key: provider_signatory, kind: text, style: blank_line, markers: [For the Provider, "Name:"], where: [table], status: found, expected: Nadia Karam}
+      - {key: client_signatory, kind: text, style: blank_line, markers: [For the Client, "Name:"], where: [table], status: found, expected: George Abboud}
+      # Two blanks on one line, both signed by hand.
+      - {key: provider_signature, kind: text, style: blank_line, markers: [For the Provider, "Signature:"], where: [table], leave_blank: true, status: missing, expected: null}
+      - {key: provider_signed_on, kind: date, style: blank_line, markers: [For the Provider, "Date:"], where: [table], leave_blank: true, status: missing, expected: null}
+      - {key: client_signature, kind: text, style: blank_line, markers: [For the Client, "Signature:"], where: [table], leave_blank: true, status: missing, expected: null}
+      - {key: client_signed_on, kind: date, style: blank_line, markers: [For the Client, "Date:"], where: [table], leave_blank: true, status: missing, expected: null}
+
+  - file: general_form.docx
+    category: Form
+    fill: docx
+    sources: [applicant_details.txt]
+    fields:
+      - {key: full_name, kind: text, style: blank_line, markers: ["Full name:"], where: [body], status: found, expected: Lina Farah}
+      # No space between the label and the line.
+      - {key: date_of_birth, kind: date, style: blank_line, markers: ["Date of birth:"], where: [body], status: found, expected: 5 May 1999}
+      # Two blanks on one line.
+      - {key: nationality, kind: text, style: blank_line, markers: ["Nationality:"], where: [body], status: found, expected: Lebanese}
+      - {key: gender, kind: text, style: blank_line, markers: ["Gender:"], where: [body], status: missing, expected: null}
+      # Underlined non-breaking spaces, not underscores.
+      - {key: address, kind: text, style: blank_line, markers: ["Address:"], where: [body], status: found, expected: "14 Olive Tree Road, Zahle"}
+      - {key: phone, kind: text, style: blank_line, markers: ["Phone:"], where: [body], status: found, expected: +961 3 555 742}
+      # Dots, not underscores.
+      - {key: email, kind: text, style: blank_line, markers: ["Email:"], where: [body], status: found, expected: lina.farah@example.com}
+      - {key: emergency_name, kind: text, style: empty_cell, markers: [Name], where: [table], status: found, expected: Samir Farah}
+      - {key: emergency_relationship, kind: text, style: empty_cell, markers: [Relationship], where: [table], status: found, expected: brother}
+      - {key: emergency_phone, kind: text, style: empty_cell, markers: [Emergency contact, Phone], where: [table], status: found, expected: +961 3 555 109}
+      - {key: signature, kind: text, style: blank_line, markers: ["Signature:"], where: [body], leave_blank: true, status: missing, expected: null}
+      - {key: signed_on, kind: date, style: blank_line, markers: ["Date:"], where: [body], leave_blank: true, status: missing, expected: null}
+
+  - file: arabic_cv.docx
+    category: CV
+    fill: docx
+    sources: [notes_ar.txt]
+    fields:
+      - {key: full_name, kind: text, style: bracket, markers: ["[الاسم الكامل]"], where: [body, footer], status: found, expected: ريم عيسى}
+      # A Latin placeholder inside a right-to-left paragraph.
+      - {key: email, kind: text, style: placeholder, markers: ["{{email}}"], where: [body], status: found, expected: reem.issa@example.com}
+      - {key: phone, kind: text, style: blank_line, markers: ["رقم الهاتف:"], where: [body], status: missing, expected: null}
+      - {key: city, kind: text, style: bracket, markers: ["[المدينة]"], where: [body], status: found, expected: صيدا}
+      - key: experience
+        kind: table_row
+        style: placeholder_row
+        markers: ["[المسمى]", "[الشركة]", "[السنوات]"]
+        where: [table]
+        columns: [job_title, company, years]
+        status: found
+        expected:
+          - {job_title: محاسبة مبتدئة, company: شركة الأرز للتجارة, years: 2022 إلى 2024}
+          - {job_title: مساعدة إدارية, company: مكتب النخيل, years: 2020 إلى 2022}
+      # Three fields in one paragraph.
+      - {key: degree, kind: text, style: bracket, markers: ["[الشهادة]"], where: [body], status: found, expected: بكالوريوس في المحاسبة}
+      - {key: university, kind: text, style: bracket, markers: ["[الجامعة]"], where: [body], status: found, expected: جامعة الساحل}
+      - {key: graduation_year, kind: text, style: bracket, markers: ["[سنة التخرج]"], where: [body], status: found, expected: "2021"}
+
+  - file: meeting_minutes.docx
+    category: Form
+    fill: docx
+    sources: [meeting_notes.txt]
+    fields:
+      - {key: team_name, kind: text, style: placeholder, markers: ["{{ team_name }}"], where: [header], status: found, expected: product team}
+      # Spaces inside the braces.
+      - {key: meeting_date, kind: date, style: placeholder, markers: ["{{ meeting_date }}"], where: [body], status: found, expected: 19 October 2026}
+      # Capitalised key.
+      - {key: chair, kind: text, style: placeholder, markers: ["{{Chair}}"], where: [body], status: found, expected: Hala Mrad}
+      - {key: location, kind: text, style: placeholder, markers: ["{{location}}"], where: [body], status: found, expected: Room 2B}
+      - key: attendees
+        kind: list
+        style: repeat_paragraph
+        markers: ["{{attendee}}"]
+        where: [body]
+        status: found
+        expected: [Hala Mrad, Tarek Bou Saab, Joanna Rizk]
+      # In a table nested inside a cell.
+      - {key: decision, kind: text, style: placeholder, markers: ["{{decision}}"], where: [table], status: found, expected: "move 2,000 USD from ads to user research"}
+      - {key: decision_owner, kind: text, style: placeholder, markers: ["{{decision_owner}}"], where: [table], status: found, expected: Tarek}
+      - key: actions
+        kind: table_row
+        style: placeholder_row
+        markers: ["{{action}}", "{{action_owner}}", "{{action_due}}"]
+        where: [table]
+        columns: [action, action_owner, action_due]
+        status: found
+        expected:
+          - {action: draft the user research plan, action_owner: Joanna, action_due: 2 November 2026}
+          - {action: update the budget sheet, action_owner: Tarek, action_due: 30 October 2026}
+      - {key: next_meeting, kind: date, style: placeholder, markers: ["{{next_meeting}}"], where: [body], status: missing, expected: null}
+
+  - file: registration_form.pdf
+    category: Form
+    fill: pdf_form
+    sources: [registration_email.txt]
+    fields:
+      - {key: full_name, kind: text, style: form_widget, markers: [full_name], where: [body], status: found, expected: Lina Farah}
+      - {key: email, kind: text, style: form_widget, markers: [email], where: [body], status: found, expected: lina.farah@example.com}
+      - {key: date_of_birth, kind: date, style: form_widget, markers: [date_of_birth], where: [body], status: found, expected: 5 May 1999}
+      - {key: phone, kind: text, style: form_widget, markers: [phone], where: [body], status: missing, expected: null}
+      - {key: course, kind: text, style: form_widget, markers: [course], where: [body], status: found, expected: Data Analysis with Python}
+
+  # Blank lines drawn as text, no form fields: stored and previewed, never filled (D1).
+  - file: flat_application.pdf
+    category: Form
+    fill: none
+    sources: []
+    fields: []

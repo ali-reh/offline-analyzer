@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build / packaging
+build/
+dist/
+
+# Local runtime data and model weights (never commit)
+data/*
+!data/.gitkeep
+models/*
+!models/README.md
+
+# Secrets / machine-local config
+.env
+config/local.toml
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Test / run logs
+*.out
+*.log

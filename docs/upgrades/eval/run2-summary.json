@@ -1,0 +1,124 @@
+{
+ "create": {
+  "run": 100,
+  "passed": 100,
+  "rate": 100.0,
+  "seconds": 381,
+  "failures": []
+ },
+ "fill": {
+  "run": 117,
+  "passed": 117,
+  "rate": 100.0,
+  "seconds": 1436,
+  "failures": []
+ },
+ "edit-styling": {
+  "run": 121,
+  "passed": 120,
+  "rate": 99.2,
+  "seconds": 207,
+  "failures": [
+   {
+    "id": "style-vague-11",
+    "said": "no colours, keep it black",
+    "problems": [
+     "the change asked for is not there"
+    ]
+   }
+  ]
+ },
+ "edit-structure": {
+  "run": 100,
+  "passed": 97,
+  "rate": 97.0,
+  "seconds": 248,
+  "failures": [
+   {
+    "id": "structure-model-6",
+    "said": "rewrite the summary to sound more confident",
+    "problems": [
+     "the change is not there (I could not make that change: Summary: the new wording added facts you did not give, so I kept it. Can you say it anothe)"
+    ]
+   },
+   {
+    "id": "structure-model-2-3",
+    "said": "remove my first job",
+    "problems": [
+     "the change is not there (I could not make that change: remove_entry: which entry? give its title or number. Can you say it another way?)"
+    ]
+   },
+   {
+    "id": "structure-model-3-3",
+    "said": "remove my first job",
+    "problems": [
+     "the change is not there (I could not make that change: remove_entry: which entry? give its title or number. Can you say it another way?)"
+    ]
+   }
+  ]
+ },
+ "fit": {
+  "run": 104,
+  "passed": 104,
+  "rate": 100.0,
+  "seconds": 44,
+  "failures": []
+ },
+ "chains": {
+  "run": 146,
+  "passed": 141,
+  "rate": 96.6,
+  "seconds": 205,
+  "failures": [
+   {
+    "id": "chain-0-step-19",
+    "said": "make the summary shorter",
+    "problems": [
+     "step 19 'make the summary shorter' not there (I could not make that change: Profile: the new wording added facts you did not give, so I kept it. C)"
+    ]
+   },
+   {
+    "id": "chain-1-step-19",
+    "said": "make the summary shorter",
+    "problems": [
+     "step 19 'make the summary shorter' not there (I could not make that change: Profile: the new wording added facts you did not give, so I kept it. C)"
+    ]
+   },
+   {
+    "id": "chain-2-step-19",
+    "said": "make the summary shorter",
+    "problems": [
+     "step 19 'make the summary shorter' not there (I could not make that change: Summary: the new wording added facts you did not give, so I kept it. C)"
+    ]
+   },
+   {
+    "id": "chain-3-step-19",
+    "said": "make the summary shorter",
+    "problems": [
+     "step 19 'make the summary shorter' not there (I could not make that change: Summary: the new wording added facts you did not give, so I kept it. C)"
+    ]
+   },
+   {
+    "id": "chain-4-step-19",
+    "said": "make the summary shorter",
+    "problems": [
+     "step 19 'make the summary shorter' not there (I could not make that change: Summary: the new wording added facts you did not give, so I kept it. C)"
+    ]
+   }
+  ]
+ },
+ "in-place": {
+  "run": 100,
+  "passed": 100,
+  "rate": 100.0,
+  "seconds": 404,
+  "failures": []
+ },
+ "export": {
+  "run": 100,
+  "passed": 100,
+  "rate": 100.0,
+  "seconds": 123,
+  "failures": []
+ }
+}

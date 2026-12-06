@@ -1,0 +1,6 @@
+Notes for my new CV (October 2026)
+
+- Name: Maya Rahal
+- Email: maya.rahal@example.com
+- I now graduate in 2026, not 2025, because I added a minor in Data Science.
+- The Northwind Labs contract ended in 2024.

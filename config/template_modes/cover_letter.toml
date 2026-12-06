@@ -1,0 +1,19 @@
+name = "Cover letter"
+match = ["cover letter", "motivation letter", "letter"]
+style = "formal"
+prompt = """This is a cover letter. Write in the first person, keep it to one page, and
+name the position and the company exactly as the user gave them."""
+required_sections = []
+
+[[rules]]
+kind = "required"
+fields = ["recipient", "position", "company"]
+severity = "blocking"
+message = "a cover letter needs it"
+
+[[rules]]
+kind = "max_words"
+fields = ["body", "paragraph", "motivation"]
+limit = 250
+severity = "warning"
+message = "is long for a one-page letter"

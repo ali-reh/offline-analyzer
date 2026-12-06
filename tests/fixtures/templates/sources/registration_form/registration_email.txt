@@ -1,0 +1,4 @@
+From the course registration email
+
+Hi, I would like to register for the Data Analysis with Python course.
+My name is Lina Farah, email lina.farah@example.com, born 5 May 1999.

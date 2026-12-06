@@ -1,0 +1,18 @@
+name = "Contract"
+match = ["contract", "agreement", "عقد"]
+style = "formal"
+prompt = """This is a contract. Party names, amounts and dates must be exactly as the
+user gave them and the same everywhere they appear. Never reword a clause."""
+required_sections = []
+
+[[rules]]
+kind = "same_value"
+groups = [["provider_name", "for_the_provider_name"], ["client_name", "for_the_client_name"]]
+severity = "warning"
+message = "names a party differently in different places"
+
+[[rules]]
+kind = "required"
+fields = ["fee", "start_date", "end_date"]
+severity = "blocking"
+message = "a contract needs it"

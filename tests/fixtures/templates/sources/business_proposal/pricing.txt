@@ -1,0 +1,8 @@
+Pricing sheet - Online Ordering Website
+
+Item | Quantity | Unit price | Total
+Website design | 1 | 3,000 USD | 3,000 USD
+Ordering and pickup module | 1 | 6,400 USD | 6,400 USD
+Hosting and support (months) | 12 | 250 USD | 3,000 USD
+
+Grand total: 12,400 USD

@@ -1,0 +1,294 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "internship_report",
+ "name": "Internship Report",
+ "language": "en",
+ "format": "docx",
+ "header": {
+  "title": "{{report_title}}",
+  "subtitle": "Internship Report",
+  "details": [
+   "{{student_name}}",
+   "{{university}}",
+   "{{company}}",
+   "{{internship_dates}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "acknowledgements",
+   "title": "Acknowledgements",
+   "kind": "text",
+   "paragraphs": [
+    "{{acknowledgements}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "introduction",
+   "title": "Introduction",
+   "kind": "text",
+   "paragraphs": [
+    "{{introduction}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "about_the_company",
+   "title": "About the Company",
+   "kind": "text",
+   "paragraphs": [
+    "{{company_overview}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "supervision",
+   "title": "Supervision",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "Supervisor",
+     "value": "{{supervisor}}"
+    },
+    {
+     "label": "Department",
+     "value": "{{department}}"
+    },
+    {
+     "label": "Academic Advisor",
+     "value": "{{academic_advisor}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "tasks_and_responsibilities",
+   "title": "Tasks and Responsibilities",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{tasks}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "tasks",
+   "charts": []
+  },
+  {
+   "id": "skills_gained",
+   "title": "Skills Gained",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{skills_gained}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "skills_gained",
+   "charts": []
+  },
+  {
+   "id": "challenges",
+   "title": "Challenges",
+   "kind": "text",
+   "paragraphs": [
+    "{{challenges}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "conclusion",
+   "title": "Conclusion",
+   "kind": "text",
+   "paragraphs": [
+    "{{conclusion}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Georgia",
+  "heading_font": "Cambria",
+  "body_size": 11.5,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.35,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "left",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": true,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F5F7FA"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.2,
+  "margin_bottom": 2.2,
+  "margin_left": 2.5,
+  "margin_right": 2.5,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "internship_report",
+ "fill": null,
+ "hints": {
+  "acknowledgements": "write: thanks to the people named",
+  "introduction": "write: the internship: where, when, the role",
+  "company_overview": "write: what the company does, from the facts given",
+  "challenges": "write: the challenges named and how they were handled",
+  "conclusion": "write: what the internship taught, 2-3 sentences",
+  "report_title": "e.g. Internship at Cedar Retail"
+ }
+}

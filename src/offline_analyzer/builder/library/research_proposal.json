@@ -1,0 +1,445 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "research_proposal",
+ "name": "Research proposal",
+ "language": "en",
+ "format": "docx",
+ "header": {
+  "title": "{{research_title}}",
+  "subtitle": "Research proposal",
+  "details": []
+ },
+ "sections": [
+  {
+   "id": "cover",
+   "title": "Title page",
+   "kind": "text",
+   "paragraphs": [
+    "**Researcher:** {{researcher_name}}",
+    "**Supervisor:** {{supervisor_name}}",
+    "**Programme:** {{degree_programme}}",
+    "**Department:** {{department}}",
+    "**Institution:** {{institution}}",
+    "**Date:** {{date}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "center",
+    "space_before": 36.0,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "abstract",
+   "title": "Abstract",
+   "kind": "text",
+   "paragraphs": [
+    "{{abstract}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "introduction",
+   "title": "Introduction",
+   "kind": "text",
+   "paragraphs": [
+    "{{introduction}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "research_problem",
+   "title": "Research problem",
+   "kind": "text",
+   "paragraphs": [
+    "{{research_problem}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "research_questions",
+   "title": "Research questions",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{research_questions}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "research_questions",
+   "charts": []
+  },
+  {
+   "id": "objectives",
+   "title": "Research objectives",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{objectives}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "objectives",
+   "charts": []
+  },
+  {
+   "id": "significance",
+   "title": "Significance of the study",
+   "kind": "text",
+   "paragraphs": [
+    "{{significance}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "literature_review",
+   "title": "Literature review",
+   "kind": "text",
+   "paragraphs": [
+    "{{literature_review}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "methodology",
+   "title": "Methodology",
+   "kind": "text",
+   "paragraphs": [
+    "**Research design:** {{research_design}}",
+    "**Population and sample:** {{population_sample}}",
+    "**Data collection:** {{data_collection}}",
+    "**Data analysis:** {{data_analysis}}",
+    "**Ethical considerations:** {{ethical_considerations}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "timeline",
+   "title": "Timeline",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "Stage",
+     "Period",
+     "Output"
+    ],
+    "rows": [
+     [
+      "{{timeline.stage}}",
+      "{{timeline.period}}",
+      "{{timeline.output}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "timeline",
+   "charts": []
+  },
+  {
+   "id": "expected_results",
+   "title": "Expected results",
+   "kind": "text",
+   "paragraphs": [
+    "{{expected_results}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "references",
+   "title": "References",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{references}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "references",
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Cambria",
+  "heading_font": null,
+  "body_size": 11.5,
+  "heading_size": 14.0,
+  "title_size": 24.0,
+  "line_height": 1.4,
+  "paragraph_spacing": 6.0,
+  "section_spacing": 16.0,
+  "align": "justify",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "number",
+  "dividers": false,
+  "compact_entries": false,
+  "accent": "#14505C",
+  "text_color": null,
+  "table_header_color": "#D6E8EB"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.5,
+  "margin_bottom": 2.5,
+  "margin_left": 2.5,
+  "margin_right": 2.5,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [
+  {
+   "target": "title",
+   "name": "",
+   "prop": "space_before",
+   "value": 120
+  },
+  {
+   "target": "section_heading",
+   "name": "Abstract",
+   "prop": "page_break_before",
+   "value": true
+  },
+  {
+   "target": "document",
+   "name": "",
+   "prop": "page_numbers",
+   "value": "bottom center"
+  }
+ ],
+ "source_template": "research_proposal",
+ "fill": null,
+ "hints": {
+  "research_title": "write: the research title as given; if none is given, a precise academic title (under 20 words) from the topic described",
+  "researcher_name": "the researcher's (student's) full name",
+  "supervisor_name": "the supervisor's name with academic title, as given",
+  "degree_programme": "the degree and programme, e.g. MSc in Public Health",
+  "department": "the department or faculty",
+  "institution": "the university or institution",
+  "date": "the date of the proposal or its submission",
+  "abstract": "write: the abstract in 4 sentences: the problem, the aim, the method and the expected contribution; no figures, names or claims that were not given",
+  "introduction": "write: the topic, its context and why it matters now, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "research_problem": "write: the precise problem or gap the research addresses, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "research_questions": "write: the research questions given; if none are given, 2-3 questions that follow directly from the research problem; each item one question",
+  "objectives": "write: 3-4 research objectives, each starting with a verb (e.g. 'To assess ...'), from the facts given",
+  "significance": "write: why the study matters: its scientific and practical contribution and who will use it, 2-3 sentences",
+  "literature_review": "write: what the earlier studies named in the sources found and the gap this study fills, 3-4 sentences; cite only authors and studies given, never invent one",
+  "research_design": "write: the research design and approach (e.g. survey, case study, experiment), 1-2 sentences, as given",
+  "population_sample": "write: the population, the sample and how it is chosen, sizes only as given, 1-2 sentences",
+  "data_collection": "write: the instruments and how the data are collected (questionnaire, interviews, records), 1-2 sentences, as given",
+  "data_analysis": "write: how the data will be analysed (methods, software), 1-2 sentences, as given",
+  "ethical_considerations": "write: ethical approval, consent and confidentiality, 1-2 sentences, from the facts given; null if nothing is given",
+  "timeline": "one row per stage of the research, in order",
+  "timeline.stage": "the stage, e.g. literature review, data collection, writing",
+  "timeline.period": "when: months or dates, as given",
+  "timeline.output": "what the stage produces, as given; else null",
+  "expected_results": "write: what the research is expected to produce and contribute, 2-3 sentences; no predicted figures",
+  "references": "one reference per item, exactly as given (authors, year, title, source); never invent or complete a reference"
+ }
+}

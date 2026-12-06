@@ -1,0 +1,293 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "blog_article",
+ "name": "Blog article",
+ "language": "en",
+ "format": "docx",
+ "header": {
+  "title": "{{post_title}}",
+  "subtitle": "",
+  "details": [
+   "By {{author_name}}",
+   "{{publish_date}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "intro",
+   "title": "Introduction",
+   "kind": "text",
+   "paragraphs": [
+    "{{intro_hook}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": 12.5,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "part_1",
+   "title": "{{section_1_heading}}",
+   "kind": "text",
+   "paragraphs": [
+    "{{section_1_text}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "part_2",
+   "title": "{{section_2_heading}}",
+   "kind": "text",
+   "paragraphs": [
+    "{{section_2_text}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "part_3",
+   "title": "{{section_3_heading}}",
+   "kind": "text",
+   "paragraphs": [
+    "{{section_3_text}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "part_4",
+   "title": "{{section_4_heading}}",
+   "kind": "text",
+   "paragraphs": [
+    "{{section_4_text}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "part_5",
+   "title": "{{section_5_heading}}",
+   "kind": "text",
+   "paragraphs": [
+    "{{section_5_text}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "key_takeaways",
+   "title": "Key takeaways",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{key_takeaways}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "key_takeaways",
+   "charts": []
+  },
+  {
+   "id": "conclusion",
+   "title": "Final thoughts",
+   "kind": "text",
+   "paragraphs": [
+    "{{conclusion}}",
+    "**{{call_to_action}}**"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Segoe UI",
+  "heading_font": null,
+  "body_size": 11.0,
+  "heading_size": 15.0,
+  "title_size": 28.0,
+  "line_height": 1.45,
+  "paragraph_spacing": 9.0,
+  "section_spacing": 16.0,
+  "align": "left",
+  "title_align": "left",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "check",
+  "dividers": false,
+  "compact_entries": false,
+  "accent": "#C05621",
+  "text_color": "#2B2B2B",
+  "table_header_color": null
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.3,
+  "margin_bottom": 2.3,
+  "margin_left": 2.5,
+  "margin_right": 2.5,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "blog_article",
+ "fill": null,
+ "hints": {
+  "post_title": "write: the post's title as given; if none is given, a catchy title under 10 words, in sentence case",
+  "author_name": "the writer's name",
+  "publish_date": "the date it is published, if given",
+  "intro_hook": "write: an opening of 2-3 sentences that hooks the reader (a question, a relatable problem or a striking fact given), then says what the post covers",
+  "section_1_heading": "write: a short sub-heading for part 1 of the body (under 8 words, in sentence case)",
+  "section_1_text": "write: part 1 of the body: the first main point, explained simply, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "section_2_heading": "write: a short sub-heading for part 2 of the body (under 8 words, in sentence case)",
+  "section_2_text": "write: part 2 of the body: the second main point, with an example or tip if one is given, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "section_3_heading": "write: a short sub-heading for part 3 of the body (under 8 words, in sentence case)",
+  "section_3_text": "write: part 3 of the body: the third main point, with an example or tip if one is given, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "section_4_heading": "write: a short sub-heading for part 4 of the body (under 8 words, in sentence case); only if the facts given cover a further point -- else null",
+  "section_4_text": "write: part 4 of the body: a fourth point, 3-4 sentences, from the facts given; no figures, names or claims that were not given; only if the facts given cover a further point -- else null",
+  "section_5_heading": "write: a short sub-heading for part 5 of the body (under 8 words, in sentence case); only if the facts given cover a further point -- else null",
+  "section_5_text": "write: part 5 of the body: a fifth point, 3-4 sentences, from the facts given; no figures, names or claims that were not given; only if the facts given cover a further point -- else null",
+  "key_takeaways": "write: 3-5 key takeaways, each one short sentence",
+  "conclusion": "write: a short wrap-up of 2-3 sentences",
+  "call_to_action": "write: one sentence telling the reader what to do next (try, share, comment, subscribe or get in touch), from the request; under 15 words"
+ }
+}

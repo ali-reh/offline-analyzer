@@ -1,0 +1,7 @@
+JOB ADVERT (copied from the Cedar Jobs board, 14 October 2026)
+
+Bluefin Retail Co. is hiring a Backend Developer.
+Office: 22 Harbour Street, Byblos
+Apply to: Ms. Dana Aziz, Hiring Manager
+Send your CV and a cover letter by 15 November 2026.
+We use Python, PostgreSQL and Docker.

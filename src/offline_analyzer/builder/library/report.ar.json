@@ -1,0 +1,229 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "report",
+ "name": "الإبلاغ",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "{{report_title}}",
+  "subtitle": "{{subtitle}}",
+  "details": [
+   "{{author}}",
+   "{{organization}}",
+   "{{date}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "summary",
+   "title": "ملخص",
+   "kind": "text",
+   "paragraphs": [
+    "{{summary}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "introduction",
+   "title": "مقدمة",
+   "kind": "text",
+   "paragraphs": [
+    "{{introduction}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "findings",
+   "title": "النتائج",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{findings}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "findings",
+   "charts": []
+  },
+  {
+   "id": "analysis",
+   "title": "التحليل",
+   "kind": "text",
+   "paragraphs": [
+    "{{analysis}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "recommendations",
+   "title": "التوصيات",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{recommendations}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "recommendations",
+   "charts": []
+  },
+  {
+   "id": "conclusion",
+   "title": "الخاتمة",
+   "kind": "text",
+   "paragraphs": [
+    "{{conclusion}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Tahoma",
+  "heading_font": "Tahoma",
+  "body_size": 12.0,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.45,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "justify",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F0F8FF"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.24,
+  "margin_bottom": 2.24,
+  "margin_left": 2.54,
+  "margin_right": 2.54,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "report",
+ "fill": null,
+ "hints": {
+  "summary": "write: 3-4 sentences: the purpose and the main findings",
+  "introduction": "write: why the report was written and what it covers",
+  "findings": "اكتب نتيجة واحدة من البحث أو التحليل",
+  "analysis": "write: what the findings mean, from the facts given",
+  "recommendations": "write: 2-4 recommendations that follow from the findings",
+  "conclusion": "write: the conclusion in 2-3 sentences",
+  "report_title": "write: a short title for the report, from the request"
+ }
+}

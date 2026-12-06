@@ -1,0 +1,343 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "cv",
+ "name": "سيرة ذاتية",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "{{full_name}}",
+  "subtitle": "{{headline}}",
+  "details": [
+   "{{email}}",
+   "{{phone}}",
+   "{{location}}",
+   "{{links}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "summary",
+   "title": "ملخص",
+   "kind": "text",
+   "paragraphs": [
+    "{{summary}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "experience",
+   "title": "الخبرات العملية",
+   "kind": "entries",
+   "paragraphs": [],
+   "items": [],
+   "entries": [
+    {
+     "title": "{{experience.title}}",
+     "org": "{{experience.company}}",
+     "location": "{{experience.location}}",
+     "dates": "{{experience.dates}}",
+     "text": "",
+     "bullets": [
+      "{{experience.achievements}}"
+     ]
+    }
+   ],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "experience",
+   "charts": []
+  },
+  {
+   "id": "projects",
+   "title": "المشاريع",
+   "kind": "entries",
+   "paragraphs": [],
+   "items": [],
+   "entries": [
+    {
+     "title": "{{projects.project}}",
+     "org": "",
+     "location": "",
+     "dates": "{{projects.dates}}",
+     "text": "{{projects.description}}",
+     "bullets": [
+      "{{projects.details}}"
+     ]
+    }
+   ],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "projects",
+   "charts": []
+  },
+  {
+   "id": "education",
+   "title": "التعليم",
+   "kind": "entries",
+   "paragraphs": [],
+   "items": [],
+   "entries": [
+    {
+     "title": "{{education.degree}}",
+     "org": "{{education.school}}",
+     "location": "",
+     "dates": "{{education.dates}}",
+     "text": "{{education.details}}",
+     "bullets": []
+    }
+   ],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "education",
+   "charts": []
+  },
+  {
+   "id": "skills",
+   "title": "المهارات",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{skills}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "skills",
+   "charts": []
+  },
+  {
+   "id": "languages",
+   "title": "اللغات",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{languages}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "languages",
+   "charts": []
+  },
+  {
+   "id": "certifications",
+   "title": "الشهادات",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{certifications}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "certifications",
+   "charts": []
+  },
+  {
+   "id": "المعلومات_الإضافية",
+   "title": "المعلومات الإضافية",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "البريد الإلكتروني",
+     "value": "{{email}}"
+    },
+    {
+     "label": "رقم الهاتف",
+     "value": "{{phone}}"
+    },
+    {
+     "label": "الموقع الجغرافي",
+     "value": "{{location}}"
+    },
+    {
+     "label": "روابط إضافية",
+     "value": "{{links}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Tahoma",
+  "heading_font": "Arial",
+  "body_size": 12.0,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.45,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "justify",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F5F7FA"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.24,
+  "margin_bottom": 2.24,
+  "margin_left": 2.54,
+  "margin_right": 2.54,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "cv",
+ "fill": null,
+ "hints": {
+  "summary": "write: 2-3 sentences on who they are and what they offer, from the facts given",
+  "experience.achievements": "what they did and achieved there, one per bullet, as given",
+  "projects.description": "what it is and what it was built with, as given",
+  "projects.details": "its further points as given, one per bullet; else null",
+  "education.details": "option or track, grade, honours, thesis -- if given",
+  "certifications": "one certificate per item, with year if given",
+  "skills": "as the sources group them, one group per item ('Programming languages: TypeScript, SQL, Python'); one skill per item when they are not grouped",
+  "languages": "one language per item, with level if given",
+  "full_name": "the person's full name",
+  "headline": "their job title or target role, e.g. Data Analyst",
+  "email": "email address",
+  "phone": "phone number",
+  "location": "city, country",
+  "links": "every link given (LinkedIn, GitHub, portfolio), as written",
+  "experience": "jobs, newest first",
+  "experience.title": "job title",
+  "experience.company": "employer",
+  "experience.location": "city of that job, only when the sources say where that job was (the person's home city is not the job's); else null",
+  "experience.dates": "e.g. 2021 - Present",
+  "education": "degrees and schools, newest first",
+  "education.degree": "degree and field",
+  "education.school": "school or university",
+  "education.dates": "years",
+  "projects": "every project given, newest first",
+  "projects.dates": "when, only if given; else null",
+  "projects.project": "the project's name"
+ }
+}

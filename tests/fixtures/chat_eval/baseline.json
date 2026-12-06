@@ -1,0 +1,601 @@
+{
+  "created": "2026-10-22T13:41:58+00:00",
+  "questions_digest": "2f25f2d8bc213dd2",
+  "setup": {
+    "model": "qwen3:8b",
+    "top_k": 16,
+    "context_tokens": 9500,
+    "min_similarity": 0.15,
+    "n_ctx": 16384
+  },
+  "metrics": {
+    "answerable": 59,
+    "unanswerable": 14,
+    "hit@1": 0.746,
+    "hit@3": 0.983,
+    "hit@16": 1.0,
+    "citation_document": 0.949,
+    "citation_page": 0.949,
+    "facts_present": 0.881,
+    "not_found_rate": 0.857,
+    "library": 8,
+    "library_facts": 1.0,
+    "check_language": 1.0,
+    "check_echo": 1.0,
+    "check_citations": 0.988,
+    "check_forbid": 0.917,
+    "check_route": 0.875,
+    "check_list_length": 1.0,
+    "latency_p50_ms": 1912,
+    "latency_p95_ms": 9697
+  },
+  "questions": {
+    "rent-en": {
+      "question": "What is the monthly rent in Contract No. 77?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "notice-en": {
+      "question": "How much notice is needed to end the lease for Contract No. 77?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "tenant-en": {
+      "question": "Who is the tenant in Contract No. 77?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "rent-78": {
+      "question": "What is the rent in Contract No. 78?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "tenant-78": {
+      "question": "Who is the tenant in Contract No. 78?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "start-78": {
+      "question": "When does the lease for Contract No. 78 start?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "rent-ar": {
+      "question": "ما هي قيمة الأجرة الشهرية في عقد الإيجار رقم 91؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "rent-ar-asked-in-english": {
+      "question": "What is the rent in the Arabic lease, contract 91?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "tenant-ar-asked-in-english": {
+      "question": "Who is the tenant of the Arabic lease number 91?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "duration-ar": {
+      "question": "ما مدة عقد الإيجار رقم 91؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "notice-ar": {
+      "question": "ما مدة الإشعار المطلوبة لإنهاء عقد الإيجار رقم 91؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "leave-ar": {
+      "question": "كم يوم إجازة سنوية يستحق الموظف؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "leave-request-ar": {
+      "question": "متى يجب تقديم طلب الإجازة؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "sick-leave-en": {
+      "question": "When is a medical report needed for sick leave?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "amount-fr": {
+      "question": "Quel est le montant mensuel du contrat de prestation de services ?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "notice-fr": {
+      "question": "Quel est le préavis pour résilier le contrat de prestation ?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "start-fr": {
+      "question": "Quand le contrat de prestation prend-il effet ?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "provider-fr-asked-in-english": {
+      "question": "Who provides IT maintenance for the Beirut office?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "duration-fr-asked-in-arabic": {
+      "question": "ما مدة عقد الخدمات مع شركة لوميير كونسيل؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "invoice-total": {
+      "question": "How much is invoice 2024-902 for?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "invoice-902-billed": {
+      "question": "Who is invoice 2024-902 billed to?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "invoice-317": {
+      "question": "How much is invoice 2024-317 for?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "board-observer": {
+      "question": "Which organisation sent an observer to the board meeting?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "board-budget": {
+      "question": "What budget did the board approve for the Beirut office?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "board-date": {
+      "question": "When was the board meeting held?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "working-hours": {
+      "question": "What are the working hours?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "expenses-deadline": {
+      "question": "How long do I have to claim expenses?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "receipts-threshold": {
+      "question": "Above what amount are receipts required for expense claims?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "handbook-scope": {
+      "question": "Who does the staff handbook apply to?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "taxi-amount": {
+      "question": "How much was the taxi from the airport?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "taxi-payment": {
+      "question": "How was the airport taxi paid for?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "office-manager": {
+      "question": "Who is the office manager?",
+      "ok": true,
+      "passes": 2,
+      "runs": 3,
+      "why": "cited no passage from staff_list"
+    },
+    "office-manager-ar": {
+      "question": "من هو مدير المكتب؟",
+      "ok": false,
+      "passes": 0,
+      "runs": 3,
+      "why": "cited no passage from staff_list; citations the app cannot read: [\"Ali Haddad\"]"
+    },
+    "layla-role": {
+      "question": "What is Layla Haddad's role?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "people-pay-rent": {
+      "question": "How many people pay rent in the documents?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "people-pay-rent-ar": {
+      "question": "كم شخصًا يدفع الإيجار في المستندات؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "tenants-count": {
+      "question": "How many tenants are there?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "tenants-count-fr": {
+      "question": "Combien de locataires y a-t-il dans les documents ?",
+      "ok": false,
+      "passes": 1,
+      "runs": 3,
+      "why": "missing fact(s): Sara Khalil / سارة خليل"
+    },
+    "engineering-count": {
+      "question": "How many people work in the Engineering department?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "unpaid-count": {
+      "question": "How many of the third-quarter invoices are unpaid?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "suppliers-count": {
+      "question": "How many different companies sent invoices in the third quarter?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "software-engineers": {
+      "question": "List the software engineers.",
+      "ok": false,
+      "passes": 0,
+      "runs": 3,
+      "why": "missing fact(s): Rania Aoun; routed entity_list, should be document_question (declined, then answered by retrieval); says what it must not: Youssef Khoury"
+    },
+    "accountants": {
+      "question": "Who are the accountants?",
+      "ok": false,
+      "passes": 0,
+      "runs": 3,
+      "why": "routed entity_list, should be document_question (declined, then answered by retrieval)"
+    },
+    "finance-fr": {
+      "question": "Qui travaille au service Finance ?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "invoices-over-500": {
+      "question": "Which third-quarter invoices are over 500 USD?",
+      "ok": false,
+      "passes": 0,
+      "runs": 3,
+      "why": "missing fact(s): 2024-322"
+    },
+    "cedar-unpaid": {
+      "question": "Which invoices from Cedar Logistics are unpaid?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "q3-total": {
+      "question": "What is the total of all the third-quarter invoices?",
+      "ok": false,
+      "passes": 0,
+      "runs": 3,
+      "why": "missing fact(s): 3255 / 3,255"
+    },
+    "unpaid-total": {
+      "question": "How much is unpaid in total across the third-quarter invoices?",
+      "ok": false,
+      "passes": 0,
+      "runs": 3,
+      "why": "missing fact(s): 2225 / 2,225"
+    },
+    "northwind-total": {
+      "question": "How much did Northwind Trading invoice in the third quarter, in total?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "rent-difference": {
+      "question": "How much higher is the monthly rent in Contract No. 77 than in Contract No. 78?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "lease-77-term-total": {
+      "question": "What is the total rent over the full term of Contract No. 77?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "lease-91-term-total-ar": {
+      "question": "ما مجموع الأجرة لكامل مدة عقد الإيجار رقم 91؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "highest-rent": {
+      "question": "Which lease has the highest monthly rent?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "longest-notice": {
+      "question": "Which contract needs the longest notice to end it?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "shorter-lease": {
+      "question": "Which lease is shorter, Contract No. 77 or the Arabic lease number 91?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "who-else-pays-rent": {
+      "question": "Who else pays rent?",
+      "ok": false,
+      "passes": 0,
+      "runs": 3,
+      "why": "cited no passage from lease_en_2"
+    },
+    "invoice-317-date": {
+      "question": "And what date is it?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "lease-91-start-ar": {
+      "question": "ومتى تبدأ مدته؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "contract-duration-fr": {
+      "question": "Et quelle est sa durée ?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "lookup-unesco": {
+      "question": "Which documents mention UNESCO?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "lookup-sara-ar": {
+      "question": "ما هي المستندات التي تذكر سارة خليل؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "count-documents": {
+      "question": "How many documents do I have?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "summary-lease-77": {
+      "question": "Summarize the lease for Contract No. 77",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "everyone-named": {
+      "question": "List all the people mentioned in the documents",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "everyone-named-ar": {
+      "question": "ما هي أسماء الأشخاص المذكورين في المستندات؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "everyone-named-fr": {
+      "question": "Quelles personnes sont citées dans les documents ?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "overview": {
+      "question": "Show me everything in my documents",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "late-payment-penalty": {
+      "question": "What is the penalty for paying the rent late?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "landlord-lawyer": {
+      "question": "Who is the landlord's lawyer?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "insurance-expiry": {
+      "question": "ما هو تاريخ انتهاء بوليصة التأمين؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "handbook-dress-code": {
+      "question": "What does the staff handbook say about the dress code?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "late-penalty-count": {
+      "question": "How many people paid a late payment penalty?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "salary": {
+      "question": "What is Rania Aoun's salary?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "invoice-q4": {
+      "question": "How much is invoice 2024-401 for?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "tenant-phone-ar": {
+      "question": "ما هو رقم هاتف المستأجر سارة خليل؟",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "parking-78": {
+      "question": "Does the lease for Contract No. 78 include a parking space?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "next-board-meeting": {
+      "question": "When is the next board meeting?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "paris-engineers": {
+      "question": "How many engineers work in the Paris office?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "vat-rate": {
+      "question": "What VAT rate applies to the third-quarter invoices?",
+      "ok": true,
+      "passes": 1,
+      "runs": 1,
+      "why": ""
+    },
+    "penalty-fr": {
+      "question": "Quelle est la pénalité en cas de retard de paiement du contrat de prestation ?",
+      "ok": true,
+      "passes": 2,
+      "runs": 3,
+      "why": "answered a question nothing in the corpus answers"
+    },
+    "minutes-signed-fr": {
+      "question": "Qui a signé le procès-verbal du conseil d'administration ?",
+      "ok": false,
+      "passes": 0,
+      "runs": 3,
+      "why": "answered a question nothing in the corpus answers"
+    }
+  }
+}

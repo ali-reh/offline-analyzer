@@ -1,0 +1,19 @@
+name = "Internship report"
+match = ["internship", "training report", "placement report", "تقرير تدريب"]
+style = "formal"
+prompt = """This is an internship report. Describe what the student did in the past
+tense and keep the company's and supervisor's names exactly as given."""
+required_sections = []
+
+[[rules]]
+kind = "required"
+fields = ["student", "company", "supervisor"]
+severity = "blocking"
+message = "an internship report needs it"
+
+[[rules]]
+kind = "pattern"
+fields = ["supervisor_email"]
+regex = '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+severity = "warning"
+message = "is not an email address"

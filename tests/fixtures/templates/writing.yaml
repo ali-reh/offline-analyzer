@@ -1,0 +1,88 @@
+# Writing one field in a given style (TF3): the facts the user approved, the style,
+# and a word limit in; the field's text out. Each case is a `written: true` field from
+# manifest.yaml, plus one Arabic case.
+#
+# Checked automatically: the reply is JSON with a non-empty `text`, within
+# `max_words`, in `language`, with no number the facts do not hold, and no leftover
+# placeholder. Whether it reads as the style asks is for a person; the report keeps
+# every text for that.
+
+cases:
+  - id: cv-profile-formal
+    template: cv_modern.docx
+    field: profile_summary
+    label: Profile
+    style: formal
+    language: English
+    max_words: 60
+    facts:
+      - "Name: Maya Rahal"
+      - "Junior Developer at Northwind Labs, 2023-2024: built internal reporting tools in Python and SQL"
+      - "Software Intern at Bluefin Systems, 2022: tested the mobile app and wrote test scripts"
+      - "BSc in Computer Science, Cedar Valley University, graduating in 2026"
+      - "Skills: Python, SQL, Git, Docker"
+
+  - id: cv-objective-concise
+    template: cv_classic.docx
+    field: objective
+    label: Objective
+    style: concise
+    language: English
+    max_words: 35
+    facts:
+      - "Name: Omar Saleh"
+      - "Junior accountant looking for a first full-time role in audit"
+      - "Skills: Excel, QuickBooks, financial reporting, payroll"
+
+  - id: cover-letter-body-formal
+    template: cover_letter.docx
+    field: letter_body
+    label: Body of the letter (after the opening sentence)
+    style: formal
+    language: English
+    max_words: 180
+    facts:
+      - "Applying for: Backend Developer at Bluefin Retail Co."
+      - "The company uses Python, PostgreSQL and Docker"
+      - "Two years building Python reporting tools at Northwind Labs"
+      - "BSc in Computer Science, Cedar Valley University, graduating in 2026"
+
+  - id: internship-introduction-neutral
+    template: internship_report.docx
+    field: introduction
+    label: "1. Introduction: introduce the company and your role"
+    style: neutral
+    language: English
+    max_words: 120
+    facts:
+      - "Student: Maya Rahal"
+      - "Company: Northwind Labs, Engineering department"
+      - "Internship from 1 July 2026 to 31 August 2026"
+      - "Supervisor: Eng. Karim Nassar"
+      - "Tasks: unit tests for the invoice module, a CSV export for the reporting tool"
+
+  - id: proposal-summary-concise
+    template: business_proposal.docx
+    field: project_summary
+    label: Summary
+    style: concise
+    language: English
+    max_words: 50
+    facts:
+      - "Client: Cedar Bakery"
+      - "Project: Online Ordering Website, with a weekly menu and pickup slots"
+      - "Timeline: 8 weeks from signing"
+      - "Prepared by: Northwind Labs"
+
+  - id: arabic-profile-formal
+    template: arabic_cv.docx
+    field: profile_summary
+    label: نبذة مختصرة
+    style: formal
+    language: Arabic
+    max_words: 50
+    facts:
+      - "الاسم: ريم عيسى"
+      - "محاسبة مبتدئة في شركة الأرز للتجارة من 2022 إلى 2024"
+      - "مساعدة إدارية في مكتب النخيل من 2020 إلى 2022"
+      - "بكالوريوس في المحاسبة من جامعة الساحل، سنة التخرج 2021"

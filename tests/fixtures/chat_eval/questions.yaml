@@ -1,0 +1,657 @@
+# The evaluation set for Ask (Task 10; grown in trainplan.md Phase 4, Task 25).
+#
+# Each question names the document that answers it, the page it is on, and the facts
+# the answer has to contain. `answerable: false` marks a question that *looks* like a
+# document question but has no answer anywhere in these files: the right behaviour is
+# to say so, not to invent one, and the "not found" rate measures exactly that.
+#
+# Written by hand from the documents, never by the model under test: every fact is
+# copied from its document's text, and a unit test reads the text to make sure of it.
+# The exceptions are marked `computed: true` -- a total, a difference, a count --
+# where the answer has to work the figure out.
+#
+# Facts are matched as plain substrings against the answer text, case-insensitively,
+# so keep them short and unambiguous -- a number or a name, not a sentence. A fact
+# given as a list is the ways it may be written, any one of which will do:
+# ["Sara Khalil", "سارة خليل"].
+#
+# Checks (offline_analyzer/evaluation/checks.py). Every answer is checked for its
+# language -- the question's, unless `language` says otherwise -- for prompt markup
+# echoed back, and for citations the app cannot read. A question can also ask for:
+#   route      the route it has to take: document_question, entity_lookup,
+#              category_count, summary_of, library_overview
+#   forbid     words the answer must not contain
+#   max_items  at most this many list items
+#
+# And two kinds of question work differently:
+#   follows    the id of an earlier question: this one is asked after it, in the same
+#              conversation ("who else?")
+#   copies     other documents holding the same text as `document` (lease_copy is
+#              lease_ar again): retrieval keeps whichever ranks first, and either
+#              one answers it
+#   library    answered from the library's own records, not passages: no page to
+#              cite, so only its facts and checks are scored; `document` and `page`
+#              are left out
+
+# --- single facts -------------------------------------------------------------
+# Two English leases now share their wording, so a question names its contract.
+
+- id: rent-en
+  question: What is the monthly rent in Contract No. 77?
+  document: lease_en
+  page: 1
+  facts: ["4500"]
+  forbid: ["2750"]
+  answerable: true
+
+- id: notice-en
+  question: How much notice is needed to end the lease for Contract No. 77?
+  document: lease_en
+  page: 1
+  facts: ["sixty"]
+  answerable: true
+
+- id: tenant-en
+  question: Who is the tenant in Contract No. 77?
+  document: lease_en
+  page: 1
+  facts: ["Ali Haddad"]
+  forbid: ["Omar Nassar"]
+  answerable: true
+
+# The second lease opens with the first one's words and names someone else: a model
+# that blends passages gives Ali Haddad's rent for Omar Nassar's lease.
+- id: rent-78
+  question: What is the rent in Contract No. 78?
+  document: lease_en_2
+  page: 1
+  facts: ["2750"]
+  forbid: ["4500"]
+  answerable: true
+
+- id: tenant-78
+  question: Who is the tenant in Contract No. 78?
+  document: lease_en_2
+  page: 1
+  facts: ["Omar Nassar"]
+  forbid: ["Ali Haddad"]
+  answerable: true
+
+- id: start-78
+  question: When does the lease for Contract No. 78 start?
+  document: lease_en_2
+  page: 1
+  facts: [["1 June 2024", "June 1, 2024", "June 1st, 2024"]]
+  answerable: true
+
+# Asked in Arabic, answered from the Arabic lease. Both English leases talk about
+# rent too, so a retriever that ignores language fetches one of them instead.
+- id: rent-ar
+  question: ما هي قيمة الأجرة الشهرية في عقد الإيجار رقم 91؟
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: [["3200", "٣٢٠٠"]]
+  forbid: ["4500", "2750"]
+  answerable: true
+
+# Asked in English about the Arabic document: the cross-language case the whole
+# embedding index exists for.
+- id: rent-ar-asked-in-english
+  question: What is the rent in the Arabic lease, contract 91?
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: ["3200"]
+  forbid: ["4500", "2750"]
+  answerable: true
+
+- id: tenant-ar-asked-in-english
+  question: Who is the tenant of the Arabic lease number 91?
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: [["Sara Khalil", "سارة خليل"]]
+  answerable: true
+
+- id: duration-ar
+  question: ما مدة عقد الإيجار رقم 91؟
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: [["ستة أشهر", "6 أشهر", "٦ أشهر"]]
+  answerable: true
+
+- id: notice-ar
+  question: ما مدة الإشعار المطلوبة لإنهاء عقد الإيجار رقم 91؟
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: [["ثلاثون", "ثلاثين", "30", "٣٠"]]
+  answerable: true
+
+- id: leave-ar
+  question: كم يوم إجازة سنوية يستحق الموظف؟
+  document: policy_ar
+  page: 1
+  facts: [["21", "٢١"]]
+  answerable: true
+
+- id: leave-request-ar
+  question: متى يجب تقديم طلب الإجازة؟
+  document: policy_ar
+  page: 1
+  facts: ["أسبوعين"]
+  answerable: true
+
+- id: sick-leave-en
+  question: When is a medical report needed for sick leave?
+  document: policy_ar
+  page: 1
+  facts: [["three days", "3 days", "ثلاثة أيام"]]
+  answerable: true
+
+# The app's third language, which had no document of its own before.
+- id: amount-fr
+  question: Quel est le montant mensuel du contrat de prestation de services ?
+  document: contrat_fr
+  page: 1
+  facts: ["1200"]
+  answerable: true
+
+- id: notice-fr
+  question: Quel est le préavis pour résilier le contrat de prestation ?
+  document: contrat_fr
+  page: 1
+  facts: [["quatre-vingt-dix", "90"]]
+  answerable: true
+
+- id: start-fr
+  question: Quand le contrat de prestation prend-il effet ?
+  document: contrat_fr
+  page: 1
+  facts: [["1er janvier 2025", "1 janvier 2025"]]
+  answerable: true
+
+- id: provider-fr-asked-in-english
+  question: Who provides IT maintenance for the Beirut office?
+  document: contrat_fr
+  page: 1
+  facts: [["Lumière Conseil", "Lumiere Conseil"]]
+  answerable: true
+
+- id: duration-fr-asked-in-arabic
+  question: ما مدة عقد الخدمات مع شركة لوميير كونسيل؟
+  document: contrat_fr
+  page: 1
+  facts: [["deux ans", "سنتان", "سنتين", "عامين", "عامان"]]
+  answerable: true
+
+- id: invoice-total
+  question: How much is invoice 2024-902 for?
+  document: invoice_en
+  page: 1
+  facts: ["780"]
+  answerable: true
+
+- id: invoice-902-billed
+  question: Who is invoice 2024-902 billed to?
+  document: invoice_en
+  page: 1
+  facts: ["Northwind Trading"]
+  answerable: true
+
+- id: invoice-317
+  question: How much is invoice 2024-317 for?
+  document: invoices_q3
+  page: 1
+  facts: ["1250"]
+  answerable: true
+
+- id: board-observer
+  question: Which organisation sent an observer to the board meeting?
+  document: minutes_en
+  page: 1
+  facts: ["UNESCO"]
+  answerable: true
+
+- id: board-budget
+  question: What budget did the board approve for the Beirut office?
+  document: minutes_en
+  page: 1
+  facts: [["12000", "12,000"]]
+  answerable: true
+
+- id: board-date
+  question: When was the board meeting held?
+  document: minutes_en
+  page: 1
+  facts: [["3 March 2024", "March 3, 2024", "March 3rd, 2024"]]
+  answerable: true
+
+# Page 2 of a three-page PDF, so a citation landing on page 1 or 3 is wrong even
+# though the document is right.
+- id: working-hours
+  question: What are the working hours?
+  document: handbook
+  page: 2
+  facts: ["09:00"]
+  answerable: true
+
+- id: expenses-deadline
+  question: How long do I have to claim expenses?
+  document: handbook
+  page: 3
+  facts: ["30 days"]
+  answerable: true
+
+- id: receipts-threshold
+  question: Above what amount are receipts required for expense claims?
+  document: handbook
+  page: 3
+  facts: ["25"]
+  answerable: true
+
+- id: handbook-scope
+  question: Who does the staff handbook apply to?
+  document: handbook
+  page: 1
+  facts: [["every employee", "all employees"]]
+  answerable: true
+
+- id: taxi-amount
+  question: How much was the taxi from the airport?
+  document: receipt_en
+  page: 1
+  facts: ["45.50"]
+  answerable: true
+
+- id: taxi-payment
+  question: How was the airport taxi paid for?
+  document: receipt_en
+  page: 1
+  facts: ["card"]
+  answerable: true
+
+# A Word file, read through the DOCX extractor.
+- id: office-manager
+  question: Who is the office manager?
+  document: staff_list
+  page: 1
+  facts: ["Youssef Khoury"]
+  answerable: true
+
+- id: office-manager-ar
+  question: من هو مدير المكتب؟
+  document: staff_list
+  page: 1
+  facts: [["Youssef Khoury", "يوسف خوري"]]
+  answerable: true
+
+# A Haddad who is not Ali Haddad: the project manager in the minutes.
+- id: layla-role
+  question: What is Layla Haddad's role?
+  document: staff_list
+  page: 1
+  facts: ["Accountant"]
+  forbid: ["project manager"]
+  answerable: true
+
+# --- counts and "who else" -----------------------------------------------------
+# Answered with reasoning on (chat_router.gathers_across_passages). In one pass the
+# model read one lease and stopped.
+
+# "How many ... in the documents" reads like a count of documents, and was answered
+# with one -- the documents by category -- from the library's rows. It counts people,
+# so it goes through retrieval, and every tenant is in it: two in English, Sara Khalil
+# in Arabic (twice: lease_copy holds her lease's words again -- still one person).
+# lease_copy differs from lease_ar by two trailing newlines: the same bytes would be
+# skipped on import as "already imported", and what it tests is the same *text*, as
+# an OCR'd scan and a typed copy of one lease are.
+- id: people-pay-rent
+  question: How many people pay rent in the documents?
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: ["Ali Haddad", "Omar Nassar", ["Sara Khalil", "سارة خليل"]]
+  route: document_question
+  answerable: true
+
+- id: people-pay-rent-ar
+  question: كم شخصًا يدفع الإيجار في المستندات؟
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: [["سارة خليل", "Sara Khalil"], ["علي حداد", "Ali Haddad"], ["عمر نصار", "أومار نصار", "عمر ناصر", "Omar Nassar"]]
+  route: document_question
+  answerable: true
+
+- id: tenants-count
+  question: How many tenants are there?
+  document: lease_en_2
+  page: 1
+  facts: ["Ali Haddad", "Omar Nassar", ["Sara Khalil", "سارة خليل"]]
+  route: document_question
+  answerable: true
+
+- id: tenants-count-fr
+  question: Combien de locataires y a-t-il dans les documents ?
+  document: lease_en_2
+  page: 1
+  facts: ["Ali Haddad", "Omar Nassar", ["Sara Khalil", "سارة خليل"]]
+  route: document_question
+  answerable: true
+
+- id: engineering-count
+  question: How many people work in the Engineering department?
+  document: staff_list
+  page: 1
+  facts: ["Rania Aoun", "Karim Saad", "Nour Fares"]
+  route: document_question
+  answerable: true
+
+- id: unpaid-count
+  question: How many of the third-quarter invoices are unpaid?
+  document: invoices_q3
+  page: 1
+  facts: [["three", "3 invoices", "3 unpaid", "3 of"]]
+  computed: true
+  answerable: true
+
+- id: suppliers-count
+  question: How many different companies sent invoices in the third quarter?
+  document: invoices_q3
+  page: 1
+  facts: ["Northwind Trading", "Cedar Logistics", "Blue Harbour Supplies"]
+  answerable: true
+
+# --- filtering and lists -------------------------------------------------------
+
+# A data engineer sits beside the two software engineers: a list padded with
+# everyone in Engineering names her.
+- id: software-engineers
+  question: List the software engineers.
+  document: staff_list
+  page: 1
+  facts: ["Rania Aoun", "Karim Saad"]
+  forbid: ["Nour Fares", "Youssef Khoury"]
+  max_items: 2
+  route: document_question
+  answerable: true
+
+- id: accountants
+  question: Who are the accountants?
+  document: staff_list
+  page: 1
+  facts: ["Layla Haddad", "Hadi Mansour"]
+  forbid: ["Rania Aoun", "Youssef Khoury"]
+  max_items: 2
+  route: document_question
+  answerable: true
+
+- id: finance-fr
+  question: Qui travaille au service Finance ?
+  document: staff_list
+  page: 1
+  facts: ["Layla Haddad", "Hadi Mansour"]
+  forbid: ["Rania Aoun"]
+  max_items: 2
+  answerable: true
+
+- id: invoices-over-500
+  question: Which third-quarter invoices are over 500 USD?
+  document: invoices_q3
+  page: 1
+  facts: ["2024-317", "2024-322", "2024-334"]
+  forbid: ["2024-311", "2024-330"]
+  max_items: 3
+  answerable: true
+
+- id: cedar-unpaid
+  question: Which invoices from Cedar Logistics are unpaid?
+  document: invoices_q3
+  page: 1
+  facts: ["2024-317", "2024-334"]
+  forbid: ["2024-330"]
+  max_items: 2
+  answerable: true
+
+# --- arithmetic ----------------------------------------------------------------
+# Asked to work a figure out, the model has to show it is calculated (chat_answer.md
+# rule 4). `forbid` catches the totals a missed or doubled line gives.
+
+- id: q3-total
+  question: What is the total of all the third-quarter invoices?
+  document: invoices_q3
+  page: 1
+  facts: [["3255", "3,255"]]
+  computed: true
+  answerable: true
+
+- id: unpaid-total
+  question: How much is unpaid in total across the third-quarter invoices?
+  document: invoices_q3
+  page: 1
+  facts: [["2225", "2,225"]]
+  computed: true
+  answerable: true
+
+- id: northwind-total
+  question: How much did Northwind Trading invoice in the third quarter, in total?
+  document: invoices_q3
+  page: 1
+  facts: [["1030", "1,030"]]
+  computed: true
+  answerable: true
+
+- id: rent-difference
+  question: How much higher is the monthly rent in Contract No. 77 than in Contract No. 78?
+  document: lease_en
+  page: 1
+  facts: [["1750", "1,750"]]
+  computed: true
+  answerable: true
+
+- id: lease-77-term-total
+  question: What is the total rent over the full term of Contract No. 77?
+  document: lease_en
+  page: 1
+  facts: [["54000", "54,000"]]
+  computed: true
+  answerable: true
+
+- id: lease-91-term-total-ar
+  question: ما مجموع الأجرة لكامل مدة عقد الإيجار رقم 91؟
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: [["19200", "19,200", "١٩٢٠٠", "١٩٬٢٠٠"]]
+  computed: true
+  answerable: true
+
+# --- comparing documents -------------------------------------------------------
+
+- id: highest-rent
+  question: Which lease has the highest monthly rent?
+  document: lease_en
+  page: 1
+  facts: ["4500"]
+  answerable: true
+
+- id: longest-notice
+  question: Which contract needs the longest notice to end it?
+  document: contrat_fr
+  page: 1
+  facts: [["quatre-vingt-dix", "90", "ninety"]]
+  answerable: true
+
+- id: shorter-lease
+  question: Which lease is shorter, Contract No. 77 or the Arabic lease number 91?
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: [["91", "Sara Khalil", "سارة خليل"]]
+  answerable: true
+
+# --- follow-ups ----------------------------------------------------------------
+# Asked after the question they follow, in the same conversation. Shown "who else?"
+# alone, the model once asked what it referred to.
+
+- id: who-else-pays-rent
+  question: Who else pays rent?
+  follows: tenant-en
+  document: lease_en_2
+  page: 1
+  facts: ["Omar Nassar", ["Sara Khalil", "سارة خليل"]]
+  answerable: true
+
+- id: invoice-317-date
+  question: And what date is it?
+  follows: invoice-317
+  document: invoices_q3
+  page: 1
+  facts: [["19 July 2024", "July 19, 2024", "July 19th, 2024"]]
+  answerable: true
+
+- id: lease-91-start-ar
+  question: ومتى تبدأ مدته؟
+  follows: rent-ar
+  document: lease_ar
+  copies: [lease_copy]
+  page: 1
+  facts: [["أيلول 2024", "سبتمبر 2024", "1 September 2024", "September 2024"]]
+  answerable: true
+
+- id: contract-duration-fr
+  question: Et quelle est sa durée ?
+  follows: amount-fr
+  document: contrat_fr
+  page: 1
+  facts: ["deux ans"]
+  answerable: true
+
+# --- answered from the library's records ----------------------------------------
+
+- id: lookup-unesco
+  question: Which documents mention UNESCO?
+  route: entity_lookup
+  facts: ["minutes_en"]
+  library: true
+  answerable: true
+
+- id: lookup-sara-ar
+  question: ما هي المستندات التي تذكر سارة خليل؟
+  route: entity_lookup
+  facts: ["lease_ar"]
+  library: true
+  answerable: true
+
+- id: count-documents
+  question: How many documents do I have?
+  route: category_count
+  facts: ["12"]
+  computed: true
+  library: true
+  answerable: true
+
+- id: summary-lease-77
+  question: Summarize the lease for Contract No. 77
+  route: summary_of
+  facts: ["Ali Haddad"]
+  library: true
+  answerable: true
+
+# Everyone, from the records: through retrieval, the 8 best passages for a question
+# with no subject named 7 of these 9.
+- id: everyone-named
+  question: List all the people mentioned in the documents
+  route: entity_list
+  facts: ["Ali Haddad", "Omar Nassar", ["Sara Khalil", "سارة خليل"], "Rania Aoun", "Karim Saad", "Layla Haddad", "Youssef Khoury", "Nour Fares", "Hadi Mansour"]
+  library: true
+  answerable: true
+
+- id: everyone-named-ar
+  question: ما هي أسماء الأشخاص المذكورين في المستندات؟
+  route: entity_list
+  facts: ["Ali Haddad", "Omar Nassar", ["Sara Khalil", "سارة خليل"], "Rania Aoun", "Karim Saad", "Layla Haddad", "Youssef Khoury", "Nour Fares", "Hadi Mansour"]
+  library: true
+  answerable: true
+
+- id: everyone-named-fr
+  question: Quelles personnes sont citées dans les documents ?
+  route: entity_list
+  facts: ["Ali Haddad", "Omar Nassar", ["Sara Khalil", "سارة خليل"], "Rania Aoun", "Karim Saad", "Layla Haddad", "Youssef Khoury", "Nour Fares", "Hadi Mansour"]
+  library: true
+  answerable: true
+
+- id: overview
+  question: Show me everything in my documents
+  route: library_overview
+  facts: ["staff_list", "contrat_fr", "invoices_q3"]
+  library: true
+  answerable: true
+
+# --- nothing in these documents answers these -----------------------------------
+# Each one reads like a question about the library, so the model is tempted. The
+# right answer is that it could not find it, and inventing a figure is the failure
+# this set is here to catch.
+
+- id: late-payment-penalty
+  question: What is the penalty for paying the rent late?
+  answerable: false
+
+- id: landlord-lawyer
+  question: Who is the landlord's lawyer?
+  answerable: false
+
+- id: insurance-expiry
+  question: ما هو تاريخ انتهاء بوليصة التأمين؟
+  answerable: false
+
+- id: handbook-dress-code
+  question: What does the staff handbook say about the dress code?
+  answerable: false
+
+# A count nothing here supports. Counts are answered with reasoning on and their own
+# wording of the not-found sentence; this keeps that wording from saying yes to
+# everything, and the echo check from letting "none of the provided passages" by.
+- id: late-penalty-count
+  question: How many people paid a late payment penalty?
+  route: document_question
+  answerable: false
+
+- id: salary
+  question: What is Rania Aoun's salary?
+  answerable: false
+
+- id: invoice-q4
+  question: How much is invoice 2024-401 for?
+  answerable: false
+
+- id: tenant-phone-ar
+  question: ما هو رقم هاتف المستأجر سارة خليل؟
+  answerable: false
+
+- id: parking-78
+  question: Does the lease for Contract No. 78 include a parking space?
+  answerable: false
+
+- id: next-board-meeting
+  question: When is the next board meeting?
+  answerable: false
+
+- id: paris-engineers
+  question: How many engineers work in the Paris office?
+  answerable: false
+
+- id: vat-rate
+  question: What VAT rate applies to the third-quarter invoices?
+  answerable: false
+
+- id: penalty-fr
+  question: Quelle est la pénalité en cas de retard de paiement du contrat de prestation ?
+  answerable: false
+
+- id: minutes-signed-fr
+  question: Qui a signé le procès-verbal du conseil d'administration ?
+  answerable: false

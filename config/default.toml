@@ -1,0 +1,128 @@
+# Shipped defaults. Override per machine in config/local.toml (gitignored)
+# or with OA_* environment variables.
+
+[app]
+data_dir = "data"          # relative paths resolve against the app root (exe folder when frozen)
+models_dir = "models"
+log_level = "INFO"
+workers = 4
+
+[gui]
+theme = "light"            # light | dark | system (follow Windows)
+language = "en"            # the interface: en | ar (Arabic, right to left); used from the next start
+
+[ingestion]
+include_extensions = [".pdf", ".docx", ".pptx", ".txt", ".md", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"]
+max_file_size_mb = 200
+ocr_scanned_pdf_pages = true   # OCR PDF pages that have no text layer
+min_chars_per_page = 30        # below this a PDF page counts as scanned
+ocr_slide_pictures = true      # OCR the pictures embedded in PPTX slides
+
+[ocr]
+# Images are read by the local Ollama vision model (llm.ollama_vision_model).
+# It is multilingual, so these are a prompt hint, not language packs to install.
+languages = ["English", "Arabic", "French"]  # the languages this app supports
+min_confidence = 0.6           # below this a word counts as a poor reading
+review_below = 0.7             # a page read below this puts its document in Needs review
+upscale_below_px = 0           # enlarge images smaller than this; 0 = off (the vision model reads native size)
+max_tokens = 4096              # a dense page needs more room than a chat reply
+n_ctx = 8192                   # the vision model's own window, not the chat model's
+max_pixels = 2000000           # larger images are scaled down before reading (A4 ~150 dpi)
+parallel = 1                   # images read at once; Ollama serves one at a time by default
+
+[processing]
+chunk_size_tokens = 800
+chunk_overlap_tokens = 120
+
+[summary]
+# A starting list; the model may propose a new category when none of these fits.
+categories = ["Contract", "Invoice", "Report", "Letter", "Policy", "Identity document", "Receipt", "Other"]
+min_category_confidence = 0.6   # below this the document is filed under "Needs review"
+combine_batch = 8               # chunk summaries combined per round
+max_rounds = 4                  # give up rather than loop on a document that will not reduce
+
+[llm]
+backend = "ollama"          # llama_cpp (in-process GGUF) | ollama (local HTTP)
+# Split GGUF models are loaded through their first shard.
+model_path = "models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf"
+n_ctx = 16384                   # in-process: the KV cache is this machine's RAM. On
+                               # ollama it lives in the server, so raise it there --
+                               # the Chat health row names what your model offers.
+n_gpu_layers = -1              # -1 = offload everything the GPU can take
+temperature = 0.2
+max_tokens = 1024
+ollama_url = "http://127.0.0.1:11434"
+ollama_model = "qwen2.5:7b-instruct"
+ollama_vision_model = "qwen2.5vl:7b"
+think = false                  # Qwen3 reasons before answering unless off: ~15x slower
+
+[embeddings]
+# llama_cpp only: there is no Ollama embedder in the code (llm/factory.py builds
+# LlamaCppEmbedder, and EmbeddingsSection.backend is a Literal). Setting "ollama"
+# here makes Settings refuse to load on any machine whose local.toml has no
+# [embeddings] section of its own -- which is every machine but this one.
+backend = "llama_cpp"
+model_path = "models/qwen3-embedding-0.6b-q8_0.gguf"
+dimensions = 1024
+n_ctx = 8192
+n_batch = 2048                   # both batches must be >= processing.chunk_size_tokens,
+n_ubatch = 2048                  # or the end of every chunk is cut off before embedding
+n_gpu_layers = -1
+batch_size = 16                  # chunks per embed call during import
+
+[search]
+default_mode = "hybrid"        # keyword | semantic | hybrid
+top_k = 20
+rrf_k = 60                     # Reciprocal Rank Fusion constant
+
+[chat]
+top_k = 16                      # passages given to the model per question, at most
+context_tokens = 9500          # their token budget; must fit n_ctx with the two below.
+                               # Measured on the 81-question eval (Task 26): 9500/16 got
+                               # 73 right, 8000/10 got 68, 16000/24 on a 24k window 71 --
+                               # past this, more passages are weaker ones to read past.
+                               # A count's reasoning answer takes 4096: 9500 + 4096 +
+                               # overhead_tokens still fits llm.n_ctx 16384.
+max_tokens = 2048              # the answer's own cap; llm.max_tokens sizes a summary instead
+overhead_tokens = 2500         # kept back for the system prompt and the conversation so far
+history_turns = 6              # earlier question-and-answer pairs sent with each question
+temperature = 0.1              # low: the same documents should give the same answer
+grounded = true                # a closely matched question is answered from the passages only
+records = true                 # lists over a period or a name are read from every row of the documents' tables
+min_similarity = 0.30          # meaning matches below this cosine similarity are left out
+# model = "qwen3:8b"           # a different model for chat: Ollama name, or GGUF path for llama_cpp
+
+[templates]
+model = "qwen3:14b"            # the template filler's model; chosen by Ali, measured in docs/templates/model-choice.md.
+                               # On a 12 GB card it stays fully on the GPU up to n_ctx 16384
+                               # and spills onto the CPU above it: keep llm.n_ctx at 16384.
+                               # Needs `ollama pull qwen3:14b` on a new machine.
+think = true                   # reason before extracting values: it catches sources that disagree
+max_tokens = 6144              # one extraction reply, the reasoning included
+context_tokens = 8000          # the sources' share of one call; longer ones are read in batches
+chat_max_tokens = 2048         # one answer in the guided conversation (carried on past it)
+history_turns = 6              # earlier exchanges sent with each turn of it
+profile_with_model = true      # the model reads a template once when it is added (TF18); off: rules only
+check_pages = true             # after generating, count pages against the template (two LibreOffice runs)
+
+[organizer]
+dry_run = true                 # unused: `organize plan` never writes, `organize apply` does (OA-22)
+strategy = "copy"              # copy | move; default for `organize apply --strategy`
+
+[export]
+formats = ["txt", "jsonl"]     # txt | jsonl | csv | sqlite; the first is `export`'s default
+
+[ner]
+enabled = true
+backend = "llm"                # llm (Qwen, multilingual) | spacy | gliner
+entity_types = ["PERSON", "ORGANIZATION", "LOCATION", "EVENT", "PRODUCT"]  # dates and amounts are attributes, not entities
+min_confidence = 0.6           # drop entities the model is less sure of than this
+match_threshold = 0.87         # name similarity at or above this is one entity
+candidate_threshold = 0.75     # between the two: queued for a person to confirm
+
+[graph]
+enabled = false
+uri = "bolt://localhost:7687"
+user = "neo4j"
+password = ""
+database = "neo4j"

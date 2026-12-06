@@ -1,0 +1,244 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "meeting_notes",
+ "name": "محضر اجتماع",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "{{meeting_title}}",
+  "subtitle": "محضر اجتماع",
+  "details": [
+   "{{date}}",
+   "{{time}}",
+   "{{location}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "attendees",
+   "title": "المشاركون",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{attendees}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "agenda",
+   "title": "الجدول الزمني",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{agenda}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "discussion",
+   "title": "المباحثات",
+   "kind": "text",
+   "paragraphs": [
+    "{{discussion}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "decisions",
+   "title": "القرارات",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{decisions}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "action_items",
+   "title": "المهام",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "المهمة",
+     "المسؤول",
+     "المدة"
+    ],
+    "rows": [
+     [
+      "{{actions.task}}",
+      "{{actions.owner}}",
+      "{{actions.due}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "actions",
+   "charts": []
+  },
+  {
+   "id": "next_meeting",
+   "title": "الاجتماع القادم",
+   "kind": "text",
+   "paragraphs": [
+    "{{next_meeting}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Tahoma",
+  "heading_font": "Arial",
+  "body_size": 12.0,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.45,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "justify",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F5F7FA"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.24,
+  "margin_bottom": 2.24,
+  "margin_left": 2.54,
+  "margin_right": 2.54,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "meeting_notes",
+ "fill": null,
+ "hints": {
+  "discussion": "write: a short summary of what was discussed, from the notes given",
+  "attendees": "اسم كل مشارك في الاجتماع",
+  "agenda": "النقاط التي تم مناقشتها في الاجتماع",
+  "decisions": "القرارات التي تم اتخاذها خلال الاجتماع",
+  "actions.task": "what is to be done",
+  "actions.owner": "who does it",
+  "actions.due": "by when",
+  "next_meeting": "الوقت والمكان المخطط له للاجتماع القادم",
+  "meeting_title": "what the meeting was, e.g. Weekly product sync",
+  "actions": "one row per action"
+ }
+}

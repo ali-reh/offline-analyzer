@@ -1,0 +1,7 @@
+INVOICES — THIRD QUARTER 2024
+
+Invoice 2024-311, dated 3 July 2024, from Northwind Trading: 420 USD, paid.
+Invoice 2024-317, dated 19 July 2024, from Cedar Logistics: 1250 USD, unpaid.
+Invoice 2024-322, dated 8 August 2024, from Northwind Trading: 610 USD, paid.
+Invoice 2024-330, dated 2 September 2024, from Blue Harbour Supplies: 95 USD, unpaid.
+Invoice 2024-334, dated 27 September 2024, from Cedar Logistics: 880 USD, unpaid.

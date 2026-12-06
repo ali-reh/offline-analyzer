@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-fc6b1314-e8eb-4683-b700-293f81884982/styles.css">
+<script src="_ds/modernist-fc6b1314-e8eb-4683-b700-293f81884982/_ds_bundle.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --color-bg: #EFF1F2;
+    --color-surface: #FFFFFF;
+    --color-text: #000000;
+    --color-accent: #007BC0;
+    --color-accent-2: #007BC0;
+    --color-divider: #E4E5E8;
+    --color-danger: #F93232;
+    --color-danger-bg: #FDEDED;
+    --color-danger-border: #F6B4B4;
+    --color-danger-fg: #A31414;
+    --color-warn-bg: #FDF5E4;
+    --color-warn-border: #E8C98F;
+    --color-warn-fg: #7A5100;
+    --color-neutral-100: #FFFFFF;
+    --color-neutral-200: #EFF1F2;
+    --color-neutral-300: #E4E5E8;
+    --color-neutral-400: #D0D4D8;
+    --color-neutral-500: #A4ABB3;
+    --color-neutral-600: #767D85;
+    --color-neutral-700: #5A6169;
+    --color-neutral-800: #3A4046;
+    --color-neutral-900: #1A1D21;
+    --color-accent-100: #E8F1FA;
+    --color-accent-200: #CFE4F5;
+    --color-accent-300: #A9CDEA;
+    --color-accent-400: #4F9FD3;
+    --color-accent-500: #007BC0;
+    --color-accent-600: #00629A;
+    --color-accent-700: #004E7C;
+    --color-accent-800: #00395A;
+    --color-accent-900: #002740;
+    --color-accent-2-100: #E8F1FA;
+    --color-accent-2-200: #CFE4F5;
+    --color-accent-2-300: #A9CDEA;
+    --color-accent-2-400: #4F9FD3;
+    --color-accent-2-500: #007BC0;
+    --color-accent-2-600: #00629A;
+    --color-accent-2-700: #004E7C;
+    --color-accent-2-800: #00395A;
+    --color-accent-2-900: #002740;
+    --font-heading: "Segoe UI Variable Display", "Segoe UI", "Source Sans 3", system-ui, -apple-system, sans-serif;
+    --font-body: "Segoe UI Variable Text", "Segoe UI", "Source Sans 3", system-ui, -apple-system, sans-serif;
+    --font-heading-weight: 600;
+    --oa-hover: #F5F6F7;
+    --radius-sm: 3px;
+    --radius-md: 4px;
+    --radius-lg: 6px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.10);
+    --shadow-md: 0 2px 8px rgba(0,0,0,.10);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,.14);
+  }
+  body { margin: 0; background: #ffffff; font-family: var(--font-body); }
+  h1, h2, h3, h4 { letter-spacing: 0; }
+  a { color: var(--color-accent-700); }
+  a:hover { color: var(--color-accent); }
+  @keyframes oa-pulse { 0%,100% { opacity: .35 } 50% { opacity: .8 } }
+  .oa-scroll::-webkit-scrollbar { width: 10px; height: 10px }
+  .oa-scroll::-webkit-scrollbar-thumb { background: var(--color-neutral-400) }
+  .oa-scroll::-webkit-scrollbar-track { background: var(--color-neutral-200) }
+  input[type="text"]::placeholder { color: var(--color-neutral-700) }
+  .btn { border-radius: var(--radius-md); font-weight: 600; letter-spacing: 0 }
+  .btn-secondary { background: #ffffff; border-color: var(--color-neutral-400); color: var(--color-text) }
+  .btn-secondary:hover { background: var(--oa-hover); border-color: var(--color-neutral-500) }
+  .btn-secondary:active { background: var(--color-neutral-200) }
+  .btn-ghost { color: var(--color-accent-700) }
+  .input { border-radius: var(--radius-md) }
+  .table th { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700) }
+</style>
+</helmet>
+
+<div style="padding: 20px; background: #ffffff; font-family: var(--font-body); display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+
+  <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--color-neutral-300); width: 1440px">
+    <span style="font-family: var(--font-heading); font-weight: 600; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase">Mock controls</span>
+    <span style="font-size: 12.5px; color: var(--color-neutral-700)">Screen state</span>
+    <div style="display: flex; border: 1px solid var(--color-neutral-400); border-radius: var(--radius-md); overflow: hidden">
+      <sc-for list="{{ viewOpts }}" as="v" hint-placeholder-count="4">
+        <button onClick="{{ v.pick }}" style="font-family: var(--font-heading); font-weight: 600; font-size: 12.5px; padding: 6px 12px; border: 0; border-left: 1px solid var(--color-neutral-300); cursor: pointer; white-space: nowrap; background: {{ v.bg }}; color: {{ v.fg }}">{{ v.label }}</button>
+      </sc-for>
+    </div>
+    <button onClick="{{ toggleSpecs }}" class="btn btn-secondary" style="height: 30px; font-size: 12.5px; white-space: nowrap">{{ specsLabel }}</button>
+    <span style="font-size: 12.5px; color: var(--color-neutral-700); margin-left: auto">Ctrl+K command palette · Ctrl+F focus search</span>
+  </div>
+
+  <!-- ══ application window ══ -->
+  <div style="width: 1440px; height: 900px; display: flex; flex-direction: column; background: var(--color-bg); border: 1px solid var(--color-neutral-400); box-shadow: var(--shadow-lg); overflow: hidden; position: relative">
+
+    <!-- title bar -->
+    <div style="height: 36px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 0 0 16px; background: #ffffff; color: var(--color-text); border-bottom: 1px solid var(--color-neutral-300)">
+      <span style="font-weight: 600; font-size: 13px">Offline Analyzer</span>
+      <span style="font-size: 12.5px; color: var(--color-neutral-700)">Demo workspace — no network</span>
+      <div style="margin-left: auto; display: flex">
+        <div style="width: 44px; height: 36px; display: grid; place-items: center; font-size: 12.5px; color: var(--color-neutral-700)" style-hover="background: var(--oa-hover)">—</div>
+        <div style="width: 44px; height: 36px; display: grid; place-items: center; font-size: 11px; color: var(--color-neutral-700)" style-hover="background: var(--oa-hover)">▢</div>
+        <div style="width: 44px; height: 36px; display: grid; place-items: center; font-size: 13px; color: var(--color-neutral-700)" style-hover="background: var(--color-danger); color: #ffffff">✕</div>
+      </div>
+    </div>
+
+    <div style="flex: 1; display: flex; min-height: 0">
+
+      <!-- ══ left rail ══ -->
+      <div class="oa-scroll" style="width: {{ railW }}; flex: none; display: flex; flex-direction: column; background: var(--color-bg); border-right: 1px solid var(--color-neutral-300); padding: 16px 0 12px; overflow: hidden">
+        <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="3">
+          <div style="margin-bottom: 24px">
+            <sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}">
+              <div style="font-weight: 600; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--color-neutral-700); padding: 0 16px 8px">{{ g.label }}</div>
+            </sc-if>
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+              <div onClick="{{ it.go }}" title="{{ it.label }}" style="height: 40px; display: flex; align-items: center; gap: 12px; padding-left: 13px; cursor: pointer; border-left: 3px solid {{ it.bar }}; background: {{ it.bg }}; color: {{ it.fg }}" style-hover="background: var(--oa-hover)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ it.d }}"></path></svg>
+                <sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}">
+                  <span style="font-size: 14px; font-weight: {{ it.weight }}">{{ it.label }}</span>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+
+        <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--color-neutral-300)">
+          <div onClick="{{ goSettings }}" title="Settings &amp; health" style="height: 40px; display: flex; align-items: center; gap: 12px; padding-left: 13px; cursor: pointer; border-left: 3px solid {{ setBar }}; background: {{ setBg }}" style-hover="background: var(--oa-hover)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="flex: none"><path d="M4 6h16M4 12h16M4 18h16M8 4v4M15 10v4M11 16v4"></path></svg>
+            <sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}">
+              <span style="font-size: 14px">Settings &amp; health</span>
+            </sc-if>
+            <span title="1 health warning" style="margin-left: auto; margin-right: 12px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-danger); color: #ffffff; font-size: 11px; font-weight: 600; display: grid; place-items: center; flex: none">1</span>
+          </div>
+          <div onClick="{{ toggleRail }}" style="height: 40px; display: flex; align-items: center; gap: 12px; padding-left: 16px; cursor: pointer; color: var(--color-neutral-700)" style-hover="background: var(--oa-hover)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ railIcon }}"></path></svg>
+            <sc-if value="{{ showLabels }}" hint-placeholder-val="{{ true }}">
+              <span style="font-size: 12.5px">Collapse rail</span>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ main ══ -->
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--color-neutral-100)">
+
+        <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ true }}">
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+
+            <!-- screen header -->
+            <div style="flex: none; padding: 24px 24px 16px; border-bottom: 1px solid var(--color-neutral-300)">
+              <div style="display: flex; align-items: flex-start; gap: 24px">
+                <div>
+                  <h1 style="font-size: 22px; font-weight: 600; margin: 0">Search</h1>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">Every word and meaning stays on this machine.</div>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 8px">
+                  <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Save this search</button>
+                  <button class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9M7 13l5-5 5 5M4 3h16"></path></svg>
+                    Export results
+                  </button>
+                </div>
+              </div>
+
+              <!-- query row -->
+              <div style="display: flex; gap: 12px; align-items: flex-end; margin-top: 24px">
+                <div style="flex: 1; min-width: 0">
+                  <label for="oa-q" style="display: block; font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 4px">Query</label>
+                  <div style="display: flex; align-items: center; gap: 10px; height: 36px; background: #ffffff; border: 1px solid var(--color-neutral-400); border-radius: var(--radius-md); padding: 0 12px">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--color-neutral-600)" stroke-width="1.8" stroke-linecap="round"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.3-4.3"></path></svg>
+                    <input id="oa-q" type="text" value="{{ query }}" onChange="{{ onQuery }}" ref="{{ qRef }}" placeholder="Search words or describe what you are looking for" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-family: var(--font-body); font-size: 14px; color: var(--color-text); height: 34px">
+                    <span style="font-size: 12px; color: var(--color-neutral-700); background: var(--color-neutral-200); border-radius: 3px; padding: 2px 6px">Ctrl+F</span>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 4px">Match by</div>
+                  <div style="display: flex; border: 1px solid var(--color-neutral-400); border-radius: var(--radius-md); overflow: hidden; height: 36px">
+                    <sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+                      <button onClick="{{ m.pick }}" style="height: 34px; padding: 0 14px; border: 0; cursor: pointer; font-family: var(--font-heading); font-weight: 600; font-size: 13px; white-space: nowrap; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <button onClick="{{ runSearch }}" class="btn btn-primary" style="height: 36px; padding: 0 20px; white-space: nowrap">Search</button>
+              </div>
+
+              <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 8px">{{ modeHint }}</div>
+
+              <!-- filter bar -->
+              <div style="display: flex; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap">
+                <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+                  <button style="height: 32px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; cursor: pointer; font-family: var(--font-body); font-size: 13px; white-space: nowrap; border-radius: var(--radius-md); background: {{ f.bg }}; color: {{ f.fg }}; border: 1px solid {{ f.bc }}" style-hover="border-color: var(--color-text)">
+                    <span>{{ f.label }}</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                  </button>
+                </sc-for>
+                <button class="btn btn-ghost" style="height: 32px; font-size: 13px; white-space: nowrap">Clear filters</button>
+              </div>
+            </div>
+
+            <!-- ══ results + detail ══ -->
+            <div style="flex: 1; min-height: 0; display: flex">
+
+              <!-- results column -->
+              <div style="width: 628px; flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--color-neutral-300); min-height: 0">
+
+                <div style="height: 36px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 24px; background: #ffffff; border-bottom: 1px solid var(--color-neutral-300)">
+                  <span style="font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700); white-space: nowrap">{{ resultsLabel }}</span>
+                  <span style="margin-left: auto; font-size: 12.5px; color: var(--color-neutral-700); white-space: nowrap">Sorted by relevance</span>
+                </div>
+
+                <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
+                  <div class="oa-scroll" style="flex: 1; overflow-y: auto; min-height: 0">
+                    <sc-for list="{{ results }}" as="r" hint-placeholder-count="6">
+                      <div onClick="{{ r.pick }}" style="padding: 16px 24px 16px 21px; cursor: pointer; border-left: 3px solid {{ r.bar }}; border-bottom: 1px solid var(--color-neutral-300); background: {{ r.bg }}" style-hover="background: var(--oa-hover)">
+                        <div style="display: flex; align-items: baseline; gap: 12px">
+                          <div dir="{{ r.dir }}" style="font-size: 14px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.title }}</div>
+                          <div style="font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--color-neutral-700); flex: none">{{ r.score }}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap">
+                          <span style="font-size: 12.5px; color: var(--color-neutral-700)">{{ r.meta }}</span>
+                          <span style="font-size: 12.5px; padding: 1px 8px; border-radius: 3px; background: {{ r.kindBg }}; color: {{ r.kindFg }}">{{ r.kind }}</span>
+                          <sc-if value="{{ r.ocr }}" hint-placeholder-val="{{ false }}">
+                            <span style="font-size: 12.5px; padding: 1px 8px; border-radius: 3px; border: 1px solid var(--color-neutral-400); color: var(--color-neutral-800)">{{ r.ocrLabel }}</span>
+                          </sc-if>
+                        </div>
+                        <div dir="{{ r.dir }}" style="margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--color-neutral-900); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">
+                          <sc-for list="{{ r.parts }}" as="p" hint-placeholder-count="3">
+                            <sc-if value="{{ p.hit }}" hint-placeholder-val="{{ false }}">
+                              <span style="background: var(--color-accent-200); border-radius: 2px; font-weight: 600; color: var(--color-accent-900)">{{ p.t }}</span>
+                            </sc-if>
+                            <sc-if value="{{ p.plain }}" hint-placeholder-val="{{ true }}">
+                              <span>{{ p.t }}</span>
+                            </sc-if>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                  <div style="flex: 1; padding: 24px; min-height: 0">
+                    <div style="display: flex; align-items: center; gap: 12px; padding: 16px; background: #ffffff; border: 1px solid var(--color-neutral-300)">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" style="animation: oa-pulse 1.2s infinite"><path d="M12 3a9 9 0 1 0 9 9"></path></svg>
+                      <div>
+                        <div style="font-size: 14px; font-weight: 600">Comparing meaning across 1,284 documents</div>
+                        <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">About 4 seconds. The window stays usable — you can keep reading while this runs.</div>
+                      </div>
+                      <button class="btn btn-secondary" style="height: 32px; margin-left: auto; white-space: nowrap">Cancel</button>
+                    </div>
+                    <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 1px">
+                      <sc-for list="{{ skeletons }}" as="s" hint-placeholder-count="5">
+                        <div style="padding: 16px 0; border-bottom: 1px solid var(--color-neutral-300)">
+                          <div style="height: 14px; border-radius: 2px; width: {{ s.w1 }}; background: var(--color-neutral-300); animation: oa-pulse 1.4s infinite"></div>
+                          <div style="height: 12px; border-radius: 2px; width: {{ s.w2 }}; background: var(--color-neutral-300); margin-top: 10px; animation: oa-pulse 1.4s infinite"></div>
+                          <div style="height: 12px; border-radius: 2px; width: {{ s.w3 }}; background: var(--color-neutral-300); margin-top: 6px; animation: oa-pulse 1.4s infinite"></div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px; gap: 16px">
+                    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="var(--color-neutral-500)" stroke-width="1.4" stroke-linecap="round"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.3-4.3M8.5 11h5"></path></svg>
+                    <div>
+                      <div style="font-size: 18px; font-weight: 600">Nothing matched “indemnity cap”</div>
+                      <div style="font-size: 14px; line-height: 1.6; color: var(--color-neutral-800); margin-top: 8px; max-width: 62ch">Word search looks for the exact spelling. Switch to Meaning to find pages that say the same thing in other words, including Arabic ones, or widen the filters — three of them are narrowing this search.</div>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 8px">
+                      <button onClick="{{ pickMeaning }}" class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">Search by meaning instead</button>
+                      <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Clear 3 filters</button>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+                  <div style="flex: 1; padding: 24px">
+                    <div style="display: flex; gap: 12px; padding: 16px; background: var(--color-danger-bg); border: 1px solid var(--color-danger-border); border-left: 3px solid var(--color-danger); border-radius: var(--radius-md)">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--color-danger-fg)" stroke-width="1.8" stroke-linecap="round" style="flex: none; margin-top: 2px"><path d="M12 9v5M12 17.5v.5M10.3 4l-7.8 14a1.5 1.5 0 0 0 1.3 2.2h16.4a1.5 1.5 0 0 0 1.3-2.2l-7.8-14a1.5 1.5 0 0 0-2.6 0z"></path></svg>
+                      <div>
+                        <div style="font-size: 15px; font-weight: 600; color: var(--color-danger-fg)">Meaning search is unavailable</div>
+                        <div style="font-size: 14px; line-height: 1.6; color: var(--color-text); margin-top: 8px; max-width: 70ch">The embedding model file <span style="font-variant-numeric: tabular-nums; font-size: 13px">qwen3-embed-q4.gguf</span> is not in the models folder, so pages cannot be compared by meaning. Copy the file into <span style="font-variant-numeric: tabular-nums; font-size: 13px">C:\OfflineAnalyzer\models\</span>, then select Check again on Settings &amp; health.</div>
+                        <div style="display: flex; gap: 8px; margin-top: 16px">
+                          <button onClick="{{ goSettings }}" class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">Open Settings &amp; health</button>
+                          <button onClick="{{ pickWords }}" class="btn btn-secondary" style="height: 32px; white-space: nowrap">Search by words instead</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="margin-top: 24px; font-size: 12.5px; color: var(--color-neutral-700)">Word search still works. Nothing else on this screen is affected.</div>
+                  </div>
+                </sc-if>
+              </div>
+
+              <!-- detail panel -->
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: #ffffff">
+                <sc-if value="{{ hasDetail }}" hint-placeholder-val="{{ true }}">
+                  <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+                    <div style="flex: none; padding: 16px 24px; border-bottom: 1px solid var(--color-neutral-300)">
+                      <div style="display: flex; align-items: flex-start; gap: 16px">
+                        <div style="min-width: 0">
+                          <div dir="{{ d.dir }}" style="font-family: var(--font-heading); font-weight: 600; font-size: 18px; line-height: 1.3">{{ d.title }}</div>
+                          <div style="font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">{{ d.path }}</div>
+                        </div>
+                        <button class="btn btn-primary" style="height: 36px; padding: 0 16px; margin-left: auto; flex: none; white-space: nowrap">Open in Documents</button>
+                      </div>
+                      <div style="display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap">
+                        <span style="font-size: 12.5px; padding: 2px 10px; border-radius: 3px; background: var(--color-accent-100); color: var(--color-accent-800)">{{ d.category }}</span>
+                        <span style="font-size: 12.5px; padding: 2px 10px; border-radius: 3px; background: var(--color-neutral-200); color: var(--color-neutral-800)">{{ d.lang }}</span>
+                        <sc-if value="{{ d.ocr }}" hint-placeholder-val="{{ false }}">
+                          <span style="font-size: 12.5px; padding: 2px 10px; border-radius: 3px; border: 1px solid var(--color-neutral-400)">{{ d.ocrLabel }}</span>
+                        </sc-if>
+                        <span style="font-size: 12.5px; color: var(--color-neutral-700)">{{ d.meta }}</span>
+                      </div>
+                    </div>
+
+                    <div style="height: 36px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 24px; background: var(--color-neutral-200); border-bottom: 1px solid var(--color-neutral-300)">
+                      <button class="btn btn-secondary" style="height: 26px; padding: 0 10px; font-size: 12.5px; white-space: nowrap">Previous hit</button>
+                      <span style="font-size: 12.5px; color: var(--color-neutral-800); white-space: nowrap">{{ d.hitLabel }}</span>
+                      <button class="btn btn-secondary" style="height: 26px; padding: 0 10px; font-size: 12.5px; white-space: nowrap">Next hit</button>
+                      <span style="margin-left: auto; font-size: 12.5px; color: var(--color-neutral-700); white-space: nowrap">{{ d.pageLabel }}</span>
+                    </div>
+
+                    <div class="oa-scroll" style="flex: 1; overflow-y: auto; padding: 24px; min-height: 0">
+                      <div style="max-width: 78ch">
+                        <sc-for list="{{ d.blocks }}" as="b" hint-placeholder-count="4">
+                          <p dir="{{ b.dir }}" style="font-size: 14px; line-height: 1.6; margin: 0 0 16px; color: var(--color-text); text-wrap: pretty">
+                            <sc-for list="{{ b.parts }}" as="p" hint-placeholder-count="3">
+                              <sc-if value="{{ p.hit }}" hint-placeholder-val="{{ false }}">
+                                <span style="background: var(--color-accent-200); border-radius: 2px; font-weight: 600; color: var(--color-accent-900)">{{ p.t }}</span>
+                              </sc-if>
+                              <sc-if value="{{ p.uncertain }}" hint-placeholder-val="{{ false }}">
+                                <span title="OCR confidence 61% — select to correct" style="text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--color-danger); text-underline-offset: 3px; cursor: text">{{ p.t }}</span>
+                              </sc-if>
+                              <sc-if value="{{ p.plain }}" hint-placeholder-val="{{ true }}">
+                                <span>{{ p.t }}</span>
+                              </sc-if>
+                            </sc-for>
+                          </p>
+                        </sc-for>
+                        <div style="display: flex; align-items: center; gap: 8px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-neutral-300); font-size: 12.5px; color: var(--color-neutral-700)">
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 8v8M8 12h8M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"></path></svg>
+                          <span>Wavy underline marks words OCR was unsure of. Select one to correct it.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ noDetail }}" hint-placeholder-val="{{ false }}">
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px; gap: 12px">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--color-neutral-500)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"></path></svg>
+                    <div style="font-weight: 600; font-size: 18px">No page selected</div>
+                    <div style="font-size: 14px; line-height: 1.6; color: var(--color-neutral-800); max-width: 52ch">Select a result to read the page it was found on, with your terms still highlighted.</div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- other screens: stub -->
+        <!-- ══════════ OVERVIEW ══════════ -->
+        <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+            <div style="flex: none; padding: 24px 24px 16px; border-bottom: 1px solid var(--color-neutral-300); background: var(--color-neutral-100)">
+              <div style="display: flex; align-items: flex-start; gap: 24px">
+                <div>
+                  <h1 style="font-size: 22px; font-weight: 600; margin: 0">Overview</h1>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">1,284 documents on this machine. Nothing has left it.</div>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 8px">
+                  <button onClick="{{ goSearchBtn }}" class="btn btn-secondary" style="height: 32px; white-space: nowrap">Search documents</button>
+                  <button onClick="{{ goImport }}" class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"></path></svg>
+                    Import documents
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="oa-scroll" style="flex: 1; overflow-y: auto; min-height: 0; padding: 24px; background: var(--color-bg); display: flex; flex-direction: column; gap: 24px">
+
+              <div style="display: flex; gap: 12px; padding: 12px 16px; background: var(--color-warn-bg); border: 1px solid var(--color-warn-border); border-left: 3px solid var(--color-warn-fg); border-radius: var(--radius-md)">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--color-warn-fg)" stroke-width="1.8" stroke-linecap="round" style="flex: none; margin-top: 2px"><path d="M12 9v5M12 17.5v.5M10.3 4l-7.8 14a1.5 1.5 0 0 0 1.3 2.2h16.4a1.5 1.5 0 0 0 1.3-2.2l-7.8-14a1.5 1.5 0 0 0-2.6 0z"></path></svg>
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; color: var(--color-warn-fg)">Arabic scans are being read with the English language pack</div>
+                  <div style="font-size: 14px; line-height: 1.6; margin-top: 4px; max-width: 80ch">Text from Arabic images will be unreliable until the Arabic pack is installed. Copy <span style="font-weight: 600">ara.traineddata</span> into the tessdata folder, then select Check again.</div>
+                </div>
+                <button onClick="{{ goSettings }}" class="btn btn-secondary" style="height: 32px; margin-left: auto; align-self: center; white-space: nowrap">Fix this</button>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+                <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+                  <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 4px">
+                    <div style="font-size: 12.5px; color: var(--color-neutral-700)">{{ s.label }}</div>
+                    <div style="font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; color: {{ s.fg }}">{{ s.value }}</div>
+                    <div style="font-size: 12.5px; color: var(--color-neutral-700); line-height: 1.5">{{ s.sub }}</div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+                <sc-for list="{{ quickActions }}" as="q" hint-placeholder-count="3">
+                  <div onClick="{{ q.go }}" style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md); padding: 16px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start" style-hover="border-color: var(--color-accent); background: var(--color-accent-100)">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--color-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="{{ q.d }}"></path></svg>
+                    <div>
+                      <div style="font-size: 14px; font-weight: 600">{{ q.label }}</div>
+                      <div style="font-size: 12.5px; color: var(--color-neutral-700); line-height: 1.5; margin-top: 2px">{{ q.sub }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start">
+                <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md)">
+                  <div style="height: 36px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--color-neutral-300)">
+                    <span style="font-size: 14px; font-weight: 600">Documents by category</span>
+                    <span style="margin-left: auto; font-size: 12.5px; color: var(--color-neutral-700)">18 categories</span>
+                  </div>
+                  <div style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+                    <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
+                      <div>
+                        <div style="display: flex; align-items: baseline; gap: 12px; font-size: 14px">
+                          <span>{{ c.name }}</span>
+                          <span style="margin-left: auto; font-variant-numeric: tabular-nums; color: var(--color-neutral-700); font-size: 12.5px">{{ c.n }}</span>
+                        </div>
+                        <div style="height: 6px; border-radius: 3px; background: var(--color-neutral-200); margin-top: 6px; overflow: hidden">
+                          <div style="height: 6px; background: var(--color-accent); width: {{ c.w }}"></div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md)">
+                  <div style="height: 36px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--color-neutral-300)">
+                    <span style="font-size: 14px; font-weight: 600">Recent documents</span>
+                    <button onClick="{{ goDocuments }}" class="btn btn-ghost" style="margin-left: auto; height: 28px; font-size: 12.5px; white-space: nowrap">See all</button>
+                  </div>
+                  <sc-for list="{{ recent }}" as="r" hint-placeholder-count="6">
+                    <div onClick="{{ goDocuments }}" style="height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--color-neutral-300); cursor: pointer" style-hover="background: var(--oa-hover)">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--color-neutral-600)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"></path></svg>
+                      <span dir="{{ r.dir }}" style="font-size: 14px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.title }}</span>
+                      <span style="font-size: 12.5px; padding: 1px 8px; border-radius: 3px; background: var(--color-neutral-200); color: var(--color-neutral-800); flex: none">{{ r.category }}</span>
+                      <span style="font-size: 12.5px; color: var(--color-neutral-700); flex: none; width: 76px; text-align: right">{{ r.when }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ══════════ IMPORT ══════════ -->
+        <sc-if value="{{ isImport }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+            <div style="flex: none; padding: 24px 24px 16px; border-bottom: 1px solid var(--color-neutral-300)">
+              <div style="display: flex; align-items: flex-start; gap: 24px">
+                <div>
+                  <h1 style="font-size: 22px; font-weight: 600; margin: 0">Import</h1>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">Files are read in place. Nothing is moved or changed.</div>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 8px">
+                  <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Add folder</button>
+                  <button class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">Choose folders</button>
+                </div>
+              </div>
+            </div>
+
+            <sc-if value="{{ importEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px; gap: 16px; background: var(--color-bg)">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="var(--color-neutral-500)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 3h10v11H3zM12 11v5M9.5 13.5L12 11l2.5 2.5"></path></svg>
+                <div>
+                  <div style="font-size: 18px; font-weight: 600">No folder chosen yet</div>
+                  <div style="font-size: 14px; line-height: 1.6; color: var(--color-neutral-800); margin-top: 8px; max-width: 70ch">Choose a folder and every PDF, Word, PowerPoint, text file and image inside it is read, summarized and categorized. Scans are put through OCR automatically.</div>
+                </div>
+                <button onClick="{{ setReady }}" class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">Choose folders</button>
+                <div style="margin-top: 8px; padding: 12px 16px; background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md); font-size: 14px">
+                  <span style="color: var(--color-neutral-700)">Last time you used</span> <span style="font-weight: 600">D:\Shared\Legal\2026 intake</span> <span style="color: var(--color-neutral-700)">— 400 files waiting.</span>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ importRunning }}" hint-placeholder-val="{{ true }}">
+              <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+                <div style="flex: none; padding: 16px 24px; background: var(--color-bg); border-bottom: 1px solid var(--color-neutral-300); display: flex; flex-direction: column; gap: 12px">
+                  <sc-if value="{{ importFailed }}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; gap: 12px; padding: 12px 16px; background: var(--color-danger-bg); border: 1px solid var(--color-danger-border); border-left: 3px solid var(--color-danger); border-radius: var(--radius-md)">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--color-danger-fg)" stroke-width="1.8" stroke-linecap="round" style="flex: none; margin-top: 2px"><path d="M12 9v5M12 17.5v.5M10.3 4l-7.8 14a1.5 1.5 0 0 0 1.3 2.2h16.4a1.5 1.5 0 0 0 1.3-2.2l-7.8-14a1.5 1.5 0 0 0-2.6 0z"></path></svg>
+                      <div>
+                        <div style="font-size: 14px; font-weight: 600; color: var(--color-danger-fg)">3 files could not be read</div>
+                        <div style="font-size: 14px; line-height: 1.6; margin-top: 4px; max-width: 80ch">Two are password protected and one is a damaged PDF. Everything else finished. Enter the passwords to try those two again, or leave them out — the other 397 files are already analyzed.</div>
+                      </div>
+                      <div style="margin-left: auto; align-self: center; display: flex; gap: 8px">
+                        <button onClick="{{ openPassword }}" class="btn btn-secondary" style="height: 32px; white-space: nowrap">Enter password</button>
+                        <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Retry failures</button>
+                      </div>
+                    </div>
+                  </sc-if>
+
+                  <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md); padding: 16px">
+                    <div style="display: flex; align-items: baseline; gap: 12px">
+                      <span style="font-size: 14px; font-weight: 600">{{ imp.title }}</span>
+                      <span style="font-size: 12.5px; color: var(--color-neutral-700)">{{ imp.folder }}</span>
+                      <span style="margin-left: auto; font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--color-neutral-700)">{{ imp.count }}</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px; margin-top: 12px">
+                      <div style="flex: 1; height: 8px; border-radius: 4px; overflow: hidden; background: var(--color-neutral-200)">
+                        <div style="height: 8px; background: var(--color-accent); width: {{ imp.pct }}"></div>
+                      </div>
+                      <span style="font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--color-neutral-700); white-space: nowrap">{{ imp.left }}</span>
+                      <sc-if value="{{ impLive }}" hint-placeholder-val="{{ true }}">
+                        <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Pause</button>
+                        <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Cancel</button>
+                      </sc-if>
+                      <sc-if value="{{ impDone }}" hint-placeholder-val="{{ false }}">
+                        <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Retry 3 failures</button>
+                      </sc-if>
+                    </div>
+                    <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 8px">{{ imp.note }}</div>
+                  </div>
+                </div>
+
+                <div style="height: 36px; flex: none; display: grid; grid-template-columns: 1fr 88px 104px 150px 1fr; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid var(--color-neutral-300); font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700)">
+                  <span>File</span><span style="text-align: right">Pages</span><span>OCR</span><span>Status</span><span>Result</span>
+                </div>
+                <div class="oa-scroll" style="flex: 1; overflow-y: auto; min-height: 0">
+                  <sc-for list="{{ importRows }}" as="i" hint-placeholder-count="8">
+                    <div style="min-height: 40px; display: grid; grid-template-columns: 1fr 88px 104px 150px 1fr; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid var(--color-neutral-300); font-size: 14px" style-hover="background: var(--oa-hover)">
+                      <span dir="{{ i.dir }}" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ i.name }}</span>
+                      <span style="text-align: right; font-variant-numeric: tabular-nums; color: var(--color-neutral-800)">{{ i.pages }}</span>
+                      <span style="font-size: 12.5px; color: var(--color-neutral-700)">{{ i.ocr }}</span>
+                      <span style="font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 3px; justify-self: start; background: {{ i.pillBg }}; color: {{ i.pillFg }}">{{ i.status }}</span>
+                      <span style="font-size: 12.5px; color: var(--color-neutral-800); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ i.result }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="height: 44px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 24px; border-top: 1px solid var(--color-neutral-300); background: var(--color-bg); font-size: 12.5px; color: var(--color-neutral-800)">
+                  <span>397 analyzed · 4 skipped · 3 failed</span>
+                  <button class="btn btn-ghost" style="height: 28px; font-size: 12.5px; white-space: nowrap">Why were files skipped?</button>
+                  <button onClick="{{ goDocuments }}" class="btn btn-primary" style="height: 32px; margin-left: auto; white-space: nowrap">Open in Documents</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ══════════ DOCUMENTS ══════════ -->
+        <sc-if value="{{ isDocuments }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+            <div style="flex: none; padding: 24px 24px 16px; border-bottom: 1px solid var(--color-neutral-300)">
+              <div style="display: flex; align-items: flex-start; gap: 24px">
+                <div>
+                  <h1 style="font-size: 22px; font-weight: 600; margin: 0">Documents</h1>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">{{ docCount }}</div>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 8px">
+                  <button onClick="{{ goExport }}" class="btn btn-secondary" style="height: 32px; white-space: nowrap">Export</button>
+                  <button onClick="{{ goImport }}" class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">Import documents</button>
+                </div>
+              </div>
+              <sc-if value="{{ docsReady }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap">
+                <sc-for list="{{ docFilters }}" as="f" hint-placeholder-count="5">
+                  <button style="height: 32px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; cursor: pointer; font-family: var(--font-body); font-size: 13px; white-space: nowrap; border-radius: var(--radius-md); background: {{ f.bg }}; color: {{ f.fg }}; border: 1px solid {{ f.bc }}" style-hover="border-color: var(--color-text)">
+                    <span>{{ f.label }}</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                  </button>
+                </sc-for>
+                <button class="btn btn-ghost" style="height: 32px; font-size: 13px; white-space: nowrap">Clear filters</button>
+              </div>
+              </sc-if>
+            </div>
+
+            <sc-if value="{{ docsEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px; gap: 16px; background: var(--color-bg)">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="var(--color-neutral-500)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5"></path></svg>
+                <div>
+                  <div style="font-size: 18px; font-weight: 600">No documents yet</div>
+                  <div style="font-size: 14px; line-height: 1.6; color: var(--color-neutral-800); margin-top: 8px; max-width: 70ch">Once a folder is imported, every document appears here with its summary, category and extracted text.</div>
+                </div>
+                <button onClick="{{ goImport }}" class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">Import documents</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ docsReady }}" hint-placeholder-val="{{ true }}">
+              <div style="flex: 1; min-height: 0; display: flex">
+                <div style="width: 728px; flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--color-neutral-300); min-height: 0">
+                  <div style="height: 36px; flex: none; display: grid; grid-template-columns: 1fr 96px 130px 120px 96px; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid var(--color-neutral-300); font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700)">
+                    <span>Name</span><span>Type</span><span>Category</span><span>Status</span><span style="text-align: right">Modified</span>
+                  </div>
+                  <div class="oa-scroll" style="flex: 1; overflow-y: auto; min-height: 0">
+                    <sc-for list="{{ docRows }}" as="r" hint-placeholder-count="8">
+                      <div onClick="{{ r.pick }}" style="height: 40px; display: grid; grid-template-columns: 1fr 96px 130px 120px 96px; align-items: center; gap: 12px; padding: 0 24px 0 21px; border-left: 3px solid {{ r.bar }}; border-bottom: 1px solid var(--color-neutral-300); cursor: pointer; font-size: 14px; background: {{ r.bg }}" style-hover="background: var(--oa-hover)">
+                        <span dir="{{ r.dir }}" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.title }}</span>
+                        <span style="font-size: 12.5px; color: var(--color-neutral-800)">{{ r.type }}</span>
+                        <span style="font-size: 12.5px; color: var(--color-neutral-800)">{{ r.category }}</span>
+                        <span style="font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 3px; justify-self: start; background: {{ r.pillBg }}; color: {{ r.pillFg }}">{{ r.status }}</span>
+                        <span style="font-size: 12.5px; color: var(--color-neutral-700); text-align: right; font-variant-numeric: tabular-nums">{{ r.date }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--color-neutral-100)">
+                  <div style="flex: none; padding: 16px 24px 0; border-bottom: 1px solid var(--color-neutral-300)">
+                    <div dir="{{ d.dir }}" style="font-size: 18px; font-weight: 600; line-height: 1.3">{{ d.title }}</div>
+                    <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">{{ d.path }}</div>
+                    <div style="display: flex; gap: 4px; margin-top: 16px">
+                      <sc-for list="{{ docTabs }}" as="t" hint-placeholder-count="3">
+                        <button onClick="{{ t.pick }}" style="height: 36px; padding: 0 14px; border: 0; border-bottom: 2px solid {{ t.bar }}; background: transparent; cursor: pointer; font-family: var(--font-body); font-size: 14px; white-space: nowrap; font-weight: {{ t.weight }}; color: {{ t.fg }}" style-hover="background: var(--oa-hover)">{{ t.label }}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+
+                  <div class="oa-scroll" style="flex: 1; overflow-y: auto; min-height: 0; padding: 24px">
+                    <sc-if value="{{ tabSummary }}" hint-placeholder-val="{{ true }}">
+                      <div style="max-width: 78ch; display: flex; flex-direction: column; gap: 24px">
+                        <div>
+                          <div style="font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700); margin-bottom: 8px">Summary</div>
+                          <p dir="{{ d.dir }}" style="font-size: 14px; line-height: 1.6; margin: 0">{{ d.summary }}</p>
+                        </div>
+                        <div>
+                          <div style="font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700); margin-bottom: 8px">Key points</div>
+                          <sc-for list="{{ d.points }}" as="p" hint-placeholder-count="3">
+                            <div dir="{{ d.dir }}" style="display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--color-neutral-300); font-size: 14px; line-height: 1.6">
+                              <span style="color: var(--color-accent); flex: none">—</span>
+                              <span>{{ p.t }}</span>
+                            </div>
+                          </sc-for>
+                        </div>
+                        <div>
+                          <div style="font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700); margin-bottom: 8px">Keywords</div>
+                          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                            <sc-for list="{{ d.keywords }}" as="k" hint-placeholder-count="5">
+                              <span dir="{{ d.dir }}" style="font-size: 12.5px; padding: 3px 10px; border-radius: 3px; background: var(--color-neutral-200); color: var(--color-neutral-800)">{{ k.t }}</span>
+                            </sc-for>
+                          </div>
+                        </div>
+                        <div>
+                          <div style="font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700); margin-bottom: 8px">Category</div>
+                          <div style="display: flex; align-items: center; gap: 12px">
+                            <span style="font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 3px; background: var(--color-accent-100); color: var(--color-accent-900)">{{ d.category }}</span>
+                            <div style="width: 140px; height: 6px; border-radius: 3px; background: var(--color-neutral-200); overflow: hidden">
+                              <div style="height: 6px; background: var(--color-accent); width: {{ d.confW }}"></div>
+                            </div>
+                            <span style="font-size: 12.5px; color: var(--color-neutral-700); font-variant-numeric: tabular-nums">{{ d.conf }} confident</span>
+                            <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Change</button>
+                          </div>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <sc-if value="{{ tabText }}" hint-placeholder-val="{{ false }}">
+                      <div style="max-width: 78ch">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap">
+                          <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Previous page</button>
+                          <span style="font-size: 12.5px; color: var(--color-neutral-800); font-variant-numeric: tabular-nums">{{ d.pageLabel }}</span>
+                          <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Next page</button>
+                          <sc-if value="{{ d.ocr }}" hint-placeholder-val="{{ false }}">
+                            <span style="margin-left: auto; font-size: 12.5px; padding: 3px 10px; border-radius: 3px; background: var(--color-warn-bg); color: var(--color-warn-fg); font-weight: 600">{{ d.ocrLabel }}</span>
+                          </sc-if>
+                        </div>
+                        <sc-for list="{{ d.blocks }}" as="b" hint-placeholder-count="3">
+                          <p dir="{{ b.dir }}" style="font-size: 14px; line-height: 1.6; margin: 0 0 16px; text-wrap: pretty">
+                            <sc-for list="{{ b.parts }}" as="p" hint-placeholder-count="3">
+                              <sc-if value="{{ p.hit }}" hint-placeholder-val="{{ false }}">
+                                <span style="background: var(--color-accent-200); border-radius: 2px; font-weight: 600; color: var(--color-accent-900)">{{ p.t }}</span>
+                              </sc-if>
+                              <sc-if value="{{ p.uncertain }}" hint-placeholder-val="{{ false }}">
+                                <span title="OCR confidence 61% — select to correct" style="text-decoration: underline; text-decoration-style: wavy; text-decoration-color: var(--color-danger); text-underline-offset: 3px; cursor: text">{{ p.t }}</span>
+                              </sc-if>
+                              <sc-if value="{{ p.plain }}" hint-placeholder-val="{{ true }}">
+                                <span>{{ p.t }}</span>
+                              </sc-if>
+                            </sc-for>
+                          </p>
+                        </sc-for>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-neutral-300)">
+                          <span style="font-size: 12.5px; color: var(--color-neutral-700)">Wavy underline marks words OCR was unsure of. Select one to correct it.</span>
+                          <button class="btn btn-secondary" style="height: 32px; margin-left: auto; white-space: nowrap">Correct text</button>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <sc-if value="{{ tabPeople }}" hint-placeholder-val="{{ false }}">
+                      <div style="max-width: 78ch">
+                        <div style="font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700); margin-bottom: 8px">Found in this document</div>
+                        <sc-for list="{{ d.people }}" as="p" hint-placeholder-count="4">
+                          <div style="min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--color-neutral-300)">
+                            <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--color-accent-100); color: var(--color-accent-900); font-size: 12.5px; font-weight: 600; display: grid; place-items: center; flex: none">{{ p.initials }}</span>
+                            <div style="min-width: 0">
+                              <div dir="{{ p.dir }}" style="font-size: 14px; font-weight: 600">{{ p.name }}</div>
+                              <div style="font-size: 12.5px; color: var(--color-neutral-700)">{{ p.role }}</div>
+                            </div>
+                            <span style="margin-left: auto; font-size: 12.5px; color: var(--color-neutral-700); font-variant-numeric: tabular-nums">{{ p.mentions }}</span>
+                            <button onClick="{{ goEntities }}" class="btn btn-ghost" style="height: 28px; font-size: 12.5px; white-space: nowrap">Open profile</button>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ══════════ ORGANIZE ══════════ -->
+        <sc-if value="{{ isOrganize }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+            <div style="flex: none; padding: 24px 24px 16px; border-bottom: 1px solid var(--color-neutral-300)">
+              <div style="display: flex; align-items: flex-start; gap: 24px">
+                <div>
+                  <h1 style="font-size: 22px; font-weight: 600; margin: 0">Organize</h1>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">A plan for where each document should live.</div>
+                </div>
+                <div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+                  <div style="display: flex; border: 1px solid var(--color-neutral-400); border-radius: var(--radius-md); overflow: hidden; height: 32px">
+                    <sc-for list="{{ orgModes }}" as="m" hint-placeholder-count="2">
+                      <button onClick="{{ m.pick }}" style="height: 30px; padding: 0 14px; border: 0; cursor: pointer; font-family: var(--font-body); font-weight: 600; font-size: 13px; white-space: nowrap; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.label }}</button>
+                    </sc-for>
+                  </div>
+                  <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Undo last run</button>
+                  <button class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">{{ orgApply }}</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="flex: none; padding: 16px 24px; background: var(--color-bg); border-bottom: 1px solid var(--color-neutral-300)">
+              <div style="display: flex; gap: 12px; padding: 12px 16px; background: var(--color-accent-100); border: 1px solid var(--color-accent-300); border-left: 3px solid var(--color-accent); border-radius: var(--radius-md)">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--color-accent-700)" stroke-width="1.8" stroke-linecap="round" style="flex: none; margin-top: 2px"><path d="M12 8v8M12 5.5v.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"></path></svg>
+                <div style="font-size: 14px; line-height: 1.6">
+                  <span style="font-weight: 600">Nothing on disk has changed yet.</span> This is a plan. Files are {{ orgVerb }} only when you select {{ orgApply }}, and the last run can always be undone.
+                </div>
+              </div>
+            </div>
+
+            <div style="height: 36px; flex: none; display: grid; grid-template-columns: 40px 1fr 1fr 150px 110px; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid var(--color-neutral-300); font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700)">
+              <span></span><span>From</span><span>To</span><span>Category</span><span style="text-align: right">Confidence</span>
+            </div>
+            <div class="oa-scroll" style="flex: 1; overflow-y: auto; min-height: 0">
+              <sc-for list="{{ planRows }}" as="p" hint-placeholder-count="8">
+                <div style="min-height: 48px; display: grid; grid-template-columns: 40px 1fr 1fr 150px 110px; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid var(--color-neutral-300); font-size: 14px" style-hover="background: var(--oa-hover)">
+                  <div onClick="{{ p.toggle }}" style="width: 18px; height: 18px; border-radius: 3px; cursor: pointer; display: grid; place-items: center; border: 1px solid {{ p.boxBc }}; background: {{ p.boxBg }}">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{ p.tick }}"><path d="M5 13l4 4L19 7"></path></svg>
+                  </div>
+                  <span dir="{{ p.dir }}" style="font-size: 13px; color: var(--color-neutral-800); overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ p.from }}</span>
+                  <span dir="{{ p.dir }}" style="font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><span style="color: var(--color-accent); font-weight: 600">→ </span>{{ p.to }}</span>
+                  <button style="height: 32px; display: inline-flex; align-items: center; gap: 8px; padding: 0 10px; justify-self: start; cursor: pointer; font-family: var(--font-body); font-size: 13px; white-space: nowrap; border-radius: var(--radius-md); background: #ffffff; border: 1px solid var(--color-neutral-400)" style-hover="border-color: var(--color-accent)">
+                    <span>{{ p.category }}</span>
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                  </button>
+                  <div style="display: flex; align-items: center; gap: 8px; justify-content: flex-end">
+                    <span style="font-size: 12.5px; font-variant-numeric: tabular-nums; color: {{ p.confFg }}">{{ p.conf }}</span>
+                    <sc-if value="{{ p.low }}" hint-placeholder-val="{{ false }}">
+                      <span title="Low confidence — check this one" style="font-size: 12.5px; padding: 1px 8px; border-radius: 3px; background: var(--color-warn-bg); color: var(--color-warn-fg); font-weight: 600">Check</span>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="height: 48px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 24px; border-top: 1px solid var(--color-neutral-300); background: var(--color-bg); font-size: 14px">
+              <span>{{ orgSelected }}</span>
+              <span style="font-size: 12.5px; color: var(--color-neutral-700)">{{ orgTarget }}</span>
+              <button class="btn btn-secondary" style="height: 32px; margin-left: auto; white-space: nowrap">Preview folder tree</button>
+              <button class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">{{ orgApply }}</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ══════════ EXPORT ══════════ -->
+        <sc-if value="{{ isExport }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+            <div style="flex: none; padding: 24px 24px 16px; border-bottom: 1px solid var(--color-neutral-300)">
+              <div style="display: flex; align-items: flex-start; gap: 24px">
+                <div>
+                  <h1 style="font-size: 22px; font-weight: 600; margin: 0">Export</h1>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">Write summaries, text and entities to a file you can open elsewhere.</div>
+                </div>
+                <button class="btn btn-primary" style="height: 36px; padding: 0 16px; margin-left: auto; white-space: nowrap">{{ exportBtn }}</button>
+              </div>
+            </div>
+
+            <div style="flex: 1; min-height: 0; display: flex">
+              <div class="oa-scroll" style="width: 620px; flex: none; overflow-y: auto; min-height: 0; padding: 24px; border-right: 1px solid var(--color-neutral-300); display: flex; flex-direction: column; gap: 24px">
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px">What to export</div>
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <sc-for list="{{ scopes }}" as="s" hint-placeholder-count="3">
+                      <div onClick="{{ s.pick }}" style="min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 8px 12px; cursor: pointer; border-radius: var(--radius-md); border: 1px solid {{ s.bc }}; background: {{ s.bg }}" style-hover="border-color: var(--color-accent)">
+                        <span style="width: 16px; height: 16px; border-radius: 50%; flex: none; border: 1.5px solid {{ s.dotBc }}; background: {{ s.dotBg }}; box-shadow: {{ s.dotIn }}"></span>
+                        <span style="font-size: 14px">{{ s.label }}</span>
+                        <span style="margin-left: auto; font-size: 12.5px; color: var(--color-neutral-700); font-variant-numeric: tabular-nums">{{ s.count }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px">Format</div>
+                  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+                    <sc-for list="{{ formats }}" as="fm" hint-placeholder-count="4">
+                      <div onClick="{{ fm.pick }}" style="padding: 12px; cursor: pointer; border-radius: var(--radius-md); border: 1px solid {{ fm.bc }}; background: {{ fm.bg }}" style-hover="border-color: var(--color-accent)">
+                        <div style="font-size: 14px; font-weight: 600">{{ fm.label }}</div>
+                        <div style="font-size: 12.5px; color: var(--color-neutral-700); line-height: 1.5; margin-top: 2px">{{ fm.sub }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px">Include</div>
+                  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                    <sc-for list="{{ includes }}" as="inc" hint-placeholder-count="6">
+                      <div onClick="{{ inc.toggle }}" style="min-height: 40px; display: flex; align-items: center; gap: 12px; padding: 8px 12px; cursor: pointer; border-radius: var(--radius-md); border: 1px solid var(--color-neutral-300)" style-hover="background: var(--oa-hover)">
+                        <div style="width: 18px; height: 18px; border-radius: 3px; display: grid; place-items: center; flex: none; border: 1px solid {{ inc.boxBc }}; background: {{ inc.boxBg }}">
+                          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{ inc.tick }}"><path d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <span style="font-size: 14px">{{ inc.label }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="oa-dest" style="display: block; font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 4px">Save to</label>
+                  <div style="display: flex; gap: 8px">
+                    <input id="oa-dest" type="text" value="D:\Exports\offline-analyzer" readonly style="flex: 1; min-width: 0; height: 36px; border: 1px solid var(--color-neutral-400); border-radius: var(--radius-md); padding: 0 12px; font-family: var(--font-body); font-size: 14px; background: #ffffff; color: var(--color-text)">
+                    <button class="btn btn-secondary" style="height: 36px; white-space: nowrap">Browse</button>
+                  </div>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">1.4 GB free on this drive. The export needs about {{ exportSize }}.</div>
+                </div>
+              </div>
+
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--color-bg)">
+                <div style="height: 36px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid var(--color-neutral-300)">
+                  <span style="font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700)">Preview of the file that will be written</span>
+                  <span style="margin-left: auto; font-size: 12.5px; color: var(--color-neutral-700)">{{ exportFile }}</span>
+                </div>
+                <div class="oa-scroll" style="flex: 1; overflow: auto; min-height: 0; padding: 24px">
+                  <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md); padding: 16px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; color: var(--color-neutral-900)">{{ exportPreview }}</div>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 12px">First 2 of {{ exportCount }} records shown. Arabic text is written as UTF-8 without escaping.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ══════════ ENTITIES ══════════ -->
+        <sc-if value="{{ isEntities }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+            <div style="flex: none; padding: 24px 24px 16px; border-bottom: 1px solid var(--color-neutral-300)">
+              <div style="display: flex; align-items: flex-start; gap: 24px">
+                <div>
+                  <h1 style="font-size: 22px; font-weight: 600; margin: 0">Entities</h1>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">People, organizations and places, and how they changed over time.</div>
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 8px; align-items: flex-end">
+                  <div>
+                    <label for="oa-ent-q" style="display: block; font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 4px">Find an entity</label>
+                    <input id="oa-ent-q" type="text" placeholder="Name or alias" style="width: 240px; height: 36px; border: 1px solid var(--color-neutral-400); border-radius: var(--radius-md); padding: 0 12px; font-family: var(--font-body); font-size: 14px; background: #ffffff; color: var(--color-text)">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <sc-if value="{{ entOffline }}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 48px; gap: 16px; background: var(--color-bg)">
+                <div style="display: flex; gap: 12px; padding: 16px; background: var(--color-danger-bg); border: 1px solid var(--color-danger-border); border-left: 3px solid var(--color-danger); border-radius: var(--radius-md); max-width: 90ch">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--color-danger-fg)" stroke-width="1.8" stroke-linecap="round" style="flex: none; margin-top: 2px"><path d="M12 9v5M12 17.5v.5M10.3 4l-7.8 14a1.5 1.5 0 0 0 1.3 2.2h16.4a1.5 1.5 0 0 0 1.3-2.2l-7.8-14a1.5 1.5 0 0 0-2.6 0z"></path></svg>
+                  <div>
+                    <div style="font-size: 15px; font-weight: 600; color: var(--color-danger-fg)">Neo4j isn't running</div>
+                    <div style="font-size: 14px; line-height: 1.6; margin-top: 8px">Entities and their history are kept in Neo4j, so this screen has nothing to show until it is running. Start Neo4j Desktop, then select Check again.</div>
+                    <div style="font-size: 14px; line-height: 1.6; margin-top: 8px; color: var(--color-neutral-800)">Everything else still works: documents, search, import, organize and export do not use Neo4j.</div>
+                    <div style="display: flex; gap: 8px; margin-top: 16px">
+                      <button class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">Check again</button>
+                      <button onClick="{{ goSettings }}" class="btn btn-secondary" style="height: 32px; white-space: nowrap">Open Settings &amp; health</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ entReady }}" hint-placeholder-val="{{ true }}">
+              <div style="flex: 1; min-height: 0; display: flex">
+                <div style="width: 380px; flex: none; display: flex; flex-direction: column; border-right: 1px solid var(--color-neutral-300); min-height: 0">
+                  <div style="flex: none; display: flex; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--color-neutral-300)">
+                    <sc-for list="{{ entKinds }}" as="k" hint-placeholder-count="3">
+                      <button onClick="{{ k.pick }}" style="height: 32px; padding: 0 12px; cursor: pointer; font-family: var(--font-body); font-size: 13px; white-space: nowrap; border-radius: var(--radius-md); border: 1px solid {{ k.bc }}; background: {{ k.bg }}; color: {{ k.fg }}">{{ k.label }}</button>
+                    </sc-for>
+                  </div>
+                  <div class="oa-scroll" style="flex: 1; overflow-y: auto; min-height: 0">
+                    <sc-for list="{{ entRows }}" as="e" hint-placeholder-count="8">
+                      <div onClick="{{ e.pick }}" style="min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 24px 8px 21px; border-left: 3px solid {{ e.bar }}; border-bottom: 1px solid var(--color-neutral-300); cursor: pointer; background: {{ e.bg }}" style-hover="background: var(--oa-hover)">
+                        <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--color-accent-100); color: var(--color-accent-900); font-size: 12.5px; font-weight: 600; display: grid; place-items: center; flex: none">{{ e.initials }}</span>
+                        <div style="min-width: 0">
+                          <div dir="{{ e.dir }}" style="font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ e.name }}</div>
+                          <div style="font-size: 12.5px; color: var(--color-neutral-700)">{{ e.kind }} · {{ e.mentions }}</div>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+                <div class="oa-scroll" style="flex: 1; min-width: 0; overflow-y: auto; min-height: 0; background: var(--color-neutral-100)">
+                  <div style="padding: 24px; display: flex; flex-direction: column; gap: 24px; max-width: 900px">
+                    <div style="display: flex; align-items: flex-start; gap: 16px">
+                      <span style="width: 48px; height: 48px; border-radius: 50%; background: var(--color-accent-100); color: var(--color-accent-900); font-size: 16px; font-weight: 600; display: grid; place-items: center; flex: none">{{ ent.initials }}</span>
+                      <div style="min-width: 0">
+                        <div dir="{{ ent.dir }}" style="font-size: 22px; font-weight: 600">{{ ent.name }}</div>
+                        <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">{{ ent.kind }} · {{ ent.mentions }} · first seen {{ ent.first }}</div>
+                      </div>
+                      <div style="margin-left: auto; display: flex; gap: 8px">
+                        <button onClick="{{ goSearchBtn }}" class="btn btn-secondary" style="height: 32px; white-space: nowrap">Find mentions</button>
+                      </div>
+                    </div>
+
+                    <sc-if value="{{ ent.dupe }}" hint-placeholder-val="{{ false }}">
+                      <div style="display: flex; gap: 12px; padding: 12px 16px; background: var(--color-warn-bg); border: 1px solid var(--color-warn-border); border-left: 3px solid var(--color-warn-fg); border-radius: var(--radius-md)">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="var(--color-warn-fg)" stroke-width="1.8" stroke-linecap="round" style="flex: none; margin-top: 2px"><path d="M8 8h9v9M4 4h9v9"></path></svg>
+                        <div>
+                          <div style="font-size: 14px; font-weight: 600; color: var(--color-warn-fg)">This may be the same as {{ ent.dupeName }}</div>
+                          <div style="font-size: 14px; line-height: 1.6; margin-top: 4px">Both appear in the same contracts with the same registration number. Merging keeps every mention and can be undone.</div>
+                        </div>
+                        <div style="margin-left: auto; align-self: center; display: flex; gap: 8px">
+                          <button class="btn btn-secondary" style="height: 32px; white-space: nowrap">Keep separate</button>
+                          <button class="btn btn-primary" style="height: 32px; white-space: nowrap">Merge</button>
+                        </div>
+                      </div>
+                    </sc-if>
+
+                    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+                      <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md); padding: 16px">
+                        <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 8px">Also written as</div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                          <sc-for list="{{ ent.aliases }}" as="a" hint-placeholder-count="3">
+                            <span dir="{{ a.dir }}" style="font-size: 12.5px; padding: 3px 10px; border-radius: 3px; background: var(--color-neutral-200); color: var(--color-neutral-800)">{{ a.t }}</span>
+                          </sc-for>
+                        </div>
+                      </div>
+                      <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md); padding: 16px">
+                        <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 8px">Mentions</div>
+                        <div style="font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2">{{ ent.mentionCount }}</div>
+                        <div style="font-size: 12.5px; color: var(--color-neutral-700)">across {{ ent.docCount }} documents</div>
+                      </div>
+                      <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md); padding: 16px">
+                        <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 8px">Related, as of</div>
+                        <button style="height: 32px; display: inline-flex; align-items: center; gap: 8px; padding: 0 10px; cursor: pointer; font-family: var(--font-body); font-size: 13px; border-radius: var(--radius-md); background: #ffffff; border: 1px solid var(--color-neutral-400)" style-hover="border-color: var(--color-accent)">
+                          <span>{{ ent.asOf }}</span>
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start">
+                      <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md)">
+                        <div style="height: 36px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--color-neutral-300)">
+                          <span style="font-size: 14px; font-weight: 600">How this changed</span>
+                          <span style="margin-left: auto; font-size: 12.5px; color: var(--color-neutral-700)">{{ ent.timelineCount }}</span>
+                        </div>
+                        <div style="padding: 16px">
+                          <sc-for list="{{ ent.timeline }}" as="t" hint-placeholder-count="4">
+                            <div style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding-bottom: 16px">
+                              <div style="font-size: 12.5px; font-weight: 600; color: var(--color-neutral-700); font-variant-numeric: tabular-nums; text-align: right; padding-top: 2px">{{ t.date }}</div>
+                              <div style="border-left: 1px solid var(--color-neutral-300); padding-left: 16px; position: relative">
+                                <span style="position: absolute; left: -4.5px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent)"></span>
+                                <div dir="{{ t.dir }}" style="font-size: 14px; line-height: 1.6">{{ t.what }}</div>
+                                <a href="#" onClick="{{ goDocuments }}" style="font-size: 12.5px; text-decoration: none">{{ t.source }}</a>
+                              </div>
+                            </div>
+                          </sc-for>
+                        </div>
+                      </div>
+
+                      <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md)">
+                        <div style="height: 36px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--color-neutral-300)">
+                          <span style="font-size: 14px; font-weight: 600">Related entities</span>
+                        </div>
+                        <sc-for list="{{ ent.related }}" as="r" hint-placeholder-count="4">
+                          <div style="min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--color-neutral-300)">
+                            <div style="min-width: 0">
+                              <div dir="{{ r.dir }}" style="font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ r.name }}</div>
+                              <div style="font-size: 12.5px; color: var(--color-neutral-700)">{{ r.how }}</div>
+                            </div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ══════════ SETTINGS & HEALTH ══════════ -->
+        <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+            <div style="flex: none; padding: 24px 24px 16px; border-bottom: 1px solid var(--color-neutral-300)">
+              <div style="display: flex; align-items: flex-start; gap: 24px">
+                <div>
+                  <h1 style="font-size: 22px; font-weight: 600; margin: 0">Settings &amp; health</h1>
+                  <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">One warning. Everything else is working.</div>
+                </div>
+                <button class="btn btn-primary" style="height: 36px; padding: 0 16px; margin-left: auto; white-space: nowrap">Check everything again</button>
+              </div>
+            </div>
+
+            <div class="oa-scroll" style="flex: 1; overflow-y: auto; min-height: 0; padding: 24px; background: var(--color-bg)">
+              <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start">
+                <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md)">
+                  <div style="height: 36px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--color-neutral-300)">
+                    <span style="font-size: 14px; font-weight: 600">Health checks</span>
+                    <span style="margin-left: auto; font-size: 12.5px; color: var(--color-neutral-700)">Last checked 14:02</span>
+                  </div>
+                  <sc-for list="{{ health }}" as="h" hint-placeholder-count="5">
+                    <div style="padding: 16px; border-bottom: 1px solid var(--color-neutral-300); display: flex; gap: 12px">
+                      <span style="width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center; margin-top: 2px; background: {{ h.dotBg }}">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="{{ h.dotFg }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{ h.dotD }}"></path></svg>
+                      </span>
+                      <div style="min-width: 0">
+                        <div style="display: flex; align-items: center; gap: 8px">
+                          <span style="font-size: 14px; font-weight: 600">{{ h.name }}</span>
+                          <span style="font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 3px; background: {{ h.pillBg }}; color: {{ h.pillFg }}">{{ h.state }}</span>
+                        </div>
+                        <div style="font-size: 14px; line-height: 1.6; color: var(--color-neutral-800); margin-top: 4px; max-width: 70ch">{{ h.detail }}</div>
+                        <sc-if value="{{ h.hasFix }}" hint-placeholder-val="{{ false }}">
+                          <div style="font-size: 14px; line-height: 1.6; margin-top: 8px; max-width: 70ch"><span style="font-weight: 600">To fix: </span>{{ h.fix }}</div>
+                        </sc-if>
+                      </div>
+                      <button class="btn btn-secondary" style="height: 32px; margin-left: auto; align-self: flex-start; white-space: nowrap">Check again</button>
+                    </div>
+                  </sc-for>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 16px">
+                  <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md)">
+                    <div style="height: 36px; display: flex; align-items: center; padding: 0 16px; border-bottom: 1px solid var(--color-neutral-300)">
+                      <span style="font-size: 14px; font-weight: 600">Preferences</span>
+                    </div>
+                    <div style="padding: 16px; display: flex; flex-direction: column; gap: 16px">
+                      <div>
+                        <label for="oa-lang" style="display: block; font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 4px">Summaries are written in</label>
+                        <button id="oa-lang" style="width: 100%; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 12px; cursor: pointer; font-family: var(--font-body); font-size: 14px; border-radius: var(--radius-md); background: #ffffff; border: 1px solid var(--color-neutral-400)" style-hover="border-color: var(--color-accent)">
+                          <span>Same language as the document</span>
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: auto"><path d="M6 9l6 6 6-6"></path></svg>
+                        </button>
+                      </div>
+                      <div>
+                        <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 4px">OCR languages</div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                          <sc-for list="{{ ocrLangs }}" as="l" hint-placeholder-count="3">
+                            <span style="font-size: 12.5px; padding: 4px 10px; border-radius: 3px; background: {{ l.bg }}; color: {{ l.fg }}; border: 1px solid {{ l.bc }}">{{ l.label }}</span>
+                          </sc-for>
+                        </div>
+                      </div>
+                      <div onClick="{{ toggleGpu }}" style="min-height: 44px; display: flex; align-items: center; gap: 12px; cursor: pointer">
+                        <div style="width: 36px; height: 20px; border-radius: 10px; flex: none; padding: 2px; background: {{ gpuBg }}">
+                          <div style="width: 16px; height: 16px; border-radius: 50%; background: #ffffff; margin-left: {{ gpuX }}"></div>
+                        </div>
+                        <div>
+                          <div style="font-size: 14px">Use the graphics card</div>
+                          <div style="font-size: 12.5px; color: var(--color-neutral-700)">{{ gpuNote }}</div>
+                        </div>
+                      </div>
+                      <div>
+                        <label for="oa-data" style="display: block; font-size: 12.5px; color: var(--color-neutral-700); margin-bottom: 4px">Data folder</label>
+                        <div style="display: flex; gap: 8px">
+                          <input id="oa-data" type="text" value="C:\OfflineAnalyzer\data" readonly style="flex: 1; min-width: 0; height: 36px; border: 1px solid var(--color-neutral-400); border-radius: var(--radius-md); padding: 0 12px; font-family: var(--font-body); font-size: 14px; background: #ffffff; color: var(--color-text)">
+                          <button class="btn btn-secondary" style="height: 36px; white-space: nowrap">Browse</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-md); padding: 16px">
+                    <div style="font-size: 14px; font-weight: 600">This machine only</div>
+                    <div style="font-size: 14px; line-height: 1.6; color: var(--color-neutral-800); margin-top: 4px">The app has no network access at all. Models, documents and results stay on this computer, and nothing is sent anywhere.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- ══ status bar ══ -->
+    <div style="height: 28px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #ffffff; border-top: 1px solid var(--color-neutral-300); font-size: 12.5px; color: var(--color-neutral-800); white-space: nowrap">
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: var(--color-neutral-900)"></span>Qwen2.5 7B loaded</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; background: var(--color-neutral-900)"></span>Neo4j connected</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4-2.5M19 13a10 10 0 0 0-8-2.9M12 20h.01"></path></svg>No network used</span>
+      <span>1,284 documents · 18 categories</span>
+      <button onClick="{{ toggleActivity }}" style="margin-left: auto; height: 28px; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; padding: 0 10px; font-family: var(--font-body); font-size: 12.5px; border-radius: 3px; color: #ffffff; background: var(--color-accent); white-space: nowrap" style-hover="background: var(--color-accent-600)">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="animation: oa-pulse 1.4s infinite"><path d="M12 3a9 9 0 1 0 9 9"></path></svg>
+        2 tasks running
+      </button>
+    </div>
+
+    <!-- activity popover -->
+    <sc-if value="{{ activityOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; right: 16px; bottom: 36px; width: 380px; background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 16px">
+        <div style="display: flex; align-items: center; margin-bottom: 12px">
+          <span style="font-weight: 600; font-size: 15px">Activity</span>
+          <button onClick="{{ toggleActivity }}" class="btn btn-ghost" style="margin-left: auto; height: 28px; font-size: 12.5px; white-space: nowrap">Close</button>
+        </div>
+        <sc-for list="{{ tasks }}" as="t" hint-placeholder-count="2">
+          <div style="padding: 12px 0; border-top: 1px solid var(--color-neutral-300)">
+            <div style="display: flex; align-items: baseline; gap: 12px">
+              <span style="font-size: 14px; font-weight: 600">{{ t.name }}</span>
+              <span style="margin-left: auto; font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--color-neutral-700)">{{ t.pctLabel }}</span>
+            </div>
+            <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">{{ t.detail }}</div>
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 8px">
+              <div style="flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: var(--color-neutral-300)">
+                <div style="height: 6px; background: var(--color-accent); width: {{ t.pct }}"></div>
+              </div>
+              <button class="btn btn-secondary" style="height: 28px; font-size: 12.5px; white-space: nowrap">Cancel</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- password prompt -->
+    <sc-if value="{{ pwOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; inset: 0; background: rgba(0,0,0,.35); display: grid; place-items: center">
+        <div style="width: 460px; background: #ffffff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 24px">
+          <div style="font-size: 18px; font-weight: 600">This PDF needs a password</div>
+          <div style="font-size: 14px; line-height: 1.6; color: var(--color-neutral-800); margin-top: 8px">Board pack — restricted.pdf is protected. Enter the password to read it, or skip it and import the rest.</div>
+          <label for="oa-pw" style="display: block; font-size: 12.5px; color: var(--color-neutral-700); margin: 16px 0 4px">Password</label>
+          <input id="oa-pw" type="password" style="width: 100%; height: 36px; border: 1px solid var(--color-neutral-400); border-radius: var(--radius-md); padding: 0 12px; font-family: var(--font-body); font-size: 14px; background: #ffffff">
+          <div style="font-size: 12.5px; color: var(--color-neutral-700); margin-top: 4px">The password is used once and is not stored.</div>
+          <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 24px">
+            <button onClick="{{ closePassword }}" class="btn btn-secondary" style="height: 32px; white-space: nowrap">Skip this file</button>
+            <button onClick="{{ closePassword }}" class="btn btn-primary" style="height: 36px; padding: 0 16px; white-space: nowrap">Unlock and read</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- command palette -->
+    <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closePalette }}" style="position: absolute; inset: 0; background: color-mix(in srgb, var(--color-neutral-900) 45%, transparent); display: flex; justify-content: center; padding-top: 120px">
+        <div onClick="{{ stop }}" style="width: 620px; height: fit-content; background: #ffffff; border: 1px solid var(--color-neutral-300); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg)">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 52px; border-bottom: 1px solid var(--color-neutral-300)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--color-neutral-600)" stroke-width="1.8" stroke-linecap="round"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.3-4.3"></path></svg>
+            <input autofocus type="text" placeholder="Jump to a screen, find a document, or run an action" style="flex: 1; border: 0; outline: none; font-family: var(--font-body); font-size: 16px; background: transparent">
+            <span style="font-size: 12.5px; color: var(--color-neutral-700)">Esc</span>
+          </div>
+          <div style="padding: 8px 0">
+            <sc-for list="{{ paletteItems }}" as="c" hint-placeholder-count="5">
+              <div onClick="{{ c.run }}" style="height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 16px; cursor: pointer; background: {{ c.bg }}" style-hover="background: var(--color-accent-100)">
+                <span style="font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--color-neutral-700); width: 64px; flex: none">{{ c.group }}</span>
+                <span style="font-size: 14px">{{ c.label }}</span>
+                <span style="margin-left: auto; font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--color-neutral-700)">{{ c.key }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- ══ spec sheet ══ -->
+  <sc-if value="{{ specsOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="width: 1440px; display: flex; gap: 24px; padding: 24px 0; border-top: 1px solid var(--color-neutral-300)">
+      <div style="flex: 1">
+        <h4 style="font-size: 16px; font-weight: 600; margin: 0 0 12px">Type scale</h4>
+        <table class="table" style="font-size: 13px">
+          <thead><tr><th>Role</th><th>Size / weight</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Display</td><td>22 / 600</td><td>Screen title</td></tr>
+            <tr><td>Title</td><td>18 / 600</td><td>Detail panel heading, empty-state heading</td></tr>
+            <tr><td>Subtitle</td><td>15 / 600</td><td>Popover and banner headings</td></tr>
+            <tr><td>Body</td><td>14 / 400 · 1.6</td><td>Rows, snippets, page text</td></tr>
+            <tr><td>Strong body</td><td>14 / 600</td><td>Result titles, task names</td></tr>
+            <tr><td>Small</td><td>12.5 / 400</td><td>Metadata, status bar, labels, tags</td></tr>
+            <tr><td>Numerals</td><td>12.5 / tabular</td><td>Scores, percentages, counts</td></tr>
+            <tr><td>Radius</td><td>4px controls, 6px popovers, 3px tags</td><td>Buttons, inputs, chips</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex: 1">
+        <h4 style="font-size: 16px; font-weight: 600; margin: 0 0 12px">Metrics</h4>
+        <table class="table" style="font-size: 13px">
+          <thead><tr><th>Element</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Title bar</td><td>36px</td></tr>
+            <tr><td>Left rail</td><td>248px, collapses to 56px</td></tr>
+            <tr><td>Rail item</td><td>40px, 3px accent bar when current</td></tr>
+            <tr><td>Screen padding</td><td>24px, 16px inside a card</td></tr>
+            <tr><td>Section gap</td><td>24px</td></tr>
+            <tr><td>Column header</td><td>36px, 24px side padding</td></tr>
+            <tr><td>Result row</td><td>16px vertical padding, 3px selection bar</td></tr>
+            <tr><td>Primary button</td><td>36px, 16–20px horizontal</td></tr>
+            <tr><td>Secondary / filter</td><td>32px, 12px horizontal</td></tr>
+            <tr><td>Input</td><td>36px, label above with 4px gap</td></tr>
+            <tr><td>Status bar</td><td>28px</td></tr>
+            <tr><td>Reading column</td><td>78ch max, 1.6 line height</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex: 1">
+        <h4 style="font-size: 16px; font-weight: 600; margin: 0 0 12px">Surface tokens</h4>
+        <table class="table" style="font-size: 13px">
+          <thead><tr><th>Surface</th><th>Token</th></tr></thead>
+          <tbody>
+            <tr><td>Window chrome, rail</td><td>--color-bg #EFF1F2</td></tr>
+            <tr><td>Screen ground</td><td>--color-neutral-100</td></tr>
+            <tr><td>Reading panel, popovers</td><td>#FFFFFF</td></tr>
+            <tr><td>Column headers, status bar</td><td>--color-neutral-200 #EFF1F2</td></tr>
+            
+            <tr><td>Row selected, nav current</td><td>--color-accent-100 #E8F1FA + 3px --color-accent #007BC0</td></tr>
+            <tr><td>Highlighted match</td><td>--color-accent-200 #CFE4F5, weight 600, 2px radius</td></tr>
+            <tr><td>Section rule</td><td>1px --color-neutral-300 #E4E5E8</td></tr>
+            <tr><td>Row rule</td><td>1px --color-neutral-300 #E4E5E8</td></tr>
+            <tr><td>Row hover</td><td>#F5F6F7</td></tr>
+            <tr><td>Input border</td><td>1px --color-neutral-400 #D0D4D8, --color-accent on focus</td></tr>
+            <tr><td>Focus ring</td><td>2px --color-accent #007BC0, 2px offset</td></tr>
+            <tr><td>Error banner, OCR doubt</td><td>--color-danger #F93232 on --color-danger-bg #FDEDED</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { screen: 'search', mode: 'Hybrid', view: 'ready', selected: 0, rail: false, palette: false, activity: false, specs: false,
+    docSel: 0, docTab: 'Summary', entSel: 0, entKind: 'All', orgMode: 'Copy', orgOff: {}, scope: 'Current search results', format: 'JSONL', incOff: {}, gpu: true, pw: false };
+
+  qRef = React.createRef();
+
+  componentDidMount() {
+    this._key = (e) => {
+      if (e.ctrlKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); this.setState(s => ({ palette: !s.palette })); }
+      if (e.ctrlKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); this.qRef.current && this.qRef.current.focus(); }
+      if (e.key === 'Escape') this.setState({ palette: false, activity: false });
+    };
+    window.addEventListener('keydown', this._key);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._key); }
+
+  pill(status) {
+    const map = {
+      'Analyzed': ['var(--color-accent-100)', 'var(--color-accent-900)'],
+      'Analyzing': ['var(--color-accent-100)', 'var(--color-accent-900)'],
+      'Queued': ['var(--color-neutral-200)', 'var(--color-neutral-800)'],
+      'Skipped': ['var(--color-neutral-200)', 'var(--color-neutral-800)'],
+      'Needs review': ['var(--color-warn-bg)', 'var(--color-warn-fg)'],
+      'Needs password': ['var(--color-warn-bg)', 'var(--color-warn-fg)'],
+      'Failed': ['var(--color-danger-bg)', 'var(--color-danger-fg)']
+    };
+    const c = map[status] || map['Queued'];
+    return { pillBg: c[0], pillFg: c[1] };
+  }
+
+  preview(format) {
+    if (format === 'CSV') {
+      return 'path,category,confidence,summary\n' +
+        '"C:\\Documents\\Legal\\2026\\MSA-redline-v4.pdf",Contracts,0.92,"A redlined services agreement. Changes concentrate on liability: indemnity in 12.3, a twelve-month fee cap in 12.4."\n' +
+        '"C:\\Documents\\العقود\\إيجار-المستودع-٢.pdf",Contracts,0.88,"عقد إيجار للمستودع الرئيسي. يحدد البند السابع مسؤولية المستأجر عن الأضرار."';
+    }
+    if (format === 'TXT') {
+      return '=== MSA-redline-v4.pdf ===\nCategory: Contracts (0.92)\n\nA redlined services agreement with the supplier. The changes concentrate on liability.\n\n=== إيجار-المستودع-٢.pdf ===\nالتصنيف: العقود (0.88)\n\nعقد إيجار للمستودع الرئيسي بعد المراجعة الثانية.';
+    }
+    if (format === 'SQLite') {
+      return 'CREATE TABLE documents (id TEXT PRIMARY KEY, path TEXT, category TEXT, confidence REAL, summary TEXT, language TEXT);\nCREATE TABLE pages (doc_id TEXT, page INTEGER, text TEXT, ocr_confidence REAL);\nCREATE TABLE entities (id TEXT, name TEXT, kind TEXT);\nCREATE TABLE mentions (entity_id TEXT, doc_id TEXT, page INTEGER);\n\n-- 1,284 documents, 9,880 pages, 1,840 entities';
+    }
+    return '{"path":"C:\\Documents\\Legal\\2026\\MSA-redline-v4.pdf","category":"Contracts","confidence":0.92,"language":"en","summary":"A redlined services agreement with the supplier. The changes concentrate on liability."}\n' +
+      '{"path":"C:\\Documents\\العقود\\إيجار-المستودع-٢.pdf","category":"Contracts","confidence":0.88,"language":"ar","summary":"عقد إيجار للمستودع الرئيسي بعد المراجعة الثانية."}';
+  }
+
+  parts(s) {
+    return s.split(/«|»/).map((t, i) => (i % 2 ? { t, hit: true } : { t, plain: true }));
+  }
+  blockParts(s) {
+    return s.split(/(«[^»]*»|\[[^\]]*\])/).filter(x => x !== '').map(t => {
+      if (t.startsWith('«')) return { t: t.slice(1, -1), hit: true };
+      if (t.startsWith('[')) return { t: t.slice(1, -1), uncertain: true };
+      return { t, plain: true };
+    });
+  }
+
+  RESULTS = [
+    { title: 'Master Services Agreement — Redline v4.pdf', path: 'C:\\Documents\\Legal\\2026\\MSA-redline-v4.pdf', page: 28, pages: 61, score: '0.94', kind: 'Words', category: 'Contracts', lang: 'English', meta: 'PDF · page 28 of 61 · modified 4 Sep 2026',
+      snippet: 'shall indemnify and hold harmless the Client against any claim arising from the «indemnity» obligations set out in Schedule 4, provided that the aggregate liability does not exceed',
+      blocks: [
+        '12.3  The Supplier shall indemnify and hold harmless the Client, its officers and employees against any claim, loss or expense arising from the «indemnity» obligations set out in Schedule 4.',
+        '12.4  The aggregate liability of the Supplier under this clause shall not exceed the total fees paid in the twelve months preceding the claim, save in respect of death, personal injury or fraud.',
+        '12.5  The Client shall notify the Supplier in writing within thirty days of becoming aware of any circumstance likely to give rise to a claim under the «indemnity», and shall not settle any such claim without prior written consent.'
+      ] },
+    { title: 'عقد إيجار المستودع الرئيسي — المراجعة الثانية.pdf', path: 'C:\\Documents\\العقود\\إيجار-المستودع-٢.pdf', page: 3, pages: 14, score: '0.89', kind: 'Meaning', category: 'Contracts', lang: 'العربية', rtl: true, meta: 'PDF · صفحة ٣ من ١٤ · عُدّل في ١ سبتمبر ٢٠٢٦',
+      snippet: 'يتعهد المستأجر بتعويض المالك عن أي «ضرر أو مطالبة» تنشأ عن استخدام المستودع، وذلك في حدود قيمة الإيجار السنوي المتفق عليه في البند',
+      blocks: [
+        '٧/٣  يتعهد المستأجر بتعويض المالك عن أي «ضرر أو مطالبة» تنشأ عن استخدام المستودع أو عن إخلاله بأي من التزاماته الواردة في هذا العقد.',
+        '٧/٤  لا تتجاوز مسؤولية المستأجر قيمة الإيجار السنوي المتفق عليه في البند الرابع، ما لم يثبت التعدي أو الإهمال الجسيم.',
+        '٧/٥  يخطر المالك المستأجر كتابةً خلال ثلاثين يوماً من تاريخ علمه بأي واقعة قد تؤدي إلى مطالبة بموجب هذا البند.'
+      ] },
+    { title: 'تقرير التدقيق الداخلي ٢٠٢٥ (نسخة ممسوحة).pdf', path: 'C:\\Documents\\التدقيق\\تقرير-٢٠٢٥-ممسوح.pdf', page: 41, pages: 96, score: '0.81', kind: 'Meaning', category: 'Audit', lang: 'العربية', rtl: true, ocr: true, ocrLabel: 'OCR 84%', meta: 'ملف ممسوح · صفحة ٤١ من ٩٦',
+      snippet: 'أوصت لجنة التدقيق بمراجعة بنود «التعويض» في عقود المورّدين، حيث لوحظ غياب حد أعلى للمسؤولية في سبعة عقود',
+      blocks: [
+        '٤.٢  أوصت لجنة التدقيق بمراجعة بنود «التعويض» في عقود المورّدين، حيث لوحظ غياب حد أعلى للمسؤولية في سبعة عقود من أصل اثنين وعشرين.',
+        'ولم تتضمن العقود المذكورة أي [إشعارٍ] مسبق بالمطالبة، وهو ما يخالف السياسة المعتمدة في مارس ٢٠٢٤.',
+        'وتقترح اللجنة إدراج صيغة موحّدة للتعويض في جميع العقود الجديدة، على أن تراجعها الإدارة القانونية قبل التوقيع.'
+      ] },
+    { title: 'Board Minutes — 14 May 2026.docx', path: 'C:\\Documents\\Governance\\minutes-2026-05-14.docx', page: 2, pages: 6, score: '0.77', kind: 'Words', category: 'Minutes', lang: 'English', meta: 'Word · page 2 of 6 · modified 15 May 2026',
+      snippet: 'The Board asked Legal to report back on the «indemnity» exposure across the vendor portfolio before the September meeting, noting that two renewals fall due in',
+      blocks: [
+        'Item 5 — Vendor risk. The Board asked Legal to report back on the «indemnity» exposure across the vendor portfolio before the September meeting.',
+        'It was noted that two renewals fall due in August and that neither contract carries a liability cap. The Chair asked for a one-page summary of the worst case.',
+        'Action: Head of Legal, by 1 September 2026.'
+      ] },
+    { title: 'Procurement Policy Update — Q3 briefing.pptx', path: 'C:\\Documents\\Policy\\procurement-q3.pptx', page: 7, pages: 19, score: '0.72', kind: 'Meaning', category: 'Policy', lang: 'English', meta: 'PowerPoint · slide 7 of 19 · modified 22 Jul 2026',
+      snippet: 'Every new supplier contract must carry a «liability cap» and a mutual hold-harmless clause. Contracts above 500,000 go to Legal review regardless of',
+      blocks: [
+        'Slide 7 — What changes in Q3. Every new supplier contract must carry a «liability cap» and a mutual hold-harmless clause.',
+        'Contracts above 500,000 go to Legal review regardless of category. Existing contracts are reviewed at renewal, not reopened.',
+        'Owner: Procurement, with Legal sign-off.'
+      ] },
+    { title: 'خطاب تفويض بالتوقيع (صورة ممسوحة).jpg', path: 'C:\\Documents\\التفويضات\\تفويض-توقيع.jpg', page: 1, pages: 1, score: '0.64', kind: 'Meaning', category: 'Authorisations', lang: 'العربية', rtl: true, ocr: true, ocrLabel: 'OCR 61%', meta: 'صورة ممسوحة · صفحة واحدة',
+      snippet: 'نفوّض السيد المذكور أدناه بالتوقيع على «العقود والتعهدات» التي لا تتجاوز قيمتها مئة ألف، اعتباراً من تاريخ هذا الخطاب',
+      blocks: [
+        'نفوّض السيد المذكور أدناه بالتوقيع على «العقود والتعهدات» التي لا تتجاوز قيمتها مئة ألف، اعتباراً من تاريخ هذا [الحطاب].',
+        'ويسري هذا التفويض حتى نهاية السنة المالية، ولا [يحوز] تجزئته أو تحويله إلى الغير.'
+      ] },
+    { title: 'Insurance Renewal Schedule 2026.pdf', path: 'C:\\Documents\\Finance\\insurance-2026.pdf', page: 9, pages: 23, score: '0.58', kind: 'Words', category: 'Finance', lang: 'English', meta: 'PDF · page 9 of 23 · modified 12 Jun 2026',
+      snippet: 'Professional «indemnity» cover is renewed annually at a limit of 5,000,000 per claim, subject to the exclusions listed in Appendix B of the policy',
+      blocks: [
+        'Professional «indemnity» cover is renewed annually at a limit of 5,000,000 per claim, subject to the exclusions listed in Appendix B.',
+        'The broker has flagged that cyber exposure sits outside this policy and is quoted separately.',
+        'Renewal date: 30 November 2026.'
+      ] },
+    { title: 'لائحة الموارد البشرية المعدلة.docx', path: 'C:\\Documents\\السياسات\\لائحة-الموارد-البشرية.docx', page: 9, pages: 34, score: '0.51', kind: 'Meaning', category: 'Policy', lang: 'العربية', rtl: true, meta: 'وورد · صفحة ٩ من ٣٤ · عُدّل في ٣ أغسطس ٢٠٢٦',
+      snippet: 'يستحق الموظف «تعويضاً» عن إجازاته غير المستخدمة عند انتهاء الخدمة، وفقاً لآخر راتب أساسي تقاضاه',
+      blocks: [
+        'المادة ٢٢  يستحق الموظف «تعويضاً» عن إجازاته غير المستخدمة عند انتهاء الخدمة، وفقاً لآخر راتب أساسي تقاضاه.',
+        'ولا يُحتسب هذا التعويض عن أكثر من رصيد سنتين، ما لم يوجد اتفاق خطي مخالف.'
+      ] }
+  ];
+
+  NAV = [
+    { label: 'LIBRARY', items: [
+      { id: 'overview', label: 'Overview', d: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z' },
+      { id: 'documents', label: 'Documents', d: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5' },
+      { id: 'search', label: 'Search', d: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.3-4.3' }
+    ] },
+    { label: 'ACTIONS', items: [
+      { id: 'import', label: 'Import', d: 'M12 3v12M7 11l5 5 5-5M4 21h16' },
+      { id: 'organize', label: 'Organize', d: 'M3 5h6l2 3h10v11H3zM3 8h18' },
+      { id: 'export', label: 'Export', d: 'M12 21V9M7 13l5-5 5 5M4 3h16' }
+    ] },
+    { label: 'KNOWLEDGE', items: [
+      { id: 'entities', label: 'Entities', d: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5M17 4.2a4 4 0 0 1 0 7.6M22 21c0-2.9-1.9-5.4-4.5-6.2' }
+    ] }
+  ];
+
+  DOCMETA = [
+    { summary: 'A redlined services agreement with the supplier. The changes concentrate on liability: an indemnity in clause 12.3, a twelve-month fee cap in 12.4, and a thirty-day notice requirement in 12.5. Schedule 4 lists the covered claims.',
+      points: ['Indemnity covers officers and employees, not only the Client', 'Liability capped at twelve months of fees, except death, injury or fraud', 'Claims must be notified within thirty days'],
+      keywords: ['indemnity', 'liability cap', 'Schedule 4', 'notice period', 'redline'], conf: '92%',
+      people: [{ name: 'Al-Mutawa Trading Company', role: 'Supplier', mentions: '14 mentions' }, { name: 'Noura Al-Sabah', role: 'Signatory for the supplier', mentions: '3 mentions' }, { name: 'Khalid Haddad', role: 'Head of Legal, reviewer', mentions: '2 mentions' }] },
+    { summary: 'عقد إيجار للمستودع الرئيسي بعد المراجعة الثانية. يحدد البند السابع مسؤولية المستأجر عن الأضرار، ويربط حدها الأعلى بقيمة الإيجار السنوي، ويشترط إخطاراً كتابياً خلال ثلاثين يوماً.',
+      points: ['مسؤولية المستأجر محدودة بقيمة الإيجار السنوي', 'يستثنى التعدي والإهمال الجسيم من حد المسؤولية', 'الإخطار الكتابي خلال ثلاثين يوماً شرط للمطالبة'],
+      keywords: ['إيجار', 'تعويض', 'المستودع', 'إخطار', 'مسؤولية'], conf: '88%',
+      people: [{ name: 'شركة المطوع للتجارة', role: 'المستأجر', mentions: '9 إشارات' }, { name: 'Warehouse 7, Industrial Area', role: 'العين المستأجرة', mentions: '6 إشارات' }] },
+    { summary: 'تقرير التدقيق الداخلي لعام ٢٠٢٥، ممسوح ضوئياً بجودة متوسطة. يرصد غياب حد أعلى للمسؤولية في سبعة عقود من أصل اثنين وعشرين، ويقترح صيغة تعويض موحّدة تراجعها الإدارة القانونية.',
+      points: ['سبعة عقود بلا حد أعلى للمسؤولية', 'مخالفة سياسة الإخطار المعتمدة في مارس ٢٠٢٤', 'اقتراح صيغة تعويض موحّدة للعقود الجديدة'],
+      keywords: ['تدقيق', 'تعويض', 'مورّدون', 'سياسة', 'مخالفة'], conf: '71%',
+      people: [{ name: 'لجنة التدقيق', role: 'الجهة المُعِدّة', mentions: '11 إشارة' }, { name: 'Noura Al-Sabah', role: 'مديرة عامة', mentions: '4 إشارات' }] },
+    { summary: 'Board minutes for 14 May 2026. Item 5 asks Legal to report on indemnity exposure across the vendor portfolio before September, noting two August renewals without liability caps.',
+      points: ['Legal to report on indemnity exposure before the September meeting', 'Two August renewals carry no liability cap', 'One-page worst case requested by the Chair'],
+      keywords: ['board', 'vendor risk', 'indemnity', 'renewal', 'action'], conf: '95%',
+      people: [{ name: 'Khalid Haddad', role: 'Head of Legal, action owner', mentions: '5 mentions' }, { name: 'Faisal Al-Rumaihi', role: 'Chair', mentions: '4 mentions' }] },
+    { summary: 'Q3 procurement briefing. New supplier contracts must carry a liability cap and a mutual hold-harmless clause; contracts above 500,000 go to Legal regardless of category, and existing contracts are reviewed at renewal.',
+      points: ['Liability cap and mutual hold-harmless required on new contracts', 'Above 500,000 always goes to Legal', 'Existing contracts reviewed at renewal, not reopened'],
+      keywords: ['procurement', 'policy', 'liability cap', 'threshold', 'Q3'], conf: '84%',
+      people: [{ name: 'Gulf Logistics W.L.L.', role: 'Example supplier', mentions: '2 mentions' }] },
+    { summary: 'صورة ممسوحة لخطاب تفويض بالتوقيع في حدود مئة ألف، سارٍ حتى نهاية السنة المالية وغير قابل للتجزئة أو التحويل. جودة المسح منخفضة وبعض الكلمات غير مؤكدة.',
+      points: ['حد التفويض مئة ألف', 'ينتهي بنهاية السنة المالية', 'لا يجوز تحويله إلى الغير'],
+      keywords: ['تفويض', 'توقيع', 'حد', 'سنة مالية'], conf: '58%',
+      people: [{ name: 'Noura Al-Sabah', role: 'المفوَّض بالتوقيع', mentions: 'إشارة واحدة' }] },
+    { summary: 'Insurance renewal schedule for 2026. Professional indemnity is renewed annually with a 5,000,000 per-claim limit, exclusions in Appendix B, and cyber exposure quoted separately.',
+      points: ['5,000,000 per claim professional indemnity limit', 'Exclusions listed in Appendix B', 'Cyber cover sits outside this policy'],
+      keywords: ['insurance', 'indemnity', 'renewal', 'limit', 'cyber'], conf: '90%',
+      people: [{ name: 'Gulf Logistics W.L.L.', role: 'Named insured party', mentions: '3 mentions' }] },
+    { summary: 'لائحة الموارد البشرية بعد التعديل. تنص المادة ٢٢ على تعويض الإجازات غير المستخدمة عند انتهاء الخدمة وفق آخر راتب أساسي، بحد أقصى رصيد سنتين.',
+      points: ['تعويض الإجازات غير المستخدمة عند انتهاء الخدمة', 'يُحتسب على آخر راتب أساسي', 'الحد الأقصى رصيد سنتين'],
+      keywords: ['موارد بشرية', 'إجازات', 'تعويض', 'انتهاء الخدمة'], conf: '86%',
+      people: [{ name: 'Khalid Haddad', role: 'مراجع قانوني', mentions: 'إشارتان' }] }
+  ];
+
+  DOCTABLE = [
+    { type: 'PDF', status: 'Analyzed', date: '4 Sep' }, { type: 'PDF', status: 'Analyzed', date: '1 Sep' },
+    { type: 'Scan', status: 'Needs review', date: '28 Aug' }, { type: 'Word', status: 'Analyzed', date: '15 May' },
+    { type: 'Slides', status: 'Analyzed', date: '22 Jul' }, { type: 'Image', status: 'Needs review', date: '12 Aug' },
+    { type: 'PDF', status: 'Analyzed', date: '12 Jun' }, { type: 'Word', status: 'Analyzing', date: '3 Aug' }
+  ];
+
+  IMPORTROWS = [
+    { name: 'Master Services Agreement — Redline v4.pdf', pages: 61, ocr: 'Not needed', status: 'Analyzed', result: 'Contracts · summary written' },
+    { name: 'عقد إيجار المستودع الرئيسي — المراجعة الثانية.pdf', pages: 14, ocr: 'Not needed', status: 'Analyzed', result: 'العقود · تم التلخيص', rtl: true },
+    { name: 'تقرير التدقيق الداخلي ٢٠٢٥ (نسخة ممسوحة).pdf', pages: 96, ocr: 'Arabic · 84%', status: 'Analyzing', result: 'Page 41 of 96', rtl: true },
+    { name: 'Board pack — restricted.pdf', pages: '—', ocr: '—', status: 'Needs password', result: 'Protected — password required' },
+    { name: 'Procurement Policy Update — Q3 briefing.pptx', pages: 19, ocr: 'Not needed', status: 'Queued', result: 'Waiting' },
+    { name: 'خطاب تفويض بالتوقيع (صورة ممسوحة).jpg', pages: 1, ocr: 'Arabic · 61%', status: 'Needs review', result: 'Low OCR confidence — check the text', rtl: true },
+    { name: 'Insurance Renewal Schedule 2026.pdf', pages: 23, ocr: 'Not needed', status: 'Analyzed', result: 'Finance · summary written' },
+    { name: 'Insurance Renewal Schedule 2026 (copy).pdf', pages: 23, ocr: '—', status: 'Skipped', result: 'Same file as one already imported' },
+    { name: 'vendor-list.accdb', pages: '—', ocr: '—', status: 'Skipped', result: 'Access databases cannot be read' },
+    { name: 'scan_0041.pdf', pages: '—', ocr: '—', status: 'Failed', result: 'The file is damaged and cannot be opened' }
+  ];
+
+  PLAN = [
+    { from: 'D:\\Shared\\Legal\\2026 intake\\MSA-redline-v4.pdf', to: 'Contracts\\2026\\Services', category: 'Contracts', conf: '92%' },
+    { from: 'D:\\Shared\\Legal\\2026 intake\\إيجار-المستودع-٢.pdf', to: 'Contracts\\2026\\Leases', category: 'Contracts', conf: '88%', rtl: true },
+    { from: 'D:\\Shared\\Legal\\2026 intake\\minutes-2026-05-14.docx', to: 'Governance\\Minutes\\2026', category: 'Minutes', conf: '95%' },
+    { from: 'D:\\Shared\\Legal\\2026 intake\\insurance-2026.pdf', to: 'Finance\\Insurance\\2026', category: 'Finance', conf: '90%' },
+    { from: 'D:\\Shared\\Legal\\2026 intake\\procurement-q3.pptx', to: 'Policy\\Procurement', category: 'Policy', conf: '84%' },
+    { from: 'D:\\Shared\\Legal\\2026 intake\\تقرير-٢٠٢٥-ممسوح.pdf', to: 'Audit\\2025', category: 'Audit', conf: '71%', rtl: true },
+    { from: 'D:\\Shared\\Legal\\2026 intake\\تفويض-توقيع.jpg', to: 'Authorisations\\2026', category: 'Authorisations', conf: '58%', rtl: true },
+    { from: 'D:\\Shared\\Legal\\2026 intake\\scan_0112.pdf', to: 'Unsorted', category: 'Unclear', conf: '41%' }
+  ];
+
+  ENTITIES = [
+    { name: 'Al-Mutawa Trading Company', kind: 'Organization', mentions: '128 mentions', initials: 'AM', first: 'March 2019', mentionCount: '128', docCount: '34', dupe: true, dupeName: 'Al Mutawa Trading Co. W.L.L.',
+      aliases: ['Al Mutawa Trading Co.', 'شركة المطوع للتجارة', 'AMTC'],
+      timeline: [
+        { date: '12 Mar 2019', what: 'Registered as a limited liability company', source: 'Commercial registration.pdf, page 1' },
+        { date: '4 Jul 2022', what: 'Name changed from Al Mutawa Trading Co. to Al-Mutawa Trading Company', source: 'Board resolution 2022-14.pdf, page 2' },
+        { date: '18 Jan 2025', what: 'Managing director changed to Noura Al-Sabah', source: 'تقرير التدقيق الداخلي ٢٠٢٥.pdf, صفحة ٨' },
+        { date: '1 Sep 2026', what: 'Named as tenant on the main warehouse lease', source: 'عقد إيجار المستودع الرئيسي.pdf, صفحة ٣' }
+      ],
+      related: [
+        { name: 'Noura Al-Sabah', how: 'Managing director since January 2025' },
+        { name: 'وزارة التجارة', how: 'Registration authority', rtl: true },
+        { name: 'Gulf Logistics W.L.L.', how: 'Named together in 4 contracts' },
+        { name: 'Warehouse 7, Industrial Area', how: 'Tenant since September 2026' }
+      ] },
+    { name: 'Noura Al-Sabah', kind: 'Person', mentions: '64 mentions', initials: 'NA', first: 'June 2021', mentionCount: '64', docCount: '21',
+      aliases: ['نورة الصباح', 'N. Al-Sabah'],
+      timeline: [
+        { date: '3 Jun 2021', what: 'First appears as procurement manager', source: 'Vendor approval 2021-88.pdf, page 1' },
+        { date: '18 Jan 2025', what: 'Appointed managing director of Al-Mutawa Trading Company', source: 'تقرير التدقيق الداخلي ٢٠٢٥.pdf, صفحة ٨' },
+        { date: '12 Aug 2026', what: 'Granted signing authority up to 100,000', source: 'خطاب تفويض بالتوقيع.jpg, صفحة ١' }
+      ],
+      related: [
+        { name: 'Al-Mutawa Trading Company', how: 'Managing director' },
+        { name: 'Khalid Haddad', how: 'Counter-signed 6 documents' }
+      ] },
+    { name: 'وزارة التجارة', kind: 'Organization', mentions: '41 إشارة', initials: 'وت', first: 'March 2019', mentionCount: '41', docCount: '12', rtl: true,
+      aliases: ['Ministry of Commerce', 'MoC'],
+      timeline: [
+        { date: '12 Mar 2019', what: 'أصدرت السجل التجاري للشركة', source: 'السجل التجاري.pdf، صفحة ١', rtl: true },
+        { date: '9 Feb 2024', what: 'حدّثت لائحة التسجيل المطبقة على العقود الجديدة', source: 'لائحة التسجيل.pdf، صفحة ٤', rtl: true }
+      ],
+      related: [{ name: 'Al-Mutawa Trading Company', how: 'صاحبة السجل التجاري', rtl: true }] },
+    { name: 'Khalid Haddad', kind: 'Person', mentions: '58 mentions', initials: 'KH', first: 'January 2020', mentionCount: '58', docCount: '27',
+      aliases: ['خالد حداد', 'K. Haddad'],
+      timeline: [
+        { date: '14 Jan 2020', what: 'First appears as legal counsel', source: 'Engagement letter.pdf, page 1' },
+        { date: '14 May 2026', what: 'Named action owner for the vendor indemnity review', source: 'Board Minutes — 14 May 2026.docx, page 2' }
+      ],
+      related: [{ name: 'Faisal Al-Rumaihi', how: 'Reports to the Board' }, { name: 'Noura Al-Sabah', how: 'Counter-signed 6 documents' }] },
+    { name: 'Gulf Logistics W.L.L.', kind: 'Organization', mentions: '37 mentions', initials: 'GL', first: 'August 2022', mentionCount: '37', docCount: '15',
+      aliases: ['Gulf Logistics', 'خليج لوجستيكس'],
+      timeline: [{ date: '2 Aug 2022', what: 'First named as a freight supplier', source: 'Framework agreement 2022.pdf, page 3' }, { date: '30 Nov 2026', what: 'Listed as a named insured party', source: 'Insurance Renewal Schedule 2026.pdf, page 9' }],
+      related: [{ name: 'Al-Mutawa Trading Company', how: 'Named together in 4 contracts' }] },
+    { name: 'Warehouse 7, Industrial Area', kind: 'Place', mentions: '22 mentions', initials: 'W7', first: 'September 2026', mentionCount: '22', docCount: '6',
+      aliases: ['مستودع ٧', 'Unit 7'],
+      timeline: [{ date: '1 Sep 2026', what: 'Leased to Al-Mutawa Trading Company for three years', source: 'عقد إيجار المستودع الرئيسي.pdf, صفحة ١' }],
+      related: [{ name: 'Al-Mutawa Trading Company', how: 'Tenant' }] },
+    { name: 'Faisal Al-Rumaihi', kind: 'Person', mentions: '19 mentions', initials: 'FA', first: 'May 2023', mentionCount: '19', docCount: '8',
+      aliases: ['فيصل الرميحي'],
+      timeline: [{ date: '11 May 2023', what: 'Elected Chair of the Board', source: 'Board Minutes — 11 May 2023.docx, page 1' }],
+      related: [{ name: 'Khalid Haddad', how: 'Requested the indemnity summary' }] }
+  ];
+
+  HEALTH = [
+    { name: 'Summary and category model', state: 'Working', ok: true, detail: 'Qwen2.5 7B loaded from C:\\OfflineAnalyzer\\models. Uses 5.8 GB of memory.' },
+    { name: 'Meaning search model', state: 'Working', ok: true, detail: 'Embedding model loaded. 9,880 pages indexed.' },
+    { name: 'OCR languages', state: 'Warning', warn: true, detail: 'English is installed. Arabic is not, so Arabic scans are read with the English pack and come out unreliable.', fix: 'Copy ara.traineddata into C:\\OfflineAnalyzer\\tessdata, then select Check again.' },
+    { name: 'Neo4j', state: 'Working', ok: true, detail: 'Connected on bolt://localhost:7687. Holds 1,840 entities.' },
+    { name: 'Data folder', state: 'Working', ok: true, detail: 'C:\\OfflineAnalyzer\\data — 1.4 GB free, writable.' },
+    { name: 'Network', state: 'No access', ok: true, detail: 'The app makes no network requests. Nothing leaves this machine.' }
+  ];
+
+  TITLES = { overview: 'Overview', documents: 'Documents', import: 'Import', organize: 'Organize', export: 'Export', entities: 'Entities', settings: 'Settings & health' };
+
+  go = (id) => () => this.setState({ screen: id, palette: false });
+
+  renderVals() {
+    const { screen, mode, view, selected, rail, palette, activity, specs, docSel, docTab, entSel, entKind, orgMode, orgOff, scope, format, incOff, gpu } = this.state;
+    const labels = !rail;
+    const results = this.RESULTS.map((r, i) => ({
+      ...r, parts: this.parts(r.snippet),
+      dir: r.rtl ? 'rtl' : 'ltr',
+      kindBg: r.kind === 'Meaning' ? 'var(--color-accent-100)' : 'var(--color-neutral-200)',
+      kindFg: r.kind === 'Meaning' ? 'var(--color-accent-800)' : 'var(--color-neutral-800)',
+      bar: i === selected ? 'var(--color-accent)' : 'transparent',
+      bg: i === selected ? 'var(--color-accent-100)' : 'transparent',
+      pick: () => this.setState({ selected: i })
+    }));
+    const raw = this.RESULTS[screen === 'documents' ? docSel : selected];
+    const meta = this.DOCMETA[screen === 'documents' ? docSel : selected] || {};
+    const d = raw && {
+      ...raw, dir: raw.rtl ? 'rtl' : 'ltr',
+      blocks: raw.blocks.map(b => ({ dir: raw.rtl ? 'rtl' : 'ltr', parts: this.blockParts(b) })),
+      summary: meta.summary,
+      points: (meta.points || []).map(t => ({ t })),
+      keywords: (meta.keywords || []).map(t => ({ t })),
+      people: (meta.people || []).map(p => ({ ...p, dir: /[\u0600-\u06FF]/.test(p.name) ? 'rtl' : 'ltr', initials: p.name.replace(/[^A-Za-z\u0600-\u06FF ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('') })),
+      conf: meta.conf,
+      confW: meta.conf,
+      hitLabel: 'Hit 1 of ' + (raw.kind === 'Words' ? '4' : '3') + ' on this page',
+      pageLabel: raw.rtl ? 'صفحة ' + raw.page + ' من ' + raw.pages : 'Page ' + raw.page + ' of ' + raw.pages
+    };
+
+    const modeHints = {
+      Words: 'Words — exact spellings only. Fast, and finds nothing that is phrased differently.',
+      Meaning: 'Meaning — pages that say the same thing in other words, across English and Arabic. Slower.',
+      Hybrid: 'Hybrid — word matches first, then pages that mean the same thing. Each result says which way it was found.'
+    };
+
+    return {
+      showLabels: labels,
+      railW: rail ? '56px' : '248px',
+      railIcon: rail ? 'M13 6l6 6-6 6M5 6l6 6-6 6' : 'M11 6l-6 6 6 6M19 6l-6 6 6 6',
+      toggleRail: () => this.setState(s => ({ rail: !s.rail })),
+      navGroups: this.NAV.map(g => ({ label: g.label, items: g.items.map(it => ({
+        ...it,
+        go: this.go(it.id),
+        bar: screen === it.id ? 'var(--color-accent)' : 'transparent',
+        bg: screen === it.id ? 'var(--color-accent-100)' : 'transparent',
+        fg: screen === it.id ? 'var(--color-accent-900)' : 'var(--color-text)',
+        weight: screen === it.id ? 600 : 400
+      })) })),
+      setBar: screen === 'settings' ? 'var(--color-accent)' : 'transparent',
+      setBg: screen === 'settings' ? 'var(--color-accent-100)' : 'transparent',
+      goSettings: this.go('settings'),
+      goSearch: this.go('search'),
+
+      isSearch: screen === 'search',
+      isStub: screen !== 'search',
+      stubTitle: this.TITLES[screen] || '',
+
+      query: 'indemnity',
+      onQuery: () => {},
+      qRef: this.qRef,
+      runSearch: () => this.setState({ view: 'loading' }),
+      modes: ['Words', 'Meaning', 'Hybrid'].map(m => ({
+        label: m, pick: () => this.setState({ mode: m }),
+        bg: mode === m ? 'var(--color-accent)' : 'transparent',
+        fg: mode === m ? 'var(--color-bg)' : 'var(--color-text)'
+      })),
+      modeHint: modeHints[mode],
+      pickMeaning: () => this.setState({ mode: 'Meaning', view: 'ready' }),
+      pickWords: () => this.setState({ mode: 'Words', view: 'ready' }),
+      filters: [
+        { label: 'Type: PDF, Word, PowerPoint', on: true },
+        { label: 'Category: any' },
+        { label: 'Language: any' },
+        { label: 'Status: analyzed', on: true },
+        { label: 'Date: last 12 months', on: true }
+      ].map(f => ({
+        label: f.label,
+        bg: f.on ? 'var(--color-accent-100)' : '#ffffff',
+        fg: f.on ? 'var(--color-accent-900)' : 'var(--color-text)',
+        bc: f.on ? 'var(--color-accent-300)' : 'var(--color-neutral-400)'
+      })),
+
+      isReady: view === 'ready',
+      isLoading: view === 'loading',
+      isEmpty: view === 'empty',
+      isError: view === 'error',
+      hasDetail: view === 'ready',
+      noDetail: view !== 'ready',
+      resultsLabel: view === 'ready' ? '8 results · 6 documents' : view === 'loading' ? 'Searching' : view === 'empty' ? 'No results' : 'Search could not run',
+      results,
+      d,
+      skeletons: [
+        { w1: '62%', w2: '38%', w3: '84%' }, { w1: '48%', w2: '30%', w3: '76%' },
+        { w1: '70%', w2: '42%', w3: '66%' }, { w1: '55%', w2: '34%', w3: '80%' },
+        { w1: '64%', w2: '28%', w3: '72%' }
+      ],
+
+      viewOpts: ['ready', 'loading', 'empty', 'error'].map(v => ({
+        label: v === 'ready' ? 'Ready' : v === 'loading' ? 'Loading' : v === 'empty' ? 'Empty' : 'Error',
+        pick: () => this.setState({ view: v }),
+        bg: view === v ? 'var(--color-text)' : 'transparent',
+        fg: view === v ? 'var(--color-bg)' : 'var(--color-text)'
+      })),
+      specsOpen: specs,
+      specsLabel: specs ? 'Hide spec sheet' : 'Show spec sheet',
+      toggleSpecs: () => this.setState(s => ({ specs: !s.specs })),
+
+      activityOpen: activity,
+      toggleActivity: () => this.setState(s => ({ activity: !s.activity })),
+      tasks: [
+        { name: 'Analyzing 400 documents', detail: '268 done · 4 skipped · about 9 minutes left', pct: '67%', pctLabel: '67%' },
+        { name: 'Building meaning index', detail: 'Page 4,120 of 9,880', pct: '42%', pctLabel: '42%' }
+      ],
+
+      // ── screens
+      isOverview: screen === 'overview',
+      isImport: screen === 'import',
+      isDocuments: screen === 'documents',
+      isOrganize: screen === 'organize',
+      isExport: screen === 'export',
+      isEntities: screen === 'entities',
+      isSettings: screen === 'settings',
+      goSearchBtn: this.go('search'),
+      goImport: this.go('import'),
+      goDocuments: this.go('documents'),
+      goExport: this.go('export'),
+      goEntities: this.go('entities'),
+      setReady: () => this.setState({ view: 'ready' }),
+      pwOpen: this.state.pw,
+      openPassword: () => this.setState({ pw: true }),
+      closePassword: () => this.setState({ pw: false }),
+
+      // ── overview
+      stats: [
+        { label: 'Documents analyzed', value: '1,284', sub: 'across 18 categories', fg: 'var(--color-text)' },
+        { label: 'Needs review', value: '37', sub: 'low OCR confidence or an unclear category', fg: 'var(--color-warn-fg)' },
+        { label: 'Last import', value: '400', sub: 'files on 2 Sep · 4 skipped · 3 failed', fg: 'var(--color-text)' },
+        { label: 'Health', value: '1', sub: 'warning: Arabic OCR pack missing', fg: 'var(--color-danger-fg)' }
+      ],
+      quickActions: [
+        { label: 'Continue where you left off', sub: 'Search for “indemnity”, 8 results', go: this.go('search'), d: 'M5 12h14M13 6l6 6-6 6' },
+        { label: 'Review 37 documents', sub: 'Uncertain text or category', go: this.go('documents'), d: 'M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.3-4.3' },
+        { label: 'Import a folder', sub: '400 files waiting in D:\\Shared\\Legal', go: this.go('import'), d: 'M12 3v12M7 11l5 5 5-5M4 21h16' }
+      ],
+      categories: [
+        { name: 'Contracts', n: 312, w: '100%' }, { name: 'Invoices', n: 268, w: '86%' },
+        { name: 'Minutes', n: 96, w: '31%' }, { name: 'Policy', n: 88, w: '28%' },
+        { name: 'Audit', n: 74, w: '24%' }, { name: 'Authorisations', n: 61, w: '20%' }
+      ],
+      recent: this.RESULTS.slice(0, 6).map((r, i) => ({ title: r.title, category: r.category, dir: r.rtl ? 'rtl' : 'ltr', when: ['12 min ago', '1 hour ago', 'Yesterday', 'Yesterday', '2 Sep', '2 Sep'][i] })),
+
+      // ── import
+      importEmpty: view === 'empty',
+      importRunning: view !== 'empty',
+      importFailed: view === 'error',
+      impLive: view !== 'error',
+      impDone: view === 'error',
+      imp: view === 'error'
+        ? { title: 'Finished with 3 failures', folder: 'D:\\Shared\\Legal\\2026 intake', count: '400 of 400', pct: '100%', left: 'took 14 min', note: '397 analyzed · 4 skipped · 3 failed. The failures are listed below and can be retried once their passwords are entered.' }
+        : { title: 'Analyzing 400 files', folder: 'D:\\Shared\\Legal\\2026 intake', count: '268 of 400', pct: '67%', left: 'about 9 min left', note: 'You can leave this screen — it keeps running and the status bar shows progress.' },
+      importRows: this.IMPORTROWS.map(r => ({ ...r, dir: r.rtl ? 'rtl' : 'ltr', ...this.pill(r.status) })),
+
+      // ── documents
+      docCount: view === 'empty' ? 'No documents yet' : '1,284 documents · 37 need review',
+      docsEmpty: view === 'empty',
+      docsReady: view !== 'empty',
+      docFilters: [
+        { label: 'Type: any', on: false }, { label: 'Category: Contracts, Audit', on: true },
+        { label: 'Status: any', on: false }, { label: 'Language: any', on: false }, { label: 'Modified: 2026', on: true }
+      ].map(x => ({ label: x.label, bg: x.on ? 'var(--color-accent-100)' : '#ffffff', fg: x.on ? 'var(--color-accent-900)' : 'var(--color-text)', bc: x.on ? 'var(--color-accent-300)' : 'var(--color-neutral-400)' })),
+      docRows: this.RESULTS.map((r, i) => ({
+        title: r.title, dir: r.rtl ? 'rtl' : 'ltr', type: this.DOCTABLE[i].type, category: r.category,
+        status: this.DOCTABLE[i].status, date: this.DOCTABLE[i].date, ...this.pill(this.DOCTABLE[i].status),
+        bar: i === docSel ? 'var(--color-accent)' : 'transparent', bg: i === docSel ? 'var(--color-accent-100)' : 'transparent',
+        pick: () => this.setState({ docSel: i })
+      })),
+      docTabs: ['Summary', 'Text', 'People & orgs'].map(t => ({
+        label: t, pick: () => this.setState({ docTab: t }),
+        bar: docTab === t ? 'var(--color-accent)' : 'transparent',
+        fg: docTab === t ? 'var(--color-accent-700)' : 'var(--color-neutral-800)',
+        weight: docTab === t ? 600 : 400
+      })),
+      tabSummary: docTab === 'Summary',
+      tabText: docTab === 'Text',
+      tabPeople: docTab === 'People & orgs',
+
+      // ── organize
+      orgModes: ['Copy', 'Move'].map(m => ({ label: m, pick: () => this.setState({ orgMode: m }),
+        bg: orgMode === m ? 'var(--color-accent)' : '#ffffff', fg: orgMode === m ? '#ffffff' : 'var(--color-text)' })),
+      orgApply: orgMode === 'Copy' ? 'Apply — copy files' : 'Apply — move files',
+      orgVerb: orgMode === 'Copy' ? 'copied' : 'moved',
+      planRows: this.PLAN.map((p, i) => {
+        const on = !orgOff[i], low = parseInt(p.conf) < 70;
+        return { ...p, dir: 'ltr', low,
+          confFg: low ? 'var(--color-warn-fg)' : 'var(--color-neutral-800)',
+          boxBg: on ? 'var(--color-accent)' : '#ffffff', boxBc: on ? 'var(--color-accent)' : 'var(--color-neutral-500)', tick: on ? 1 : 0,
+          toggle: () => this.setState(s => ({ orgOff: { ...s.orgOff, [i]: !s.orgOff[i] } })) };
+      }),
+      orgSelected: this.PLAN.filter((_, i) => !orgOff[i]).length + ' of 8 documents selected',
+      orgTarget: 'Into D:\\Shared\\Legal\\Sorted — 6 folders, 2 new',
+
+      // ── export
+      scopes: [
+        { label: 'Everything', count: '1,284 documents' },
+        { label: 'One category — Contracts', count: '312 documents' },
+        { label: 'Current search results', count: '8 documents' }
+      ].map(s => ({ label: s.label, count: s.count, pick: () => this.setState({ scope: s.label }),
+        bg: scope === s.label ? 'var(--color-accent-100)' : '#ffffff', bc: scope === s.label ? 'var(--color-accent)' : 'var(--color-neutral-300)',
+        dotBc: scope === s.label ? 'var(--color-accent)' : 'var(--color-neutral-500)', dotBg: scope === s.label ? 'var(--color-accent)' : '#ffffff',
+        dotIn: scope === s.label ? 'inset 0 0 0 3px #ffffff' : 'none' })),
+      formats: [
+        { label: 'TXT', sub: 'One text file per document' }, { label: 'JSONL', sub: 'One record per line' },
+        { label: 'CSV', sub: 'Opens in Excel' }, { label: 'SQLite', sub: 'A single queryable file' }
+      ].map(x => ({ ...x, pick: () => this.setState({ format: x.label }),
+        bg: format === x.label ? 'var(--color-accent-100)' : '#ffffff', bc: format === x.label ? 'var(--color-accent)' : 'var(--color-neutral-300)' })),
+      includes: ['Summary', 'Key points', 'Full extracted text', 'Category and confidence', 'People and organizations', 'File path and dates']
+        .map((l, i) => { const on = !incOff[i]; return { label: l, tick: on ? 1 : 0,
+          boxBg: on ? 'var(--color-accent)' : '#ffffff', boxBc: on ? 'var(--color-accent)' : 'var(--color-neutral-500)',
+          toggle: () => this.setState(s => ({ incOff: { ...s.incOff, [i]: !s.incOff[i] } })) }; }),
+      exportBtn: 'Export ' + (scope === 'Everything' ? '1,284' : scope === 'Current search results' ? '8' : '312') + ' documents',
+      exportCount: scope === 'Everything' ? '1,284' : scope === 'Current search results' ? '8' : '312',
+      exportSize: scope === 'Everything' ? '740 MB' : scope === 'Current search results' ? '3 MB' : '180 MB',
+      exportFile: 'offline-analyzer-export-2026-09-16.' + format.toLowerCase(),
+      exportPreview: this.preview(format),
+
+      // ── entities
+      entOffline: view === 'error',
+      entReady: view !== 'error',
+      entKinds: ['All', 'People', 'Organizations', 'Places'].map(k => ({ label: k, pick: () => this.setState({ entKind: k }),
+        bg: entKind === k ? 'var(--color-accent-100)' : '#ffffff', fg: entKind === k ? 'var(--color-accent-900)' : 'var(--color-text)',
+        bc: entKind === k ? 'var(--color-accent)' : 'var(--color-neutral-400)' })),
+      entRows: this.ENTITIES.map((e, i) => ({ name: e.name, kind: e.kind, mentions: e.mentions, initials: e.initials, dir: e.rtl ? 'rtl' : 'ltr',
+        bar: i === entSel ? 'var(--color-accent)' : 'transparent', bg: i === entSel ? 'var(--color-accent-100)' : 'transparent',
+        pick: () => this.setState({ entSel: i }) })),
+      ent: (() => { const e = this.ENTITIES[entSel]; return { ...e, dir: e.rtl ? 'rtl' : 'ltr', asOf: '1 September 2026',
+        timelineCount: e.timeline.length + ' changes recorded',
+        aliases: e.aliases.map(t => ({ t, dir: /[\u0600-\u06FF]/.test(t) ? 'rtl' : 'ltr' })),
+        timeline: e.timeline.map(t => ({ ...t, dir: t.rtl ? 'rtl' : 'ltr' })),
+        related: e.related.map(r => ({ ...r, dir: r.rtl ? 'rtl' : 'ltr' })) }; })(),
+
+      // ── settings
+      health: this.HEALTH.map(h => ({ ...h, hasFix: !!h.fix,
+        dotBg: h.ok ? 'var(--color-accent-100)' : 'var(--color-warn-bg)',
+        dotFg: h.ok ? 'var(--color-accent-700)' : 'var(--color-warn-fg)',
+        dotD: h.ok ? 'M5 13l4 4L19 7' : 'M12 8v5M12 16.5v.5',
+        pillBg: h.ok ? 'var(--color-accent-100)' : 'var(--color-warn-bg)',
+        pillFg: h.ok ? 'var(--color-accent-900)' : 'var(--color-warn-fg)' })),
+      ocrLangs: [
+        { label: 'English · installed', on: true }, { label: 'العربية · missing', warn: true }, { label: 'Français · not installed' }
+      ].map(l => ({ label: l.label,
+        bg: l.on ? 'var(--color-accent-100)' : l.warn ? 'var(--color-warn-bg)' : '#ffffff',
+        fg: l.on ? 'var(--color-accent-900)' : l.warn ? 'var(--color-warn-fg)' : 'var(--color-neutral-800)',
+        bc: l.on ? 'var(--color-accent-300)' : l.warn ? 'var(--color-warn-border)' : 'var(--color-neutral-400)' })),
+      gpuBg: gpu ? 'var(--color-accent)' : 'var(--color-neutral-500)',
+      gpuX: gpu ? '16px' : '0px',
+      gpuNote: gpu ? 'On — summaries take about 4 seconds each' : 'Off — summaries take about 20 seconds each',
+      toggleGpu: () => this.setState(s => ({ gpu: !s.gpu })),
+
+      paletteOpen: palette,
+      closePalette: () => this.setState({ palette: false }),
+      stop: (e) => e.stopPropagation(),
+      paletteItems: [
+        { group: 'Go to', label: 'Overview', key: 'Alt+1', run: this.go('overview'), bg: 'var(--color-accent-100)' },
+        { group: 'Go to', label: 'Documents', key: 'Alt+2', run: this.go('documents'), bg: 'transparent' },
+        { group: 'Go to', label: 'Entities', key: 'Alt+5', run: this.go('entities'), bg: 'transparent' },
+        { group: 'Action', label: 'Import documents from a folder', key: '', run: this.go('import'), bg: 'transparent' },
+        { group: 'Action', label: 'Export current search results', key: '', run: this.go('export'), bg: 'transparent' },
+        { group: 'Action', label: 'Re-check model and database health', key: '', run: this.go('settings'), bg: 'transparent' }
+      ]
+    };
+  }
+}
+
+</script>
+</body>
+</html>

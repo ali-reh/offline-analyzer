@@ -1,0 +1,670 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "project_proposal",
+ "name": "مقترح مشروع",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "{{project_title}}",
+  "subtitle": "مقترح مشروع",
+  "details": []
+ },
+ "sections": [
+  {
+   "id": "cover",
+   "title": "الغلاف",
+   "kind": "text",
+   "paragraphs": [
+    "**الجهة المقدِّمة:** {{organization}}",
+    "**مقدَّم إلى:** {{prepared_for}}",
+    "**موقع التنفيذ:** {{location}}",
+    "**مدة المشروع:** {{duration}}",
+    "**إجمالي الميزانية:** {{total_budget}}",
+    "**التاريخ:** {{date}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "center",
+    "space_before": 36.0,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "executive_summary",
+   "title": "الملخص التنفيذي",
+   "kind": "text",
+   "paragraphs": [
+    "{{executive_summary}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "background",
+   "title": "خلفية المشروع وبيان المشكلة",
+   "kind": "text",
+   "paragraphs": [
+    "{{background}}",
+    "{{problem_statement}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "goal",
+   "title": "الهدف العام",
+   "kind": "text",
+   "paragraphs": [
+    "{{overall_goal}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "objectives",
+   "title": "الأهداف المحددة",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{objectives}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "objectives",
+   "charts": []
+  },
+  {
+   "id": "beneficiaries",
+   "title": "الفئات المستهدفة",
+   "kind": "text",
+   "paragraphs": [
+    "{{target_beneficiaries}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "approach",
+   "title": "منهجية التنفيذ",
+   "kind": "text",
+   "paragraphs": [
+    "{{approach}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "activities",
+   "title": "الأنشطة الرئيسية",
+   "kind": "entries",
+   "paragraphs": [],
+   "items": [],
+   "entries": [
+    {
+     "title": "{{activities.activity}}",
+     "org": "",
+     "location": "",
+     "dates": "{{activities.timing}}",
+     "text": "{{activities.description}}",
+     "bullets": []
+    }
+   ],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "activities",
+   "charts": []
+  },
+  {
+   "id": "work_plan",
+   "title": "خطة العمل",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "المرحلة",
+     "الفترة الزمنية",
+     "المخرجات"
+    ],
+    "rows": [
+     [
+      "{{work_plan.phase}}",
+      "{{work_plan.period}}",
+      "{{work_plan.deliverable}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "work_plan",
+   "charts": []
+  },
+  {
+   "id": "budget",
+   "title": "الميزانية التقديرية",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "البند",
+     "الكمية",
+     "تكلفة الوحدة",
+     "الإجمالي"
+    ],
+    "rows": [
+     [
+      "{{budget.item}}",
+      "{{budget.quantity}}",
+      "{{budget.unit_cost}}",
+      "{{budget.total}}"
+     ]
+    ],
+    "total_row": true
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "budget",
+   "charts": [
+    {
+     "type": "bar",
+     "title": "توزيع الميزانية حسب البنود",
+     "column": 3
+    }
+   ]
+  },
+  {
+   "id": "monitoring",
+   "title": "المتابعة والتقييم",
+   "kind": "text",
+   "paragraphs": [
+    "{{monitoring_evaluation}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "indicators",
+   "title": "مؤشرات الأداء",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "المؤشر",
+     "القيمة المستهدفة",
+     "وسيلة التحقق"
+    ],
+    "rows": [
+     [
+      "{{indicators.indicator}}",
+      "{{indicators.target}}",
+      "{{indicators.verification}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "indicators",
+   "charts": []
+  },
+  {
+   "id": "risks",
+   "title": "المخاطر وإجراءات التخفيف",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "الخطر",
+     "إجراء التخفيف"
+    ],
+    "rows": [
+     [
+      "{{risks.risk}}",
+      "{{risks.mitigation}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "risks",
+   "charts": []
+  },
+  {
+   "id": "sustainability",
+   "title": "الاستدامة",
+   "kind": "text",
+   "paragraphs": [
+    "{{sustainability}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "team",
+   "title": "فريق المشروع",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "الاسم",
+     "الدور"
+    ],
+    "rows": [
+     [
+      "{{team.name}}",
+      "{{team.role}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "team",
+   "charts": []
+  },
+  {
+   "id": "conclusion",
+   "title": "الخاتمة والطلب",
+   "kind": "text",
+   "paragraphs": [
+    "{{conclusion}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "contact",
+   "title": "بيانات التواصل",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "الشخص المسؤول",
+     "value": "{{contact_name}}"
+    },
+    {
+     "label": "المنصب",
+     "value": "{{contact_position}}"
+    },
+    {
+     "label": "البريد الإلكتروني",
+     "value": "{{email}}"
+    },
+    {
+     "label": "الهاتف",
+     "value": "{{phone}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Sakkal Majalla",
+  "heading_font": null,
+  "body_size": 15.0,
+  "heading_size": 18.0,
+  "title_size": 30.0,
+  "line_height": 1.15,
+  "paragraph_spacing": 6.0,
+  "section_spacing": 14.0,
+  "align": "right",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "square",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#1F3864",
+  "text_color": "#262626",
+  "table_header_color": "#D9E2F3"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.5,
+  "margin_bottom": 2.5,
+  "margin_left": 2.3,
+  "margin_right": 2.3,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [
+  {
+   "target": "title",
+   "name": "",
+   "prop": "space_before",
+   "value": 110
+  },
+  {
+   "target": "section_heading",
+   "name": "الملخص التنفيذي",
+   "prop": "page_break_before",
+   "value": true
+  },
+  {
+   "target": "document",
+   "name": "",
+   "prop": "page_numbers",
+   "value": "bottom center"
+  }
+ ],
+ "source_template": "project_proposal",
+ "fill": null,
+ "hints": {
+  "project_title": "write: the project's title as given; if none is given, a short descriptive title (under 12 words) from the request",
+  "organization": "the organisation that submits the proposal",
+  "prepared_for": "who the proposal is submitted to: donor, funder, ministry or client",
+  "location": "where the project takes place: city, region, country",
+  "duration": "how long the project runs, e.g. 12 months",
+  "total_budget": "the total budget with its currency, as given",
+  "date": "the date of the proposal or its submission",
+  "executive_summary": "write: the whole proposal in 3-4 sentences: the problem, what the project will do, for whom, and the expected result; no figures, names or claims that were not given",
+  "background": "write: the context: the place, the sector and the situation the project responds to, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "problem_statement": "write: the specific problem or need the project addresses and how it affects people, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "overall_goal": "write: the long-term change the project contributes to, one sentence",
+  "objectives": "write: 3-5 specific objectives, each one sentence starting with a verb, from the facts given; targets and numbers only as given",
+  "target_beneficiaries": "write: who benefits directly and indirectly, how many (only numbers given) and how they are selected, 2-3 sentences",
+  "approach": "write: how the project will be carried out: the method, the partners and the principles, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "activities": "the main activities, one per entry, in the order they happen",
+  "activities.activity": "the activity's short name, as given",
+  "activities.timing": "when it happens (month, quarter or dates), only if given; else null",
+  "activities.description": "write: what the activity involves and what it produces, 1-2 sentences, from the facts given",
+  "work_plan": "the work plan: one row per phase or activity, in order",
+  "work_plan.phase": "the phase or activity",
+  "work_plan.period": "when: months, quarter or dates, as given",
+  "work_plan.deliverable": "what that phase produces, as given",
+  "budget": "one row per budget line, as given, in the order given; when the sources give the overall total, end with a row whose item is «الإجمالي» and whose total is that amount (never add up the lines yourself)",
+  "budget.item": "the budget line: what the money pays for, as given",
+  "budget.quantity": "how many, with the unit if given (e.g. 3 workshops, 12 months); else null",
+  "budget.unit_cost": "the cost of one unit with its currency, as given; else null",
+  "budget.total": "the line's total with its currency, as given",
+  "monitoring_evaluation": "write: how progress and results will be tracked: what data, how often, who reports to whom, 2-3 sentences, from the facts given",
+  "indicators": "one row per indicator, as given",
+  "indicators.indicator": "what is measured",
+  "indicators.target": "the target value, as given",
+  "indicators.verification": "the means of verification: where the evidence comes from (e.g. attendance sheets, a survey), as given",
+  "risks": "one row per risk named in the sources",
+  "risks.risk": "the risk",
+  "risks.mitigation": "how it will be prevented or handled, as given",
+  "sustainability": "write: how the results will last after the project ends (ownership, funding, skills), 2-3 sentences, from the facts given",
+  "team": "the project team: one row per person named",
+  "team.name": "the person's name",
+  "team.role": "their role in the project",
+  "conclusion": "write: a closing paragraph of 2-3 sentences: why the project matters and what is asked of the recipient (an amount only if given)",
+  "contact_name": "the contact person's full name",
+  "contact_position": "the contact person's position or title",
+  "email": "the contact email address",
+  "phone": "the contact phone number"
+ }
+}

@@ -1,0 +1,1 @@
+the same way the user can change the view from dark mode to light mode they can also customize it (colors, background, etc...) + leave a default button there to go back to default.

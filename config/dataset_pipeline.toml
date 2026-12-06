@@ -1,0 +1,61 @@
+# Dataset cleaning and evaluation settings (scripts/clean_datasets.py, scripts/evaluate_dataset.py).
+# Relative paths resolve against the project folder. Every value here is written into the reports,
+# with a digest, so a run can be reproduced. Unknown keys are an error, not ignored.
+
+batch_size = 1000
+
+[discovery]
+input_dir = "data/datasets/nna-security-statements"
+recursive = true
+exclude = []                 # glob patterns relative to input_dir, e.g. ["**/old/**"]
+max_file_size_mb = 4096
+
+[records]
+text_fields = ["text", "content", "body", "document"]   # first one present holds the document text
+id_field = "id"
+required_metadata = ["id", "date", "title", "source_url"]
+csv_delimiter = ","
+encoding_fallbacks = ["utf-8-sig", "cp1256", "latin-1"]
+
+[cleaning]
+unicode_form = "NFC"         # NFC keeps every character; NFKC also folds Arabic presentation forms; "none" = off
+normalize_whitespace = true
+remove_invisible = true      # zero-width / bidi controls (ZWNJ is kept)
+remove_control_chars = true
+remove_tatweel = false
+missing_metadata = "keep"    # keep | null | reject
+
+[filtering]
+drop_empty = true
+drop_duplicates = true
+drop_near_duplicates = false # near-duplicates are always measured; set true to also remove them
+near_duplicate_threshold = 0.85
+drop_invalid = true
+max_invalid_char_ratio = 0.01
+min_chars = 0                # 0 = no limit. Short statements are real statements: no length filter by default.
+max_chars = 0
+min_words = 0
+max_words = 0
+languages = []               # e.g. ["ar", "en"]; empty = keep every language
+
+[output]
+output_dir = "data/dataset_output"         # data/ is gitignored
+overwrite_output = false
+
+[evaluation]
+output_dir = "data/dataset_evaluation"
+dataset_name = "NNA security-agency statements"
+dataset_source = "National News Agency (nna-leb.gov.lb), category أمن وقضاء, public JSON API"
+download_date = ""           # empty = taken from the files' modification times
+intended_task = "Offline Analyzer: import, search and classify Lebanese security-agency statements"
+primary_task = "document_classification"
+category_field = "agency_statement"
+date_field = "date"
+source_field = "source_url"
+label_fields = ["agency_statement"]
+label_note = "assigned by keyword rules (statement verb + agency name in the opening, an 'Agency:' title, or the agency's formal title plus بيان), not by people"
+summary_field = ""
+relevance_keywords = []
+boilerplate_min_share = 0.02
+near_duplicate_threshold = 0.85
+copy_originals = true

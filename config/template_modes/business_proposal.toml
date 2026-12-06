@@ -1,0 +1,19 @@
+name = "Business proposal"
+match = ["proposal", "quotation", "quote", "offer"]
+style = "formal"
+prompt = """This is a business proposal. Keep figures exactly as given, with their
+currency, and never invent prices, quantities or dates."""
+required_sections = []
+
+[[rules]]
+kind = "same_value"
+groups = [["client", "client_name"]]
+severity = "warning"
+message = "names the client differently in different places"
+
+[[rules]]
+kind = "pattern"
+fields = ["total", "amount", "price"]
+regex = '\d'
+severity = "warning"
+message = "does not look like an amount"

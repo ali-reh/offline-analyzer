@@ -1,0 +1,11 @@
+Deal summary (internal)
+
+Provider: Northwind Labs SARL
+Client: Bluefin Retail Co.
+Services: maintenance and support of the Bluefin online store, up to 20 hours a month
+Fee: 3,500 USD per month
+Payment terms: 30 days from invoice
+Start: 1 November 2026
+End: 31 October 2027
+Signing for the provider: Nadia Karam, Managing Director
+Signing for the client: George Abboud, CEO

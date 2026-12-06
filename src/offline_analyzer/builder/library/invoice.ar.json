@@ -1,0 +1,258 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "invoice",
+ "name": "فاتورة",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "فاتورة",
+  "subtitle": "{{company_name}}",
+  "details": [
+   "{{company_address}}",
+   "{{company_email}}",
+   "{{company_phone}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "invoice_details",
+   "title": "تفاصيل الفاتورة",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "رقم الفاتورة",
+     "value": "{{invoice_number}}"
+    },
+    {
+     "label": "التاريخ",
+     "value": "{{invoice_date}}"
+    },
+    {
+     "label": "تاريخ الاستحقاق",
+     "value": "{{due_date}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "bill_to",
+   "title": "العميل",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "اسم العميل",
+     "value": "{{client_name}}"
+    },
+    {
+     "label": "عنوان العميل",
+     "value": "{{client_address}}"
+    },
+    {
+     "label": "بريد العميل",
+     "value": "{{client_email}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "items",
+   "title": "العناصر",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "الوصف",
+     "الكمية",
+     "سعر الوحدة",
+     "المبلغ"
+    ],
+    "rows": [
+     [
+      "{{items.description}}",
+      "{{items.quantity}}",
+      "{{items.unit_price}}",
+      "{{items.amount}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "items",
+   "charts": []
+  },
+  {
+   "id": "totals",
+   "title": "المجاميع",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "المجموع",
+     "value": "{{subtotal}}"
+    },
+    {
+     "label": "الضريبة",
+     "value": "{{tax}}"
+    },
+    {
+     "label": "المجموع الكلي",
+     "value": "{{total}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "payment",
+   "title": "الدفع",
+   "kind": "text",
+   "paragraphs": [
+    "{{payment_terms}}",
+    "{{bank_details}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Tahoma",
+  "heading_font": "Tahoma",
+  "body_size": 12.0,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.45,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "justify",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#003366",
+  "text_color": null,
+  "table_header_color": "#F0F0F0"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.24,
+  "margin_bottom": 2.24,
+  "margin_left": 2.54,
+  "margin_right": 2.54,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "invoice",
+ "fill": null,
+ "hints": {
+  "items.description": "what was sold or done",
+  "items.quantity": "how many",
+  "items.unit_price": "price of one",
+  "items.amount": "quantity x unit price",
+  "payment_terms": "e.g. Payment within 30 days",
+  "bank_details": "bank and account, if given",
+  "company_name": "who sends the invoice",
+  "client_name": "who pays",
+  "invoice_number": "the invoice number",
+  "invoice_date": "date issued",
+  "due_date": "date payment is due",
+  "items": "one row per item billed",
+  "subtotal": "sum of amounts",
+  "tax": "tax amount or rate, if given",
+  "total": "amount to pay"
+ }
+}

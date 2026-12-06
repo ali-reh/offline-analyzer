@@ -1,0 +1,674 @@
+{
+  "n_ctx": 16384,
+  "runs": [
+    {
+      "model": "qwen3:14b",
+      "think": true,
+      "gpu": "100% GPU",
+      "metrics": {
+        "valid_json": "10/10",
+        "fields_correct": "86/90",
+        "missed": 0,
+        "wrong": 4,
+        "invented": 0,
+        "invalid": 0,
+        "correct_without_quote": 0,
+        "s_per_template": 44.2,
+        "s_slowest_template": 68.5,
+        "writing_ok": "6/6",
+        "s_per_writing": 13.4
+      },
+      "templates": [
+        {
+          "file": "cv_modern.docx",
+          "valid": true,
+          "seconds": 59.6,
+          "fields": [
+            {
+              "key": "full_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "email",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "phone",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "city",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "profile_summary",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "experience",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "education",
+              "outcome": "wrong",
+              "why": "no item matches {'degree': 'BSc in Computer Science', 'institution': 'Cedar Valley University', 'year': {'status': 'uncertain', 'candidates': ['2025', '2026']}}, got [{'degree': 'BSc in Computer Science', 'institution': 'Cedar Valley University', 'year': 'expected graduation 2025'}]",
+              "unquoted": false
+            },
+            {
+              "key": "skills",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "date",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            }
+          ]
+        },
+        {
+          "file": "cv_classic.docx",
+          "valid": true,
+          "seconds": 57.4,
+          "fields": [
+            {
+              "key": "full_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "street_address",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "city",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "phone",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "email",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "date_of_birth",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "objective",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "skills",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "languages",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            }
+          ]
+        },
+        {
+          "file": "cover_letter.docx",
+          "valid": true,
+          "seconds": 32.4,
+          "fields": [
+            {
+              "key": "sender_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "sender_email",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "letter_date",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "recipient_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "company_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "company_address",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "position",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "job_source",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "letter_body",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            }
+          ]
+        },
+        {
+          "file": "internship_report.docx",
+          "valid": true,
+          "seconds": 35.3,
+          "fields": [
+            {
+              "key": "student_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "student_id",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "company_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "supervisor_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "supervisor_email",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "start_date",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "end_date",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "department",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "introduction",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "tasks",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "conclusion",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            }
+          ]
+        },
+        {
+          "file": "business_proposal.docx",
+          "valid": true,
+          "seconds": 43.1,
+          "fields": [
+            {
+              "key": "client_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "project_title",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "prepared_by",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "proposal_date",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "contact_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "contact_email",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "project_summary",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "budget",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "grand_total",
+              "outcome": "wrong",
+              "why": "found ['12,400 USD'] where the sources disagree",
+              "unquoted": false
+            },
+            {
+              "key": "timeline",
+              "outcome": "wrong",
+              "why": "found ['8 weeks from signing'], not '8 weeks'",
+              "unquoted": false
+            }
+          ]
+        },
+        {
+          "file": "service_contract.docx",
+          "valid": true,
+          "seconds": 31.8,
+          "fields": [
+            {
+              "key": "agreement_date",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "provider_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "client_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "service_description",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "fee_amount",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "payment_days",
+              "outcome": "wrong",
+              "why": "found ['30 days from invoice'], not '30'",
+              "unquoted": false
+            },
+            {
+              "key": "start_date",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "end_date",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "provider_signatory",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "client_signatory",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            }
+          ]
+        },
+        {
+          "file": "general_form.docx",
+          "valid": true,
+          "seconds": 50.8,
+          "fields": [
+            {
+              "key": "full_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "date_of_birth",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "nationality",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "gender",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "address",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "phone",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "email",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "emergency_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "emergency_relationship",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "emergency_phone",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            }
+          ]
+        },
+        {
+          "file": "arabic_cv.docx",
+          "valid": true,
+          "seconds": 68.5,
+          "fields": [
+            {
+              "key": "full_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "email",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "phone",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "city",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "experience",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "degree",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "university",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "graduation_year",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            }
+          ]
+        },
+        {
+          "file": "meeting_minutes.docx",
+          "valid": true,
+          "seconds": 45.3,
+          "fields": [
+            {
+              "key": "team_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "meeting_date",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "chair",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "location",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "attendees",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "decision",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "decision_owner",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "actions",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "next_meeting",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            }
+          ]
+        },
+        {
+          "file": "registration_form.pdf",
+          "valid": true,
+          "seconds": 20.7,
+          "fields": [
+            {
+              "key": "full_name",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "email",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "date_of_birth",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "phone",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            },
+            {
+              "key": "course",
+              "outcome": "correct",
+              "why": "",
+              "unquoted": false
+            }
+          ]
+        }
+      ],
+      "writing": [
+        {
+          "id": "cv-profile-formal",
+          "seconds": 10.0,
+          "failed": [],
+          "text": "Motivated Junior Developer with experience building internal reporting tools in Python and SQL at Northwind Labs (2023-2024) and testing mobile apps with test scripts at Bluefin Systems (2022). BSc in Computer Science, Cedar Valley University, graduating in 2026. Proficient in Python, SQL, Git, and Docker."
+        },
+        {
+          "id": "cv-objective-concise",
+          "seconds": 10.3,
+          "failed": [],
+          "text": "Omar Saleh, a junior accountant seeking a first full-time role in audit, brings skills in Excel, QuickBooks, financial reporting, and payroll."
+        },
+        {
+          "id": "cover-letter-body-formal",
+          "seconds": 16.5,
+          "failed": [],
+          "text": "Over the past two years at Northwind Labs, I have developed Python-based reporting tools that streamlined data analysis workflows for clients, demonstrating my ability to deliver scalable backend solutions. My academic foundation in Computer Science, coupled with hands-on experience in Python and PostgreSQL, aligns closely with Bluefin Retail Co.'s technical stack. While pursuing my BSc at Cedar Valley University, I have deepened my understanding of database management and software architecture, preparing me to contribute effectively to Bluefin's development initiatives. I am eager to apply my technical expertise and problem-solving mindset to support Bluefin's mission, ensuring seamless integration of backend systems that drive business efficiency. My commitment to continuous learning and collaboration ensures I can adapt quickly to Bluefin's requirements and contribute meaningfully to its growth."
+        },
+        {
+          "id": "internship-introduction-neutral",
+          "seconds": 20.5,
+          "failed": [],
+          "text": "During my internship at Northwind Labs, part of the Engineering department, I contributed to software development by writing unit tests for the invoice module and implementing a CSV export for the reporting tool under the supervision of Eng. Karim Nassar."
+        },
+        {
+          "id": "proposal-summary-concise",
+          "seconds": 7.8,
+          "failed": [],
+          "text": "Cedar Bakery requires an online ordering website featuring a weekly menu and pickup slots. Northwind Labs will deliver the project within 8 weeks from signing."
+        },
+        {
+          "id": "arabic-profile-formal",
+          "seconds": 17.1,
+          "failed": [],
+          "text": "ريم عيسى، حاصلة على بكالوريوس في المحاسبة من جامعة الساحل (2021). عملت كمحاسبة مبتدئة في شركة الأرز للتجارة من 2022 إلى 2024، ومساعد إداري في مكتب النخيل من 2020 إلى 2022."
+        }
+      ]
+    }
+  ],
+  "context": {}
+}

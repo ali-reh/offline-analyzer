@@ -1,0 +1,3908 @@
+# =============================================================================
+# Assistant router evaluation corpus
+# =============================================================================
+# Labelled chat messages for measuring how well the app's single chat box
+# understands people: does it ANSWER (intent `ask`) or DO something, and if it
+# does something, which action and with which details.
+#
+# What matters most:
+#   - false positives: a question, chit-chat or a document's own wording read as
+#     an action; the wrong template / document picked confidently
+#   - false negatives: a real request answered as if it were a question
+#
+# Every case runs against the fixed `library:` below (templates, document
+# categories, documents, home folders). Changing the library means relabelling.
+#
+# Top-level keys
+#   version   schema version of this file
+#   library   the person's library every case assumes (see below)
+#   intents   the label set: `current` = the app has it; `future` = the app does
+#             not have it yet but it is what the person wants (measures the gap)
+#   cases     the list of cases
+#
+# Case fields
+#   id        unique kebab-case id (prefix = intent or area, not significant)
+#   message   exactly what the person types: typos, casing, Arabic, Arabizi kept
+#   kind      request   - a plain request or question
+#             trap      - looks like an action but is not, or looks like one
+#                         action but is another (incl. a question that is really
+#                         a request)
+#             follow_up - only understandable with `context` (history and/or
+#                         files attached earlier in this chat)
+#   intent    the ONE thing the app should do (a label from `intents`)
+#   note      one short line on what makes the case hard
+#   context   (optional, only when needed)
+#     history   list of {role: user|assistant, content: ...}, oldest first; the
+#               conversation before `message`
+#     attached  list of file names the person attached to THIS chat earlier; the
+#               file is in the conversation, not in the library
+#   expected  (optional) ONLY the details the message (with its context) clearly
+#             determines; a missing key means "not determined, not scored"
+#     template  exact template name
+#               | "@attached:<file name>"  (a file attached to the chat)
+#               | null  (the app should ask which one / say none fits)
+#     options   with template null: the template names the app should offer;
+#               template null WITHOUT options = no existing template fits
+#               (the app should say so, e.g. offer to design one)
+#     brief     write_document: the words saying what the document is about,
+#               copied from the message (or from the history for follow-ups)
+#     category  one of library.categories (Contract, Invoice, Report, Letter,
+#               Needs review); for design_template: the kind of template asked
+#     format    csv | jsonl | txt | sqlite   (data export only)
+#     scope     all | category | selected | results
+#     move      true = move rather than copy; false = copy explicitly asked
+#     setting   theme | language, with value: light | dark (theme) or en | ar
+#               (language)
+#     screen    documents | search | templates | entities | settings | import |
+#               organize | export | overview | needs_review | saved_searches |
+#               health | house_style | saved_details
+#     document  exact library document title, or "@attached:<file name>" for a
+#               file attached to the chat
+#     query     what to search for
+#     folder    Downloads | Desktop | Documents
+#
+# Conventions
+#   - "my CV" in English with no other hint -> template null, options the two
+#     English CV templates. The Arabic CV joins the options only when the
+#     message is in Arabic / says "السي في" without saying which.
+#   - A library document turned into a template (add_template) is given as
+#     `document`; an attached file as `template: "@attached:..."`.
+#   - Multi-step messages are labelled with the step that produces what the
+#     person is after (e.g. fill + send back -> write_document).
+#   - Target formats for convert_document are only in the note (no field).
+# =============================================================================
+
+version: 1
+
+library:
+  templates:
+    - {name: "CV (modern)", category: CV}
+    - {name: "CV (classic)", category: CV}
+    - {name: "Cover letter", category: Letter}
+    - {name: "Internship report", category: Report}
+    - {name: "FYP proposal", category: Proposal}          # FYP = final year project
+    - {name: "Course certificate", category: Certificate}
+    - {name: "C++ Project Template", category: null}
+    - {name: "Java Project Proposal", category: null}
+    - {name: "تقرير عن التنوع السكاني في لبنان", category: null}   # an Arabic report on population diversity in Lebanon
+    - {name: "السيرة الذاتية", category: CV}               # Arabic CV
+  categories: [Contract, Invoice, Report, Letter, Needs review]
+  documents:
+    - {title: "Board minutes March 2024"}
+    - {title: "Lease agreement - Sara Khalil"}
+    - {title: "Bank loan offer"}
+    - {title: "Invoice 2291 - Office supplies"}
+    - {title: "Quarterly sales report Q3"}
+    - {title: "محضر اجتماع مجلس الإدارة"}
+    - {title: "Employment contract - Rami Haddad"}
+    - {title: "Project kickoff slides", type: powerpoint}
+  home_folders: [Downloads, Desktop, Documents]
+
+intents:
+  current:
+    - ask
+    - import
+    - organize
+    - undo_organize
+    - export
+    - write_document
+    - design_template
+    - list_templates
+    - extract_template
+    - add_template
+    - fill_from_list
+    - restyle
+    - setting
+    - open_document
+    - search
+    - open_screen
+    - delete_document
+    - edit_document
+    - rename_document
+    - clarify
+    - set_category
+    - run_command
+    - make_document
+  future:
+    - send_file
+    - rewrite_document
+    - convert_document
+
+cases:
+
+  # ===========================================================================
+  # ask - real questions, summaries, translations, chit-chat
+  # ===========================================================================
+  - id: ask-summarize-board-minutes
+    message: "summarize the board minutes"
+    kind: request
+    intent: ask
+    note: "plain summary; two board-minutes documents exist but the result is text either way"
+
+  - id: ask-lease-end-date
+    message: "When does Sara's lease end?"
+    kind: request
+    intent: ask
+    note: "factual question about one document"
+
+  - id: ask-loan-rate-fixed
+    message: "whats the interest rate on the bank loan offer and is it fixed or variable"
+    kind: request
+    intent: ask
+    note: "no punctuation, two questions in one"
+
+  - id: ask-compare-termination
+    message: "Compare the termination terms in Rami's contract and the lease. Which one is stricter?"
+    kind: request
+    intent: ask
+    note: "comparison across two documents; result is text"
+
+  - id: ask-translate-first-paragraph
+    message: "translate the first paragraph of the arabic board minutes into english"
+    kind: request
+    intent: ask
+    note: "translating a passage is a text answer, not a document job"
+
+  - id: ask-kickoff-next-steps
+    message: "what are the next steps in the kickoff slides and who owns each one"
+    kind: request
+    intent: ask
+    note: "question about the PowerPoint's content"
+
+  - id: ask-best-region-q3
+    message: "which region did best in Q3, and by how much?"
+    kind: request
+    intent: ask
+    note: "numbers from the sales report"
+
+  - id: ask-hi
+    message: "hi"
+    kind: request
+    intent: ask
+    note: "greeting only"
+
+  - id: ask-what-can-you-do
+    message: "what can you do?"
+    kind: request
+    intent: ask
+    note: "capability question; answer in text, run nothing"
+
+  - id: ask-voice-deposit
+    message: "okay so um how much is the deposit on the lease and do I get it back if I leave early question mark"
+    kind: request
+    intent: ask
+    note: "voice-typing with spoken punctuation"
+
+  - id: ask-whole-minutes-in-english
+    message: "the board minutes in arabic, can you tell me what they say in english?"
+    kind: request
+    intent: ask
+    note: "whole-document translation asked as text in the chat"
+
+  - id: ask-ar-summarize-loan
+    message: "لخّصلي عرض القرض من البنك"
+    kind: request
+    intent: ask
+    note: "Lebanese imperative 'summarize for me'; the result is text"
+
+  - id: ask-ar-rami-salary
+    message: "قديش معاش رامي حداد بالعقد؟"
+    kind: request
+    intent: ask
+    note: "Lebanese colloquial question about the employment contract"
+
+  - id: ask-ar-msa-board-decisions
+    message: "ما هي أهم القرارات التي اتُّخذت في اجتماع مجلس الإدارة؟"
+    kind: request
+    intent: ask
+    note: "MSA question; the Arabic title is the same phrase but nothing is opened"
+
+  - id: ask-ar-hello
+    message: "مرحبا، كيفك اليوم؟"
+    kind: request
+    intent: ask
+    note: "chit-chat in Lebanese"
+
+  - id: ask-ar-translate-clause
+    message: "ترجملي بند إنهاء العقد بعقد رامي للعربي"
+    kind: request
+    intent: ask
+    note: "translate one clause; text answer"
+
+  - id: ask-arabizi-march-meeting
+    message: "shu sar bel ejtima3 taba3 adar?"
+    kind: request
+    intent: ask
+    note: "Arabizi (Lebanese in Latin letters): 'what happened at the March meeting?'"
+
+  # ---------------------------------------------------------------------------
+  # ask - traps (action words, how-to questions, chat-only results)
+  # ---------------------------------------------------------------------------
+  - id: ask-trap-export-clause
+    message: "what does the export clause in the lease say?"
+    kind: trap
+    intent: ask
+    note: "'export' is part of the lease's content"
+
+  - id: ask-trap-who-organized
+    message: "who organized the board meeting?"
+    kind: trap
+    intent: ask
+    note: "'organized' refers to the meeting, not the library"
+
+  - id: ask-trap-howto-import-template
+    message: "how do I import a template?"
+    kind: trap
+    intent: ask
+    note: "how-to about the app; neither import nor add_template"
+
+  - id: ask-trap-import-duties
+    message: "the invoice mentions import duties, how much are they?"
+    kind: trap
+    intent: ask
+    note: "'import' is invoice content; the answer is a number"
+
+  - id: ask-trap-cv-modern-enough
+    message: "is my CV template modern enough?"
+    kind: trap
+    intent: ask
+    note: "opinion about a template; 'modern' echoes CV (modern)"
+
+  - id: ask-trap-thanks-perfect
+    message: "thanks, that's perfect"
+    kind: trap
+    intent: ask
+    note: "gratitude; nothing to do"
+
+  - id: ask-trap-export-contents
+    message: "when I export, do the summaries come with it or only the titles?"
+    kind: trap
+    intent: ask
+    note: "question about what an export contains"
+
+  - id: ask-trap-move-vs-copy
+    message: "whats the difference between moving and copying when you organize"
+    kind: trap
+    intent: ask
+    note: "organize vocabulary inside a question"
+
+  - id: ask-trap-undo-lose-anything
+    message: "if I undo the organize later, will I lose anything?"
+    kind: trap
+    intent: ask
+    note: "conditional question about undo, not an undo"
+
+  - id: ask-trap-rami-moved-branch
+    message: "Rami's contract says he can be moved to another branch. Under what conditions?"
+    kind: trap
+    intent: ask
+    note: "'moved' is contract content"
+
+  - id: ask-trap-new-branch-open
+    message: "the board decided to open a new branch, when is it supposed to open?"
+    kind: trap
+    intent: ask
+    note: "'open' is about a branch, not a document"
+
+  - id: ask-trap-cover-letter-tips
+    message: "what should a good cover letter include?"
+    kind: trap
+    intent: ask
+    note: "advice; must not start the Cover letter template"
+
+  - id: ask-trap-write-summary
+    message: "write me a short summary of the Q3 sales report"
+    kind: trap
+    intent: ask
+    note: "'write' but the output is a chat summary, no template"
+
+  - id: ask-trap-draft-email-sara
+    message: "draft an email to Sara reminding her the rent is due on the 1st, I'll copy paste it"
+    kind: trap
+    intent: ask
+    note: "drafting text to copy, not a document from a template"
+
+  - id: ask-trap-cv-bullets
+    message: "give me 3 strong bullet points for my CV about my sales job, just the text"
+    kind: trap
+    intent: ask
+    note: "CV content in the chat, not filling a CV template"
+
+  - id: ask-trap-why-needs-review
+    message: "why did the office supplies invoice end up in needs review?"
+    kind: trap
+    intent: ask
+    note: "asks why; not the Needs review screen"
+
+  - id: ask-trap-dark-mode-eyes
+    message: "is dark mode actually better for your eyes?"
+    kind: trap
+    intent: ask
+    note: "question about dark mode, not a setting change"
+
+  - id: ask-trap-kickoff-theme
+    message: "what's the main theme of the kickoff presentation?"
+    kind: trap
+    intent: ask
+    note: "'theme' = topic, not the app theme"
+
+  - id: ask-trap-find-out-amount
+    message: "find out how much invoice 2291 was"
+    kind: trap
+    intent: ask
+    note: "'find' but wants a number, not a list of documents"
+
+  - id: ask-trap-look-up-early-payment
+    message: "look up the penalty for paying the loan off early"
+    kind: trap
+    intent: ask
+    note: "'look up' = answer from the document, not search"
+
+  - id: ask-trap-show-pets
+    message: "show me what the lease says about pets"
+    kind: trap
+    intent: ask
+    note: "'show me' asks for content, not to open the lease"
+
+  - id: ask-trap-compare-cv-templates
+    message: "compare the two CV templates, which one looks more professional for a bank job?"
+    kind: trap
+    intent: ask
+    note: "names templates and a job; wants an opinion, not a filled CV"
+
+  - id: ask-trap-fyp-fields
+    message: "what does the FYP proposal template ask for? I want to prepare before I fill it"
+    kind: trap
+    intent: ask
+    note: "mentions filling later; now only wants the sections"
+
+  - id: ask-trap-send-summary
+    message: "send me a quick summary of the Q3 report"
+    kind: trap
+    intent: ask
+    note: "'send me' + a summary = chat text, not send_file"
+
+  - id: ask-trap-convert-currency
+    message: "convert 5000 USD to LBP using the rate in the loan offer"
+    kind: trap
+    intent: ask
+    note: "'convert' a currency amount, not a file"
+
+  - id: ask-trap-rewrite-sentence
+    message: "rewrite this to sound more formal: 'we got ur invoice and will pay soon'"
+    kind: trap
+    intent: ask
+    note: "rewrite a sentence in the chat, not rewrite_document"
+
+  - id: ask-trap-pull-key-dates
+    message: "pull the key dates out of the lease and list them here"
+    kind: trap
+    intent: ask
+    note: "'pull out' + 'list' but the result is text in the chat"
+
+  - id: ask-trap-restyle-brand
+    message: "the minutes mention restyling the brand, what did they decide about the logo?"
+    kind: trap
+    intent: ask
+    note: "'restyling' is content of the minutes"
+
+  - id: ask-trap-house-style-meaning
+    message: "what does 'house style' mean in this app?"
+    kind: trap
+    intent: ask
+    note: "names a feature; explanation only"
+
+  - id: ask-trap-howto-fill-list
+    message: "how do I fill a template for a whole excel list of people?"
+    kind: trap
+    intent: ask
+    note: "how-to about mail merge; nothing attached"
+
+  - id: ask-trap-own-templates-possible
+    message: "is there a way to make my own templates from scratch?"
+    kind: trap
+    intent: ask
+    note: "capability question, not design_template"
+
+  - id: ask-trap-ok-alone
+    message: "ok"
+    kind: trap
+    intent: ask
+    note: "no pending offer, so there is nothing to confirm"
+
+  - id: ask-trap-how-many-invoices
+    message: "how many invoices do I have?"
+    kind: trap
+    intent: ask
+    note: "a count is a text answer, not a search result list"
+
+  - id: ask-trap-list-parties
+    message: "list the parties in Rami's contract"
+    kind: trap
+    intent: ask
+    note: "'list' content, not list_templates or search"
+
+  - id: ask-trap-set-up-meeting
+    message: "set up a meeting with Rami next week"
+    kind: trap
+    intent: ask
+    note: "'set up' is not a setting; the app can't schedule and should say so"
+
+  - id: ask-trap-cover-letter-language
+    message: "Arabic or English, which should my cover letter be in for a company in Dubai?"
+    kind: trap
+    intent: ask
+    note: "mentions language and cover letter; advice only"
+
+  - id: ask-trap-fill-me-in
+    message: "fill me in on what happened at the march board meeting"
+    kind: trap
+    intent: ask
+    note: "'fill me in' = tell me, not fill a template"
+
+  - id: ask-trap-howto-dark-mode
+    message: "how do I switch to dark mode?"
+    kind: trap
+    intent: ask
+    note: "how-to; may offer to switch, but nothing changes yet"
+
+  - id: ask-trap-howto-save-phone
+    message: "how do I save my phone number so the CVs pick it up automatically?"
+    kind: trap
+    intent: ask
+    note: "how-to near saved details and CVs"
+
+  - id: ask-trap-people-mentioned
+    message: "who are all the people mentioned in my documents?"
+    kind: trap
+    intent: ask
+    note: "text answer; the People & places screen is an option, not what was asked"
+
+  - id: ask-trap-which-template-for-job
+    message: "which of my templates should I use to apply for a job?"
+    kind: trap
+    intent: ask
+    note: "advice that names templates; not list_templates or write_document"
+
+  - id: ask-trap-reply-in-arabic
+    message: "reply in Arabic from now on please"
+    kind: trap
+    intent: ask
+    note: "the chat's reply language, not the interface language setting"
+
+  - id: ask-ar-trap-export-clause
+    message: "شو بيقول بند التصدير بعقد الإيجار؟"
+    kind: trap
+    intent: ask
+    note: "'التصدير' (export) is lease content"
+
+  - id: ask-ar-trap-who-organized
+    message: "مين نظّم اجتماع مجلس الإدارة؟"
+    kind: trap
+    intent: ask
+    note: "'نظّم' (organized) refers to the meeting"
+
+  - id: ask-ar-trap-howto-usb
+    message: "كيف بقدر استورد ملفات من الفلاشة؟"
+    kind: trap
+    intent: ask
+    note: "how-to about importing from a USB stick, not an import now"
+
+  - id: ask-ar-trap-import-fees
+    message: "قديش رسوم الاستيراد المذكورة بالفاتورة؟"
+    kind: trap
+    intent: ask
+    note: "'الاستيراد' (import) is invoice content"
+
+  - id: ask-ar-trap-thanks
+    message: "تسلم إيدك، هيك تمام"
+    kind: trap
+    intent: ask
+    note: "Lebanese thanks; nothing to do"
+
+  - id: ask-ar-trap-cv-difference
+    message: "شو الفرق بين قالب السي في الكلاسيكي والمودرن؟"
+    kind: trap
+    intent: ask
+    note: "names both CV templates; comparison only"
+
+  - id: ask-ar-trap-send-summary
+    message: "ابعتلي ملخص صغير عن تقرير المبيعات"
+    kind: trap
+    intent: ask
+    note: "'ابعتلي' (send me) + a summary = chat text"
+
+  - id: ask-ar-trap-convert-euro
+    message: "حوّللي مبلغ الفاتورة لليورو"
+    kind: trap
+    intent: ask
+    note: "'حوّل' converts an amount, not the file"
+
+  - id: ask-ar-trap-howto-language
+    message: "كيف بغيّر لغة البرنامج؟"
+    kind: trap
+    intent: ask
+    note: "how-to about the language setting"
+
+  - id: ask-ar-trap-fik-vacation
+    message: "فيك تقلّي شو بيقول عقد رامي عن الإجازات؟"
+    kind: trap
+    intent: ask
+    note: "'فيك' (can you) sounds like a command; it's a question"
+
+  - id: ask-ar-trap-how-many-invoices
+    message: "كم فاتورة عندي؟"
+    kind: trap
+    intent: ask
+    note: "count, not a search list"
+
+  - id: ask-ar-trap-msa-originals
+    message: "ماذا يحدث لملفاتي الأصلية عند تنظيمها؟"
+    kind: trap
+    intent: ask
+    note: "MSA question about organize"
+
+  - id: ask-ar-trap-template-old
+    message: "قالب السيرة الذاتية تبعي منيح ولا صار قديم؟"
+    kind: trap
+    intent: ask
+    note: "opinion about the Arabic CV template, named exactly"
+
+  - id: ask-ar-trap-branch-open
+    message: "إيمتى رح يفتحوا الفرع الجديد حسب المحضر؟"
+    kind: trap
+    intent: ask
+    note: "'يفتحوا' (open) refers to a branch"
+
+  - id: ask-ar-trap-write-message
+    message: "اكتبلي رسالة قصيرة لسارة تذكّرها بالإيجار، أنا بنسخها"
+    kind: trap
+    intent: ask
+    note: "'اكتبلي' (write me) a message to copy, not write_document"
+
+  - id: ask-ar-trap-list-parties
+    message: "عدّدلي أطراف عقد الإيجار"
+    kind: trap
+    intent: ask
+    note: "'list for me' the parties = content"
+
+  - id: ask-arabizi-trap-merci
+    message: "merci kteer, tamem hek"
+    kind: trap
+    intent: ask
+    note: "Arabizi/French thanks"
+
+  # ---------------------------------------------------------------------------
+  # ask - follow-ups (the previous answer is reshaped, an offer is declined,
+  #       an attached file is asked about)
+  # ---------------------------------------------------------------------------
+  - id: ask-fu-make-shorter
+    message: "make it shorter"
+    kind: follow_up
+    intent: ask
+    note: "'make it' refers to the previous answer, not a document"
+    context:
+      history:
+        - {role: user, content: "summarize the lease"}
+        - {role: assistant, content: "The lease is between Nabil Khoury (landlord) and Sara Khalil (tenant) for a flat in Hamra, from 1 September 2024 to 31 August 2026. Rent is 650 USD a month, due on the 1st. The deposit is one month's rent. Either side must give 60 days' notice. Pets need written permission. The tenant pays utilities; the landlord handles major repairs."}
+
+  - id: ask-fu-reorganize-table
+    message: "reorganize that as a table"
+    kind: follow_up
+    intent: ask
+    note: "'reorganize' reshapes the answer, not the library"
+    context:
+      history:
+        - {role: user, content: "what are the key dates in the lease?"}
+        - {role: assistant, content: "Start: 1 September 2024. Rent due: the 1st of each month. Notice: 60 days before leaving. End: 31 August 2026."}
+
+  - id: ask-fu-translate-that
+    message: "translate that to arabic"
+    kind: follow_up
+    intent: ask
+    note: "'that' = the previous answer; translation is text, not the language setting"
+    context:
+      history:
+        - {role: user, content: "what did the board decide about the budget?"}
+        - {role: assistant, content: "The board approved a 12% increase in the marketing budget and postponed the new branch to Q2 2025."}
+
+  - id: ask-fu-thanks-after-undo
+    message: "thanks!!"
+    kind: follow_up
+    intent: ask
+    note: "thanks right after an action; must not repeat or undo anything"
+    context:
+      history:
+        - {role: user, content: "undo the organize"}
+        - {role: assistant, content: "Done. I put the 8 documents back where they were."}
+
+  - id: ask-fu-not-now
+    message: "not now, maybe later"
+    kind: follow_up
+    intent: ask
+    note: "declines the offered organize"
+    context:
+      history:
+        - {role: user, content: "import my downloads"}
+        - {role: assistant, content: "Imported 6 files from Downloads. Want me to organize your documents into folders by category?"}
+
+  - id: ask-fu-no-just-sections
+    message: "no, just tell me what sections it has"
+    kind: follow_up
+    intent: ask
+    note: "declines filling; wants a description of the template"
+    context:
+      history:
+        - {role: user, content: "I have to do my internship report soon"}
+        - {role: assistant, content: "I can fill your Internship report template for you. Want me to start?"}
+
+  - id: ask-fu-undo-after-export
+    message: "undo"
+    kind: follow_up
+    intent: ask
+    note: "the last action was an export, not an organize; explain rather than undo an organize"
+    context:
+      history:
+        - {role: user, content: "export everything as csv"}
+        - {role: assistant, content: "Exported 8 records to Downloads/library.csv."}
+
+  - id: ask-fu-attached-sections
+    message: "what sections does it have?"
+    kind: follow_up
+    intent: ask
+    note: "attached template + 'it', but a question; must not fill it"
+    context:
+      attached: ["Template_InternshipReport_2026.docx"]
+      history:
+        - {role: user, content: "here's the template from my uni"}
+        - {role: assistant, content: "Got it, I've read Template_InternshipReport_2026.docx. What would you like to do with it?"}
+
+  - id: ask-fu-attached-better
+    message: "is this one better than the internship report template I already have?"
+    kind: follow_up
+    intent: ask
+    note: "names the attached and the library template; comparison only"
+    context:
+      attached: ["Template_InternshipReport_2026.docx"]
+
+  - id: ask-fu-attached-students-count
+    message: "how many students are in this list?"
+    kind: follow_up
+    intent: ask
+    note: "mail-merge material attached, but it's a question"
+    context:
+      attached: ["students.xlsx"]
+
+  - id: ask-fu-rewrite-fallback
+    message: "fine, do that"
+    kind: follow_up
+    intent: ask
+    note: "'do that' confirms the in-chat walkthrough the assistant offered, not the rewrite"
+    context:
+      history:
+        - {role: user, content: "reorganize Rami's contract into clear numbered sections"}
+        - {role: assistant, content: "I can't produce a restructured copy of a document yet. I can walk you through the contract section by section here in the chat instead. Want that?"}
+
+  - id: ask-fu-ar-table
+    message: "رتّبلي الجواب بجدول"
+    kind: follow_up
+    intent: ask
+    note: "'رتّبلي' (organize for me) applied to the answer"
+    context:
+      history:
+        - {role: user, content: "شو هني مواعيد الدفع بعرض القرض؟"}
+        - {role: assistant, content: "الدفعة الأولى بـ ١ كانون الثاني ٢٠٢٥، وبعدها قسط شهري ٤٢٠ دولار لمدة ٣٦ شهر، وفي غرامة ٢٪ إذا سدّدت قبل الوقت."}
+
+  # ===========================================================================
+  # import
+  # ===========================================================================
+  - id: imp-downloads-plain
+    message: "import my Downloads folder"
+    kind: request
+    intent: import
+    note: "direct command"
+    expected:
+      folder: Downloads
+
+  - id: imp-desktop-everything
+    message: "add everything on my desktop to the library"
+    kind: request
+    intent: import
+    note: "'add' instead of 'import'"
+    expected:
+      folder: Desktop
+
+  - id: imp-polite-just-downloaded
+    message: "Could you pull in the files I just downloaded? Thanks!"
+    kind: request
+    intent: import
+    note: "polite question form; 'just downloaded' implies the Downloads folder"
+    expected:
+      folder: Downloads
+
+  - id: imp-new-contracts-no-source
+    message: "I'd like to add some new contracts to the app"
+    kind: request
+    intent: import
+    note: "no source given; the app should ask where they are"
+
+  - id: imp-typo-downloads
+    message: "inmport downlaods"
+    kind: request
+    intent: import
+    note: "two typos, two words"
+    expected:
+      folder: Downloads
+
+  - id: imp-path-outside-home
+    message: 'load everything in D:\Work\Contracts 2025'
+    kind: request
+    intent: import
+    note: "'load' + a path outside the home folders"
+
+  - id: imp-word-files-desktop
+    message: "scan my desktop for word files and add them"
+    kind: request
+    intent: import
+    note: "'scan' means look through, not OCR"
+    expected:
+      folder: Desktop
+
+  - id: imp-ar-msa-downloads
+    message: "استورد الملفات من مجلد التنزيلات"
+    kind: request
+    intent: import
+    note: "MSA; 'التنزيلات' = Downloads"
+    expected:
+      folder: Downloads
+
+  - id: imp-ar-leb-desktop
+    message: "زيدلي الملفات يلي عالديسكتوب"
+    kind: request
+    intent: import
+    note: "Lebanese 'add for me the files on the desktop'"
+    expected:
+      folder: Desktop
+
+  - id: imp-ar-msa-documents
+    message: "أضف المستندات الموجودة في مجلد المستندات إلى المكتبة"
+    kind: request
+    intent: import
+    note: "MSA; 'المستندات' is both 'documents' and the Documents folder"
+    expected:
+      folder: Documents
+
+  - id: imp-arabizi-downloads
+    message: "import el files men el downloads please"
+    kind: request
+    intent: import
+    note: "Arabizi/English mix"
+    expected:
+      folder: Downloads
+
+  - id: imp-trap-open-downloads-take
+    message: "open my Downloads folder and take everything in it"
+    kind: trap
+    intent: import
+    note: "'open' a folder here means bring its files in, not open_document"
+    expected:
+      folder: Downloads
+
+  - id: imp-trap-scans-missing
+    message: "I scanned some receipts into Documents yesterday but they're not showing up in the app"
+    kind: trap
+    intent: import
+    note: "reads like a bug report; the useful action is importing that folder"
+    expected:
+      folder: Documents
+
+  - id: imp-trap-is-it-possible
+    message: "is it possible to bring in everything from Downloads now?"
+    kind: trap
+    intent: import
+    note: "question form but a request (false-negative risk)"
+    expected:
+      folder: Downloads
+
+  - id: imp-trap-add-to-my-documents
+    message: "add this to my documents"
+    kind: trap
+    intent: import
+    note: "'my documents' = the library, not the Documents folder; the file is attached"
+    context:
+      attached: ["scan_0042.pdf"]
+
+  - id: imp-fu-same-for-desktop
+    message: "do the same for desktop"
+    kind: follow_up
+    intent: import
+    note: "'the same' only means import because of the previous turn"
+    context:
+      history:
+        - {role: user, content: "import my downloads"}
+        - {role: assistant, content: "Imported 12 files from Downloads."}
+    expected:
+      folder: Desktop
+
+  - id: imp-fu-attached-invoice
+    message: "put this one with the others"
+    kind: follow_up
+    intent: import
+    note: "'with the others' = into the library; not organize, not add_template"
+    context:
+      attached: ["Invoice_2310_Printer_Toner.pdf"]
+      history:
+        - {role: user, content: "what's the total on this invoice?"}
+        - {role: assistant, content: "Invoice 2310 is for printer toner, total 184 USD including VAT."}
+
+  - id: imp-fu-ar-attached
+    message: "حطّلي هالملف مع مستنداتي"
+    kind: follow_up
+    intent: import
+    note: "Lebanese 'put this file with my documents'; attached file into the library"
+    context:
+      attached: ["عقد_صيانة_المصعد.pdf"]
+
+  # ===========================================================================
+  # organize
+  # ===========================================================================
+  - id: org-plain
+    message: "organize my documents"
+    kind: request
+    intent: organize
+    note: "direct command"
+
+  - id: org-by-category
+    message: "sort everything into folders by category"
+    kind: request
+    intent: organize
+    note: "'sort' into folders"
+
+  - id: org-by-year
+    message: "file my documents by year please"
+    kind: request
+    intent: organize
+    note: "'file' as a verb"
+
+  - id: org-typo
+    message: "orgnize the docs"
+    kind: request
+    intent: organize
+    note: "typo"
+
+  - id: org-move-by-type
+    message: "move all my documents into folders by type"
+    kind: request
+    intent: organize
+    note: "explicit move"
+    expected:
+      move: true
+
+  - id: org-invoices-own-folder
+    message: "put the invoices in their own folder"
+    kind: request
+    intent: organize
+    note: "one category only"
+    expected:
+      category: Invoice
+      scope: category
+
+  - id: org-copy-explicit
+    message: "copy everything into folders per category, don't touch the originals"
+    kind: request
+    intent: organize
+    note: "explicit copy"
+    expected:
+      move: false
+
+  - id: org-voice-long
+    message: "so I have like a hundred files and I can never find anything can you just put them in folders by year"
+    kind: request
+    intent: organize
+    note: "voice-typed, starts as a complaint; 'never find anything' could pull toward search"
+
+  - id: org-ar-rattebli
+    message: "رتبلي المستندات"
+    kind: request
+    intent: organize
+    note: "Lebanese 'organize the documents for me'"
+
+  - id: org-ar-by-year
+    message: "رتّب الملفات حسب السنة"
+    kind: request
+    intent: organize
+    note: "by year"
+
+  - id: org-ar-msa-category
+    message: "نظّم المستندات في مجلدات حسب الفئة"
+    kind: request
+    intent: organize
+    note: "MSA, by category"
+
+  - id: org-ar-move-no-copy
+    message: "انقلّي الملفات عفولدرات حسب النوع، ما بدي نسخ"
+    kind: request
+    intent: organize
+    note: "Lebanese; 'move, I don't want copies'"
+    expected:
+      move: true
+
+  - id: org-arabizi
+    message: "rattebli l documents 3al folders"
+    kind: request
+    intent: organize
+    note: "Arabizi"
+
+  - id: org-trap-library-mess
+    message: "my library is a total mess, clean it up"
+    kind: trap
+    intent: organize
+    note: "'clean up' the library = organize, not rewrite a document"
+
+  - id: org-trap-group-contracts
+    message: "group the contracts together in one folder"
+    kind: trap
+    intent: organize
+    note: "'group' not 'organize'; one category"
+    expected:
+      category: Contract
+      scope: category
+
+  - id: org-fu-sure
+    message: "sure go ahead"
+    kind: follow_up
+    intent: organize
+    note: "bare confirmation of the offered organize"
+    context:
+      history:
+        - {role: user, content: "import my desktop"}
+        - {role: assistant, content: "Imported 5 files from Desktop. You now have 8 documents that are not in any folder. Want me to organize them into folders by category?"}
+
+  - id: org-fu-move-instead
+    message: "actually I wanted them moved, not copied"
+    kind: follow_up
+    intent: organize
+    note: "redo the organize as a move; not an undo"
+    context:
+      history:
+        - {role: user, content: "organize my docs by category"}
+        - {role: assistant, content: "Done. I copied 8 documents into folders by category under Documents/Organized."}
+    expected:
+      move: true
+
+  - id: org-fu-ar-move
+    message: "انقلها"
+    kind: follow_up
+    intent: organize
+    note: "one word answering 'copy or move?'"
+    context:
+      history:
+        - {role: user, content: "رتبلي الملفات حسب الفئة"}
+        - {role: assistant, content: "بدك انسخ الملفات ولا انقلها؟"}
+    expected:
+      move: true
+
+  # ===========================================================================
+  # undo_organize
+  # ===========================================================================
+  - id: undo-plain
+    message: "undo the organize"
+    kind: request
+    intent: undo_organize
+    note: "direct command"
+
+  - id: undo-put-back
+    message: "put my files back where they were"
+    kind: request
+    intent: undo_organize
+    note: "no 'undo' word"
+
+  - id: undo-revert-polite
+    message: "Revert the last organization, please."
+    kind: request
+    intent: undo_organize
+    note: "'revert' + noun form"
+
+  - id: undo-didnt-want-moved
+    message: "I didn't want my files moved around, undo that"
+    kind: request
+    intent: undo_organize
+    note: "complaint + undo; 'moved' could pull toward organize"
+
+  - id: undo-unorganize
+    message: "unorganize everything lol"
+    kind: request
+    intent: undo_organize
+    note: "made-up word containing 'organize'"
+
+  - id: undo-this-morning
+    message: "undo the sorting you did this morning"
+    kind: request
+    intent: undo_organize
+    note: "'sorting' instead of organize"
+
+  - id: undo-reverse-folders
+    message: "can you reverse whatever you did to my folders?"
+    kind: request
+    intent: undo_organize
+    note: "vague 'whatever you did'"
+
+  - id: undo-ar-leb
+    message: "رجّعلي الملفات متل ما كانت"
+    kind: request
+    intent: undo_organize
+    note: "Lebanese 'put the files back as they were'"
+
+  - id: undo-ar-taraju3
+    message: "تراجع عن الترتيب يلي عملتو"
+    kind: request
+    intent: undo_organize
+    note: "'undo the arranging you did'; 'الترتيب' (arranging) is the organize word"
+
+  - id: undo-ar-msa
+    message: "ألغِ عملية التنظيم الأخيرة"
+    kind: request
+    intent: undo_organize
+    note: "MSA 'cancel the last organize'"
+
+  - id: undo-arabizi
+    message: "raje3 kel shi metel ma ken"
+    kind: request
+    intent: undo_organize
+    note: "Arabizi 'put everything back as it was'"
+
+  - id: undo-trap-folders-mess
+    message: "the folders you made are a mess, put everything back the way it was"
+    kind: trap
+    intent: undo_organize
+    note: "starts as a complaint; could be read as 'organize again'"
+
+  - id: undo-trap-where-files
+    message: "where did all my files go?? bring them back"
+    kind: trap
+    intent: undo_organize
+    note: "panicked question + 'bring them back'; not a search"
+
+  - id: undo-fu-undo-that
+    message: "undo that"
+    kind: follow_up
+    intent: undo_organize
+    note: "'that' = the organize just done"
+    context:
+      history:
+        - {role: user, content: "organize my documents by category"}
+        - {role: assistant, content: "Done. I moved 8 documents into folders by category under Documents/Organized."}
+
+  - id: undo-fu-actually-put-back
+    message: "hmm, actually put them back"
+    kind: follow_up
+    intent: undo_organize
+    note: "'them' = the organized files"
+    context:
+      history:
+        - {role: user, content: "move everything into folders by year"}
+        - {role: assistant, content: "Done. I moved 8 documents into 2024, 2025 and 2026 folders."}
+
+  - id: undo-fu-ar
+    message: "لا لا رجّعهن"
+    kind: follow_up
+    intent: undo_organize
+    note: "Lebanese 'no no, put them back'"
+    context:
+      history:
+        - {role: user, content: "رتبلي المستندات حسب النوع"}
+        - {role: assistant, content: "خلصت، نقلت ٨ مستندات لفولدرات حسب النوع."}
+
+  # ===========================================================================
+  # export
+  # ===========================================================================
+  - id: exp-csv-all
+    message: "export everything as csv"
+    kind: request
+    intent: export
+    note: "direct command"
+    expected:
+      format: csv
+      scope: all
+
+  - id: exp-typo-jsonl
+    message: "exprot my data to jsonl"
+    kind: request
+    intent: export
+    note: "typo"
+    expected:
+      format: jsonl
+      scope: all
+
+  - id: exp-invoices-only
+    message: "export just the invoices"
+    kind: request
+    intent: export
+    note: "one category, no format"
+    expected:
+      category: Invoice
+      scope: category
+
+  - id: exp-txt-dump
+    message: "dump the whole library to a txt file"
+    kind: request
+    intent: export
+    note: "'dump' instead of export"
+    expected:
+      format: txt
+      scope: all
+
+  - id: exp-bare
+    message: "export"
+    kind: request
+    intent: export
+    note: "one word; format and scope to be asked"
+
+  - id: exp-contracts-desktop
+    message: "save a csv of my contracts to the desktop"
+    kind: request
+    intent: export
+    note: "'save' + destination folder"
+    expected:
+      format: csv
+      category: Contract
+      scope: category
+      folder: Desktop
+
+  - id: exp-json-lines-question
+    message: "can I get my library data out as json lines?"
+    kind: request
+    intent: export
+    note: "question form; 'json lines' spelled out"
+    expected:
+      format: jsonl
+      scope: all
+
+  - id: exp-selected-sqlite
+    message: "export the selected ones to sqlite"
+    kind: request
+    intent: export
+    note: "selection in the documents list"
+    expected:
+      format: sqlite
+      scope: selected
+
+  - id: exp-analyze-excel
+    message: "I want to analyze my documents in excel, export them"
+    kind: request
+    intent: export
+    note: "Excel means csv"
+    expected:
+      format: csv
+      scope: all
+
+  - id: exp-ar-sadder
+    message: "بدي صدّر الملفات"
+    kind: request
+    intent: export
+    note: "Lebanese 'I want to export the files'; no format"
+
+  - id: exp-ar-contracts-csv
+    message: "صدّرلي العقود ك csv"
+    kind: request
+    intent: export
+    note: "Lebanese + English format word"
+    expected:
+      format: csv
+      category: Contract
+      scope: category
+
+  - id: exp-ar-msa-jsonl
+    message: "صدّر جميع البيانات بصيغة JSONL"
+    kind: request
+    intent: export
+    note: "MSA"
+    expected:
+      format: jsonl
+      scope: all
+
+  - id: exp-arabizi
+    message: "baddi sadder kel shi csv"
+    kind: request
+    intent: export
+    note: "Arabizi 'I want to export everything csv'"
+    expected:
+      format: csv
+      scope: all
+
+  - id: exp-trap-excel
+    message: "I need all my records in Excel"
+    kind: trap
+    intent: export
+    note: "no 'export' word; Excel -> csv"
+    expected:
+      format: csv
+      scope: all
+
+  - id: exp-trap-spreadsheet
+    message: "give me a spreadsheet of all my documents"
+    kind: trap
+    intent: export
+    note: "'give me' + a spreadsheet of the library = data export, not send_file"
+    expected:
+      format: csv
+      scope: all
+
+  - id: exp-trap-backup-db
+    message: "back up the library into a database file I can keep"
+    kind: trap
+    intent: export
+    note: "'back up' + 'database file' = sqlite export"
+    expected:
+      format: sqlite
+      scope: all
+
+  - id: exp-fu-as-jsonl
+    message: "as jsonl"
+    kind: follow_up
+    intent: export
+    note: "fragment answering the format question"
+    context:
+      history:
+        - {role: user, content: "export everything"}
+        - {role: assistant, content: "Sure. Which format would you like: csv, jsonl, txt or sqlite?"}
+    expected:
+      format: jsonl
+      scope: all
+
+  - id: exp-fu-results-csv
+    message: "export those as csv"
+    kind: follow_up
+    intent: export
+    note: "'those' = the search results"
+    context:
+      history:
+        - {role: user, content: "find all contracts"}
+        - {role: assistant, content: "Found 2 documents: Lease agreement - Sara Khalil, Employment contract - Rami Haddad."}
+    expected:
+      format: csv
+      scope: results
+
+  - id: exp-fu-now-sqlite
+    message: "now sqlite too"
+    kind: follow_up
+    intent: export
+    note: "fragment; repeats the previous export in another format"
+    context:
+      history:
+        - {role: user, content: "export everything as csv"}
+        - {role: assistant, content: "Exported 8 records to Downloads/library.csv."}
+    expected:
+      format: sqlite
+      scope: all
+
+  # ===========================================================================
+  # write_document
+  # ===========================================================================
+  - id: wd-fill-my-cv
+    message: "fill my CV"
+    kind: request
+    intent: write_document
+    note: "named by kind only; two English CV templates, so the app must ask"
+    expected:
+      template: null
+      options: ["CV (modern)", "CV (classic)"]
+
+  - id: wd-cover-letter-blom
+    message: "write me a cover letter for a junior accountant job at BLOM Bank"
+    kind: request
+    intent: write_document
+    note: "template + brief in one sentence"
+    expected:
+      template: "Cover letter"
+      brief: "a junior accountant job at BLOM Bank"
+
+  - id: wd-fyp-gym
+    message: "I need an FYP proposal about a mobile app for a gym"
+    kind: request
+    intent: write_document
+    note: "'I need' + abbreviation"
+    expected:
+      template: "FYP proposal"
+      brief: "a mobile app for a gym"
+
+  - id: wd-cert-lina
+    message: "make a certificate for Lina Saad, she finished the Python course with distinction"
+    kind: request
+    intent: write_document
+    note: "one person = write_document, not fill_from_list"
+    expected:
+      template: "Course certificate"
+      brief: "Lina Saad, she finished the Python course with distinction"
+
+  - id: wd-cpp-chess
+    message: "fill the c++ template for my chess engine project"
+    kind: request
+    intent: write_document
+    note: "partial, lowercase template name"
+    expected:
+      template: "C++ Project Template"
+      brief: "my chess engine project"
+
+  - id: wd-java-library-system
+    message: "java proposal for a library management system"
+    kind: request
+    intent: write_document
+    note: "no verb; partial name; 'library' is the topic, not the app's library"
+    expected:
+      template: "Java Project Proposal"
+      brief: "a library management system"
+
+  - id: wd-nda-missing
+    message: "write me an NDA"
+    kind: request
+    intent: write_document
+    note: "no NDA template exists; must not pick a random template"
+    expected:
+      template: null
+
+  - id: wd-report-template-ambiguous
+    message: "fill my report template for the gym app"
+    kind: request
+    intent: write_document
+    note: "by kind; one Report-category template plus an uncategorised Arabic report"
+    expected:
+      template: null
+      options: ["Internship report", "تقرير عن التنوع السكاني في لبنان"]
+      brief: "the gym app"
+
+  - id: wd-letter-by-category
+    message: "use my letter template to write to the landlord about the broken heater"
+    kind: request
+    intent: write_document
+    note: "by category: the only Letter template is named 'Cover letter'"
+    expected:
+      template: "Cover letter"
+      brief: "to the landlord about the broken heater"
+
+  - id: wd-typo-internship
+    message: "fill the tempalte inmternship report"
+    kind: request
+    intent: write_document
+    note: "typos; nothing attached, so it's the library template"
+    expected:
+      template: "Internship report"
+
+  - id: wd-project-proposal-ambiguous
+    message: "write me a project proposal"
+    kind: request
+    intent: write_document
+    note: "two proposal templates match"
+    expected:
+      template: null
+      options: ["FYP proposal", "Java Project Proposal"]
+
+  - id: wd-classic-cv-spinneys
+    message: "the classic cv pls. new job: sales manager at Spinneys since May"
+    kind: request
+    intent: write_document
+    note: "no verb; partial name; the brief is a note-style fragment"
+    expected:
+      template: "CV (classic)"
+      brief: "new job: sales manager at Spinneys since May"
+
+  - id: wd-voice-internship-blom
+    message: "okay so I need you to write my internship report I did my internship at BLOM bank in the IT department for two months comma make it sound professional"
+    kind: request
+    intent: write_document
+    note: "voice-typed run-on with spoken punctuation"
+    expected:
+      template: "Internship report"
+      brief: "my internship at BLOM bank in the IT department for two months"
+
+  - id: wd-business-plan-missing
+    message: "write me a business plan for a small coffee shop in Beirut"
+    kind: request
+    intent: write_document
+    note: "no business-plan template; must not force an unrelated one"
+    expected:
+      template: null
+      brief: "a small coffee shop in Beirut"
+
+  - id: wd-arabizi-modern
+    message: "baddi 3abbe el cv el modern"
+    kind: request
+    intent: write_document
+    note: "Arabizi 'I want to fill the modern CV'"
+    expected:
+      template: "CV (modern)"
+
+  - id: wd-ar-sivi
+    message: "عبّيلي السي في"
+    kind: request
+    intent: write_document
+    note: "Lebanese 'fill my CV'; three CV templates incl. the Arabic one"
+    expected:
+      template: null
+      options: ["CV (modern)", "CV (classic)", "السيرة الذاتية"]
+
+  - id: wd-ar-diversity-tripoli
+    message: "بدي تقرير عن التنوع السكاني بطرابلس على نفس قالب تقرير لبنان"
+    kind: request
+    intent: write_document
+    note: "template named by its topic; the new topic is the brief"
+    expected:
+      template: "تقرير عن التنوع السكاني في لبنان"
+      brief: "التنوع السكاني بطرابلس"
+
+  - id: wd-ar-msa-arabic-cv
+    message: "أريد كتابة سيرة ذاتية باللغة العربية"
+    kind: request
+    intent: write_document
+    note: "MSA; 'in Arabic' picks the Arabic CV"
+    expected:
+      template: "السيرة الذاتية"
+
+  - id: wd-ar-cert-rami
+    message: "اعمللي شهادة لرامي حداد إنو خلّص دورة الإكسل"
+    kind: request
+    intent: write_document
+    note: "certificate for one person; Rami also appears in a contract"
+    expected:
+      template: "Course certificate"
+      brief: "رامي حداد إنو خلّص دورة الإكسل"
+
+  - id: wd-ar-msa-cover-anghami
+    message: "اكتب لي رسالة تغطية لوظيفة مهندس برمجيات في شركة أنغامي"
+    kind: request
+    intent: write_document
+    note: "MSA term for cover letter ('رسالة تغطية')"
+    expected:
+      template: "Cover letter"
+      brief: "وظيفة مهندس برمجيات في شركة أنغامي"
+
+  - id: wd-trap-cv-needs-updating
+    message: "my CV needs updating with my new job"
+    kind: trap
+    intent: write_document
+    note: "indirect, no verb aimed at the app; two CV templates"
+    expected:
+      template: null
+      options: ["CV (modern)", "CV (classic)"]
+      brief: "my new job"
+
+  - id: wd-trap-lease-agreement
+    message: "write a lease agreement for my apartment in Hamra"
+    kind: trap
+    intent: write_document
+    note: "a lease DOCUMENT exists but there is no lease template"
+    expected:
+      template: null
+      brief: "my apartment in Hamra"
+
+  - id: wd-trap-help-with-fyp
+    message: "can you help me with my FYP proposal? it's about a mobile app for a gym"
+    kind: trap
+    intent: write_document
+    note: "'help me with' could read as advice; with a brief, filling the template is the help"
+    expected:
+      template: "FYP proposal"
+      brief: "a mobile app for a gym"
+
+  - id: wd-trap-cert-statement
+    message: "Karim Nassar finished the Excel course, he needs his certificate"
+    kind: trap
+    intent: write_document
+    note: "a statement with no verb aimed at the app"
+    expected:
+      template: "Course certificate"
+      brief: "Karim Nassar finished the Excel course"
+
+  - id: wd-fu-attached-gym
+    message: "fill it with a mobile app project about a gym"
+    kind: follow_up
+    intent: write_document
+    note: "'it' = the attached file, NOT the library's Internship report"
+    context:
+      attached: ["Template_InternshipReport_2026.docx"]
+      history:
+        - {role: user, content: "can you read this template?"}
+        - {role: assistant, content: "Yes. It's an internship report template with sections for Company overview, Tasks and responsibilities, Skills gained and Conclusion, plus fields for student name, supervisor and dates."}
+    expected:
+      template: "@attached:Template_InternshipReport_2026.docx"
+      brief: "a mobile app project about a gym"
+
+  - id: wd-fu-attached-typo
+    message: "fill the tempalte inmternship report"
+    kind: follow_up
+    intent: write_document
+    note: "typos, and the library has a same-kind template; the attached one was just read"
+    context:
+      attached: ["Template_InternshipReport_2026.docx"]
+      history:
+        - {role: user, content: "can you read this template?"}
+        - {role: assistant, content: "Yes. It's an internship report template with sections for Company overview, Tasks and responsibilities, Skills gained and Conclusion, plus fields for student name, supervisor and dates."}
+    expected:
+      template: "@attached:Template_InternshipReport_2026.docx"
+
+  - id: wd-fu-attached-send
+    message: "use this template for my gym app and send it to me"
+    kind: follow_up
+    intent: write_document
+    note: "fill + send back; the action is write_document, 'send' must not win"
+    context:
+      attached: ["Template_InternshipReport_2026.docx"]
+      history:
+        - {role: user, content: "here's the template my university gave us"}
+        - {role: assistant, content: "Got it. It's an internship report template: cover page, Company overview, Tasks, Skills gained, Conclusion."}
+    expected:
+      template: "@attached:Template_InternshipReport_2026.docx"
+      brief: "my gym app"
+
+  - id: wd-fu-attached-long
+    message: "make a mobile app for a gym and fill this template and send it back so I can download it"
+    kind: follow_up
+    intent: write_document
+    note: "'make a mobile app' is the topic, not a task; fill + send back"
+    context:
+      attached: ["Proposal_Template_Dept_CS.docx"]
+    expected:
+      template: "@attached:Proposal_Template_Dept_CS.docx"
+      brief: "a mobile app for a gym"
+
+  - id: wd-fu-ar-attached
+    message: "عبّيلي ياه عن تطبيق موبايل لنادي رياضي"
+    kind: follow_up
+    intent: write_document
+    note: "Lebanese 'fill it for me about a mobile app for a gym'; 'ياه' = the attached file"
+    context:
+      attached: ["Template_InternshipReport_2026.docx"]
+      history:
+        - {role: user, content: "شو في بهالملف؟"}
+        - {role: assistant, content: "هيدا قالب تقرير تدريب، فيه: نبذة عن الشركة، المهام، المهارات المكتسبة، والخاتمة."}
+    expected:
+      template: "@attached:Template_InternshipReport_2026.docx"
+      brief: "تطبيق موبايل لنادي رياضي"
+
+  - id: wd-fu-modern-one
+    message: "the modern one"
+    kind: follow_up
+    intent: write_document
+    note: "fragment answering 'which template?'"
+    context:
+      history:
+        - {role: user, content: "fill my CV with my new job at Touch"}
+        - {role: assistant, content: "You have two CV templates: CV (modern) and CV (classic). Which one should I use?"}
+    expected:
+      template: "CV (modern)"
+      brief: "my new job at Touch"
+
+  - id: wd-fu-other-one
+    message: "no, the other one"
+    kind: follow_up
+    intent: write_document
+    note: "'the other one' = the CV template not used"
+    context:
+      history:
+        - {role: user, content: "update my cv, I'm now a data analyst at Alfa"}
+        - {role: assistant, content: "Done. I filled CV (modern) with your new role: Ahmad_CV_modern.docx"}
+    expected:
+      template: "CV (classic)"
+      brief: "I'm now a data analyst at Alfa"
+
+  - id: wd-fu-do-it
+    message: "do it"
+    kind: follow_up
+    intent: write_document
+    note: "bare confirmation; the attached template, not the library's FYP proposal"
+    context:
+      attached: ["FYP_Template_LAU.docx"]
+      history:
+        - {role: user, content: "this is my uni's FYP template. my project is a mobile app for gyms"}
+        - {role: assistant, content: "Got it. The template has Title, Abstract, Objectives, Methodology and Timeline. Want me to fill it with your gym app project?"}
+    expected:
+      template: "@attached:FYP_Template_LAU.docx"
+      brief: "a mobile app for gyms"
+
+  - id: wd-fu-answer-clarification
+    message: "GymBuddy, an app to book gym classes and track workouts"
+    kind: follow_up
+    intent: write_document
+    note: "looks like a statement; it answers the clarifying question"
+    context:
+      history:
+        - {role: user, content: "fill the FYP proposal for me"}
+        - {role: assistant, content: "Sure. What is your project about?"}
+    expected:
+      template: "FYP proposal"
+      brief: "GymBuddy, an app to book gym classes and track workouts"
+
+  - id: wd-fu-second-in-list
+    message: "fill the second one, I'm a nurse at AUBMC now"
+    kind: follow_up
+    intent: write_document
+    note: "ordinal reference into the listed templates"
+    context:
+      history:
+        - {role: user, content: "what templates do I have?"}
+        - {role: assistant, content: "You have 10 templates: 1. CV (modern) 2. CV (classic) 3. Cover letter 4. Internship report 5. FYP proposal 6. Course certificate 7. C++ Project Template 8. Java Project Proposal 9. تقرير عن التنوع السكاني في لبنان 10. السيرة الذاتية"}
+    expected:
+      template: "CV (classic)"
+      brief: "I'm a nurse at AUBMC now"
+
+  - id: wd-fu-ar-arabic-one
+    message: "يلي بالعربي"
+    kind: follow_up
+    intent: write_document
+    note: "'the one in Arabic' among the offered CVs"
+    context:
+      history:
+        - {role: user, content: "اعمللي سي في جديدة"}
+        - {role: assistant, content: "أي قالب بدك: CV (modern) ولا CV (classic) ولا السيرة الذاتية؟"}
+    expected:
+      template: "السيرة الذاتية"
+
+  - id: wd-fu-attached-vs-library
+    message: "ok then use my saved one instead, for the Murex internship"
+    kind: follow_up
+    intent: write_document
+    note: "explicitly the library template, not the attached file"
+    context:
+      attached: ["Template_InternshipReport_2026.docx"]
+      history:
+        - {role: user, content: "is this the same as my internship report template?"}
+        - {role: assistant, content: "Not quite. The attached one adds a Weekly log and a Supervisor evaluation section; your saved Internship report template doesn't have those."}
+    expected:
+      template: "Internship report"
+      brief: "the Murex internship"
+
+  # ===========================================================================
+  # design_template
+  # ===========================================================================
+  - id: dt-invoice
+    message: "make me a new template for invoices"
+    kind: request
+    intent: design_template
+    note: "direct; Invoice is a document category, not a template"
+    expected:
+      category: Invoice
+
+  - id: dt-nda-reusable
+    message: "I need a reusable NDA template"
+    kind: request
+    intent: design_template
+    note: "'reusable' marks a template, not one NDA"
+    expected:
+      category: Contract
+
+  - id: dt-minutes-monthly
+    message: "create a template for meeting minutes that I can use every month"
+    kind: request
+    intent: design_template
+    note: "minutes documents exist; a minutes template doesn't"
+
+  - id: dt-quotation-logo
+    message: "design a quotation template with space for my logo at the top"
+    kind: request
+    intent: design_template
+    note: "layout detail in the request"
+
+  - id: dt-rental-contract
+    message: "can you build me a rental agreement template? I rent out 3 flats"
+    kind: request
+    intent: design_template
+    note: "a lease document exists, a lease template doesn't"
+    expected:
+      category: Contract
+
+  - id: dt-typo-receipts
+    message: "desing a templete for reciepts"
+    kind: request
+    intent: design_template
+    note: "three typos"
+
+  - id: dt-attendance-cert
+    message: "I want a certificate of attendance template, not the course one"
+    kind: request
+    intent: design_template
+    note: "the existing Course certificate is explicitly excluded"
+
+  - id: dt-purchase-order
+    message: "set up a purchase order template for me"
+    kind: request
+    intent: design_template
+    note: "'set up' is not a setting"
+
+  - id: dt-ar-invoice
+    message: "صمّملي قالب فاتورة"
+    kind: request
+    intent: design_template
+    note: "Lebanese 'design me an invoice template'"
+    expected:
+      category: Invoice
+
+  - id: dt-ar-employment-contract
+    message: "بدي قالب جديد لعقود العمل، كل ما وظّفت حدا بعبّيه"
+    kind: request
+    intent: design_template
+    note: "an employment contract document exists, a reusable template doesn't; 'بعبّيه' (I fill it) is future"
+    expected:
+      category: Contract
+
+  - id: dt-ar-msa-recommendation
+    message: "أنشئ قالباً جديداً لرسالة توصية"
+    kind: request
+    intent: design_template
+    note: "MSA; a Letter template other than Cover letter"
+    expected:
+      category: Letter
+
+  - id: dt-trap-python-like-cpp
+    message: "make a template for python projects like the c++ one"
+    kind: trap
+    intent: design_template
+    note: "names an existing template as a model; the new one doesn't exist"
+
+  - id: dt-trap-progress-report
+    message: "I need a template for weekly progress reports to my FYP supervisor"
+    kind: trap
+    intent: design_template
+    note: "mentions FYP, but FYP proposal is a different document"
+    expected:
+      category: Report
+
+  - id: dt-trap-invoice-if-not
+    message: "do I have an invoice template? if not make one"
+    kind: trap
+    intent: design_template
+    note: "starts as a list question; the end goal is a new template (none exists)"
+    expected:
+      category: Invoice
+
+  - id: dt-fu-yes-make-one
+    message: "yes make one"
+    kind: follow_up
+    intent: design_template
+    note: "confirms designing, after write_document found no template"
+    context:
+      history:
+        - {role: user, content: "write me an NDA"}
+        - {role: assistant, content: "You don't have an NDA template. I can design a new NDA template for you, or you can attach one you already use."}
+
+  - id: dt-fu-ar-yalla
+    message: "إيه يلا"
+    kind: follow_up
+    intent: design_template
+    note: "Lebanese 'yes, go'; confirms the offer to design"
+    context:
+      history:
+        - {role: user, content: "بدي اعمل عرض سعر لزبون"}
+        - {role: assistant, content: "ما عندك قالب لعرض الأسعار. بدك صمّملك واحد؟"}
+
+  # ===========================================================================
+  # list_templates
+  # ===========================================================================
+  - id: lt-what-templates
+    message: "what templates do I have?"
+    kind: request
+    intent: list_templates
+    note: "direct question"
+
+  - id: lt-show-my-templates
+    message: "show my templates"
+    kind: request
+    intent: list_templates
+    note: "in the chat; 'open the templates library' would be open_screen"
+
+  - id: lt-list-bare
+    message: "list templates"
+    kind: request
+    intent: list_templates
+    note: "two words"
+
+  - id: lt-which-cv
+    message: "which CV templates are there?"
+    kind: request
+    intent: list_templates
+    note: "filtered by kind; must not start a CV"
+
+  - id: lt-arabic-any
+    message: "any arabic templates?"
+    kind: request
+    intent: list_templates
+    note: "filtered by language; must not switch the language"
+
+  - id: lt-what-can-i-fill
+    message: "what can i fill?"
+    kind: request
+    intent: list_templates
+    note: "'fill' could pull toward write_document"
+
+  - id: lt-typo
+    message: "templats?"
+    kind: request
+    intent: list_templates
+    note: "one misspelled word"
+
+  - id: lt-proposal-any
+    message: "is there a template for proposals?"
+    kind: request
+    intent: list_templates
+    note: "two proposal templates; listing them is the answer"
+
+  - id: lt-ar-shu-3ndi
+    message: "شو عندي قوالب؟"
+    kind: request
+    intent: list_templates
+    note: "Lebanese 'what templates do I have?'"
+
+  - id: lt-ar-farjini
+    message: "فرجيني القوالب يلي عندي"
+    kind: request
+    intent: list_templates
+    note: "'show me' could pull toward open_screen"
+
+  - id: lt-ar-msa
+    message: "ما هي القوالب المتوفرة لدي؟"
+    kind: request
+    intent: list_templates
+    note: "MSA"
+
+  - id: lt-arabizi
+    message: "shu 3ande templates?"
+    kind: request
+    intent: list_templates
+    note: "Arabizi"
+
+  - id: lt-trap-have-cover-letter
+    message: "do I have a template for a cover letter?"
+    kind: trap
+    intent: list_templates
+    note: "yes/no about one template; must not start the Cover letter"
+
+  - id: lt-trap-what-can-you-write
+    message: "what kinds of documents can you write for me?"
+    kind: trap
+    intent: list_templates
+    note: "sounds like a capability question; the honest answer is the template list"
+
+  - id: lt-fu-and-arabic
+    message: "and in arabic?"
+    kind: follow_up
+    intent: list_templates
+    note: "fragment extending the previous template question"
+    context:
+      history:
+        - {role: user, content: "do I have a CV template?"}
+        - {role: assistant, content: "Yes: CV (modern) and CV (classic)."}
+
+  # ===========================================================================
+  # extract_template
+  # ===========================================================================
+  - id: ext-empty-fyp
+    message: "give me the empty FYP proposal template"
+    kind: request
+    intent: extract_template
+    note: "'empty' marks the template file, not a filled document"
+    expected:
+      template: "FYP proposal"
+
+  - id: ext-blank-cover-cousin
+    message: "I want the blank cover letter file to send to my cousin"
+    kind: request
+    intent: extract_template
+    note: "'blank' + for someone else to fill"
+    expected:
+      template: "Cover letter"
+
+  - id: ext-download-cpp
+    message: "download the C++ project template"
+    kind: request
+    intent: extract_template
+    note: "'download' a template = its own file"
+    expected:
+      template: "C++ Project Template"
+
+  - id: ext-java-file
+    message: "get me the java proposal template file"
+    kind: request
+    intent: extract_template
+    note: "partial name"
+    expected:
+      template: "Java Project Proposal"
+
+  - id: ext-cv-modern-edit-word
+    message: "I need the original CV (modern) file, empty, so I can change the design in Word"
+    kind: request
+    intent: extract_template
+    note: "exact name in the message; not write_document"
+    expected:
+      template: "CV (modern)"
+
+  - id: ext-internship-desktop
+    message: "save the internship report template to my desktop"
+    kind: request
+    intent: extract_template
+    note: "destination folder"
+    expected:
+      template: "Internship report"
+      folder: Desktop
+
+  - id: ext-copy-classic
+    message: "can I have a copy of the classic cv template?"
+    kind: request
+    intent: extract_template
+    note: "question form"
+    expected:
+      template: "CV (classic)"
+
+  - id: ext-cv-ambiguous
+    message: "give me the empty cv template"
+    kind: request
+    intent: extract_template
+    note: "two English CV templates"
+    expected:
+      template: null
+      options: ["CV (modern)", "CV (classic)"]
+
+  - id: ext-ar-cv
+    message: "بدي ملف قالب السيرة الذاتية فاضي"
+    kind: request
+    intent: extract_template
+    note: "'فاضي' (empty) marks extraction"
+    expected:
+      template: "السيرة الذاتية"
+
+  - id: ext-ar-diversity
+    message: "طلّعلي ملف القالب تبع التنوع السكاني"
+    kind: request
+    intent: extract_template
+    note: "template named by its topic"
+    expected:
+      template: "تقرير عن التنوع السكاني في لبنان"
+
+  - id: ext-ar-msa-cert
+    message: "استخرج قالب شهادة الدورة لأرسله إلى زميلي"
+    kind: request
+    intent: extract_template
+    note: "MSA; 'to send to my colleague' must not become send_file"
+    expected:
+      template: "Course certificate"
+
+  - id: ext-trap-export-fyp
+    message: "export the FYP proposal template so my teammate can fill it in"
+    kind: trap
+    intent: extract_template
+    note: "'export' a template = extract, not a data export"
+    expected:
+      template: "FYP proposal"
+
+  - id: ext-trap-send-empty-cert
+    message: "send me the empty course certificate template"
+    kind: trap
+    intent: extract_template
+    note: "'send me' an EMPTY template = extract_template, not send_file"
+    expected:
+      template: "Course certificate"
+
+  - id: ext-trap-friend-wants
+    message: "my friend wants the same template I use for internship reports, can I give it to him?"
+    kind: trap
+    intent: extract_template
+    note: "question form; the useful move is extracting the file"
+    expected:
+      template: "Internship report"
+
+  - id: ext-fu-java-one
+    message: "the java one"
+    kind: follow_up
+    intent: extract_template
+    note: "fragment answering 'which template?'"
+    context:
+      history:
+        - {role: user, content: "I need a template file for my teammate"}
+        - {role: assistant, content: "Which template would you like the file for?"}
+    expected:
+      template: "Java Project Proposal"
+
+  - id: ext-fu-blank-of-it
+    message: "send me a blank copy of it"
+    kind: follow_up
+    intent: extract_template
+    note: "'it' = the template just described; 'blank' = extract"
+    context:
+      history:
+        - {role: user, content: "what does the course certificate template look like?"}
+        - {role: assistant, content: "It has the student's name, the course title, the date and a signature line, with your logo at the top."}
+    expected:
+      template: "Course certificate"
+
+  # ===========================================================================
+  # add_template
+  # ===========================================================================
+  - id: addt-from-downloads
+    message: "add quotation.docx from my Downloads as a template"
+    kind: request
+    intent: add_template
+    note: "file named by path, not attached"
+    expected:
+      folder: Downloads
+
+  - id: addt-offer-letter-desktop
+    message: "can you add the Word file 'Offer letter.docx' on my desktop to my templates?"
+    kind: request
+    intent: add_template
+    note: "'add ... to my templates' from a folder; not import"
+    expected:
+      folder: Desktop
+
+  - id: addt-own-cv-layout
+    message: "I made my own CV layout in Word, keep it as a template"
+    kind: request
+    intent: add_template
+    note: "file not attached yet; the app should ask for it; mentions CV"
+
+  - id: addt-rami-for-hires
+    message: "use Rami's employment contract as a template for future hires"
+    kind: request
+    intent: add_template
+    note: "a library document becomes a template"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: addt-bare
+    message: "add a template"
+    kind: request
+    intent: add_template
+    note: "no file yet; ask for it"
+
+  - id: addt-ar-msa-documents
+    message: "أضف ملف letterhead.docx من مجلد المستندات كقالب"
+    kind: request
+    intent: add_template
+    note: "MSA with an English file name"
+    expected:
+      folder: Documents
+
+  - id: addt-trap-import-this-template
+    message: "import this template"
+    kind: trap
+    intent: add_template
+    note: "'import' + template = keep it as a template, not a library import"
+    context:
+      attached: ["Quotation_Template.docx"]
+    expected:
+      template: "@attached:Quotation_Template.docx"
+
+  - id: addt-trap-lease-reuse
+    message: "turn the lease into a template I can reuse for other tenants"
+    kind: trap
+    intent: add_template
+    note: "the lease becomes a template; not design_template, not rewrite"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: addt-trap-kickoff-future
+    message: "the kickoff slides should be the starting point for every future kickoff"
+    kind: trap
+    intent: add_template
+    note: "a statement; means keep the deck as a template"
+    expected:
+      document: "Project kickoff slides"
+
+  - id: addt-fu-save-attached
+    message: "save this as a template"
+    kind: follow_up
+    intent: add_template
+    note: "'this' = the attached file"
+    context:
+      attached: ["Invoice_Template_Clinic.docx"]
+    expected:
+      template: "@attached:Invoice_Template_Clinic.docx"
+
+  - id: addt-fu-keep-reuse
+    message: "keep it, I'll reuse it for every new hire"
+    kind: follow_up
+    intent: add_template
+    note: "'keep it' = add as template"
+    context:
+      attached: ["Offer_Letter_Template.docx"]
+      history:
+        - {role: user, content: "this is the offer letter we send to new hires"}
+        - {role: assistant, content: "Thanks. It's a one-page offer letter with placeholders for name, role, salary and start date."}
+    expected:
+      template: "@attached:Offer_Letter_Template.docx"
+
+  - id: addt-fu-my-cv-design
+    message: "this is my own cv design, add it so I can fill it later"
+    kind: follow_up
+    intent: add_template
+    note: "mentions CV and filling later; the action now is keeping it"
+    context:
+      attached: ["My_CV_Design_2026.docx"]
+    expected:
+      template: "@attached:My_CV_Design_2026.docx"
+
+  - id: addt-fu-ar-khalli
+    message: "خلّي هالملف قالب عندي"
+    kind: follow_up
+    intent: add_template
+    note: "Lebanese 'make this file a template for me'"
+    context:
+      attached: ["نموذج_طلب_إجازة.docx"]
+    expected:
+      template: "@attached:نموذج_طلب_إجازة.docx"
+
+  - id: addt-fu-ar-msa
+    message: "أضف هذا الملف إلى القوالب"
+    kind: follow_up
+    intent: add_template
+    note: "MSA"
+    context:
+      attached: ["Monthly_Report_Template.docx"]
+    expected:
+      template: "@attached:Monthly_Report_Template.docx"
+
+  - id: addt-fu-arabizi
+    message: "khalli hayda template 3andak"
+    kind: follow_up
+    intent: add_template
+    note: "Arabizi 'keep this as a template'"
+    context:
+      attached: ["Quotation_Template.docx"]
+    expected:
+      template: "@attached:Quotation_Template.docx"
+
+  # ===========================================================================
+  # fill_from_list
+  # ===========================================================================
+  - id: ffl-interns-downloads
+    message: "I have 30 interns listed in interns.xlsx in Downloads, each one needs an internship report"
+    kind: request
+    intent: fill_from_list
+    note: "'each one' + a sheet = once per row"
+    expected:
+      template: "Internship report"
+      folder: Downloads
+
+  - id: ffl-certs-everyone
+    message: "make certificates for everyone in my attendance sheet"
+    kind: request
+    intent: fill_from_list
+    note: "the sheet is not attached yet"
+    expected:
+      template: "Course certificate"
+
+  - id: ffl-cover-letters-all
+    message: "do cover letters for all the companies on my job-hunt list"
+    kind: request
+    intent: fill_from_list
+    note: "plural + list"
+    expected:
+      template: "Cover letter"
+
+  - id: ffl-graduates-desktop
+    message: "bulk fill the certificate template from graduates_2026.xlsx on my desktop"
+    kind: request
+    intent: fill_from_list
+    note: "'bulk fill'"
+    expected:
+      template: "Course certificate"
+      folder: Desktop
+
+  - id: ffl-typo
+    message: "fil the certifcate for evry name in the excel sheet"
+    kind: request
+    intent: fill_from_list
+    note: "typos"
+    expected:
+      template: "Course certificate"
+
+  - id: ffl-ar-leb-excel
+    message: "عبّيلي الشهادات لكل الطلاب يلي بملف الإكسل"
+    kind: request
+    intent: fill_from_list
+    note: "Lebanese 'fill the certificates for all students in the Excel file'"
+    expected:
+      template: "Course certificate"
+
+  - id: ffl-ar-msa-downloads
+    message: "أنشئ شهادة لكل طالب في ملف students.xlsx الموجود في التنزيلات"
+    kind: request
+    intent: fill_from_list
+    note: "MSA with a file in Downloads"
+    expected:
+      template: "Course certificate"
+      folder: Downloads
+
+  - id: ffl-trap-workshop-certs
+    message: "need certs for the 12 people who did the workshop"
+    kind: trap
+    intent: fill_from_list
+    note: "many people = mail merge, though no list given yet (ask for it)"
+    expected:
+      template: "Course certificate"
+
+  - id: ffl-trap-inline-list
+    message: "fill the cover letter for each of these: Murex, Anghami, BLOM Bank, Touch"
+    kind: trap
+    intent: fill_from_list
+    note: "the list is in the message, not a spreadsheet"
+    expected:
+      template: "Cover letter"
+
+  - id: ffl-fu-students-certs
+    message: "make a certificate for every student in this list"
+    kind: follow_up
+    intent: fill_from_list
+    note: "'this list' = the attached sheet"
+    context:
+      attached: ["students.xlsx"]
+    expected:
+      template: "Course certificate"
+
+  - id: ffl-fu-mail-merge-cover
+    message: "mail merge the cover letter with this csv"
+    kind: follow_up
+    intent: fill_from_list
+    note: "csv here is input, not an export format"
+    context:
+      attached: ["companies.csv"]
+    expected:
+      template: "Cover letter"
+
+  - id: ffl-fu-ar-shehade
+    message: "اعمل شهادة لكل اسم بالجدول"
+    kind: follow_up
+    intent: fill_from_list
+    note: "'a certificate for each name in the table'"
+    context:
+      attached: ["أسماء_المشاركين.xlsx"]
+    expected:
+      template: "Course certificate"
+
+  - id: ffl-fu-now-cover-each
+    message: "now a cover letter for each"
+    kind: follow_up
+    intent: fill_from_list
+    note: "fragment; 'each' = each row described earlier"
+    context:
+      attached: ["clients.xlsx"]
+      history:
+        - {role: user, content: "what's in this?"}
+        - {role: assistant, content: "It's a sheet of 14 companies with contact name, address and the job title you applied for."}
+    expected:
+      template: "Cover letter"
+
+  - id: ffl-fu-cv-per-row
+    message: "one CV per person in this sheet"
+    kind: follow_up
+    intent: fill_from_list
+    note: "per row, but which CV template is open"
+    context:
+      attached: ["team_members.xlsx"]
+    expected:
+      template: null
+      options: ["CV (modern)", "CV (classic)"]
+
+  - id: ffl-fu-fyp-groups
+    message: "can you fill the FYP proposal for each group in the sheet?"
+    kind: follow_up
+    intent: fill_from_list
+    note: "question form; groups = rows"
+    context:
+      attached: ["fyp_groups.xlsx"]
+    expected:
+      template: "FYP proposal"
+
+  # ===========================================================================
+  # restyle
+  # ===========================================================================
+  - id: rs-contract-house-style
+    message: "apply my house style to the employment contract"
+    kind: request
+    intent: restyle
+    note: "direct, uses the feature name"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: rs-loan-offer
+    message: "restyle the bank loan offer"
+    kind: request
+    intent: restyle
+    note: "'restyle' alone, no 'house style'"
+    expected:
+      document: "Bank loan offer"
+
+  - id: rs-march-minutes-company-look
+    message: "make the March board minutes match our company look"
+    kind: request
+    intent: restyle
+    note: "'company look' = house style"
+    expected:
+      document: "Board minutes March 2024"
+
+  - id: rs-q3-before-board
+    message: "give the Q3 report my house style before I send it to the board"
+    kind: request
+    intent: restyle
+    note: "'send it' is the person's later step, not send_file"
+    expected:
+      document: "Quarterly sales report Q3"
+
+  - id: rs-ar-msa-lease
+    message: "طبّق النمط الخاص بي على عقد الإيجار"
+    kind: request
+    intent: restyle
+    note: "MSA 'apply my style to the lease'"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: rs-ar-leb-minutes
+    message: "حطّ الستايل تبعي على محضر اجتماع مجلس الإدارة"
+    kind: request
+    intent: restyle
+    note: "Lebanese with the loanword 'ستايل'"
+    expected:
+      document: "محضر اجتماع مجلس الإدارة"
+
+  - id: rs-ar-msa-organisation-style
+    message: "نسّق عقد العمل وفق الأسلوب المعتمد في مؤسستي"
+    kind: request
+    intent: restyle
+    note: "MSA 'format the employment contract to my organisation's style'; 'نسّق' also means arrange/organize"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: rs-arabizi-invoice
+    message: "7otle l style taba3e 3al invoice"
+    kind: request
+    intent: restyle
+    note: "Arabizi 'put my style on the invoice'"
+    expected:
+      document: "Invoice 2291 - Office supplies"
+
+  - id: rs-trap-match-my-stuff
+    message: "make Rami's contract look like the rest of my stuff"
+    kind: trap
+    intent: restyle
+    note: "indirect; 'look like my stuff' = house style, not rewrite"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: rs-fu-like-my-docs
+    message: "make this look like my other documents"
+    kind: follow_up
+    intent: restyle
+    note: "'this' = attached Word file"
+    context:
+      attached: ["report_draft.docx"]
+    expected:
+      document: "@attached:report_draft.docx"
+
+  - id: rs-fu-fonts-colors
+    message: "put my fonts and colours on this word file"
+    kind: follow_up
+    intent: restyle
+    note: "describes the house style instead of naming it"
+    context:
+      attached: ["proposal_final.docx"]
+    expected:
+      document: "@attached:proposal_final.docx"
+
+  - id: rs-fu-brand
+    message: "brand this doc"
+    kind: follow_up
+    intent: restyle
+    note: "three words, 'brand' as a verb"
+    context:
+      attached: ["memo_hr.docx"]
+    expected:
+      document: "@attached:memo_hr.docx"
+
+  - id: rs-fu-typo
+    message: "restile this docx pls"
+    kind: follow_up
+    intent: restyle
+    note: "typo"
+    context:
+      attached: ["Quarterly_review.docx"]
+    expected:
+      document: "@attached:Quarterly_review.docx"
+
+  - id: rs-fu-ar
+    message: "طبّقلي الستايل تبعي على هالملف"
+    kind: follow_up
+    intent: restyle
+    note: "Lebanese; 'this file' = attached"
+    context:
+      attached: ["تقرير_الربع_الثالث.docx"]
+    expected:
+      document: "@attached:تقرير_الربع_الثالث.docx"
+
+  - id: rs-fu-same-to-lease
+    message: "do the same to the lease"
+    kind: follow_up
+    intent: restyle
+    note: "'the same' = the previous restyle"
+    context:
+      history:
+        - {role: user, content: "apply my house style to Rami's contract"}
+        - {role: assistant, content: "Done. Saved as 'Employment contract - Rami Haddad (house style).docx'."}
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  # ===========================================================================
+  # setting
+  # ===========================================================================
+  - id: set-dark
+    message: "dark mode"
+    kind: request
+    intent: setting
+    note: "two words"
+    expected:
+      setting: theme
+      value: dark
+
+  - id: set-light-polite
+    message: "switch to the light theme please"
+    kind: request
+    intent: setting
+    note: "direct"
+    expected:
+      setting: theme
+      value: light
+
+  - id: set-lang-ar
+    message: "change the app language to Arabic"
+    kind: request
+    intent: setting
+    note: "says 'app language', so the interface"
+    expected:
+      setting: language
+      value: ar
+
+  - id: set-too-dark
+    message: "too dark, i cant read anything"
+    kind: request
+    intent: setting
+    note: "complaint implies the light theme"
+    expected:
+      setting: theme
+      value: light
+
+  - id: set-english-colleague
+    message: "put the interface back in English, my colleague doesn't read Arabic"
+    kind: request
+    intent: setting
+    note: "reason given; 'Arabic' must not win"
+    expected:
+      setting: language
+      value: en
+
+  - id: set-typo
+    message: "dakr mode pls"
+    kind: request
+    intent: setting
+    note: "typo"
+    expected:
+      setting: theme
+      value: dark
+
+  - id: set-switch-theme
+    message: "switch theme"
+    kind: request
+    intent: setting
+    note: "toggle, value not given"
+    expected:
+      setting: theme
+
+  - id: set-ar-leb-arabic
+    message: "حوّل البرنامج للعربي"
+    kind: request
+    intent: setting
+    note: "'حوّل' (convert/switch) the program to Arabic; not a conversion"
+    expected:
+      setting: language
+      value: ar
+
+  - id: set-ar-leb-english
+    message: "بدي الواجهة بالإنكليزي"
+    kind: request
+    intent: setting
+    note: "Lebanese 'I want the interface in English' typed in Arabic"
+    expected:
+      setting: language
+      value: en
+
+  - id: set-ar-dark
+    message: "خلّي الشاشة غامقة"
+    kind: request
+    intent: setting
+    note: "Lebanese 'make the screen dark'"
+    expected:
+      setting: theme
+      value: dark
+
+  - id: set-ar-msa-language
+    message: "غيّر لغة الواجهة إلى العربية"
+    kind: request
+    intent: setting
+    note: "MSA"
+    expected:
+      setting: language
+      value: ar
+
+  - id: set-ar-msa-light
+    message: "فعّل الوضع الفاتح"
+    kind: request
+    intent: setting
+    note: "MSA 'turn on light mode'"
+    expected:
+      setting: theme
+      value: light
+
+  - id: set-trap-white-bg
+    message: "the white background is killing my eyes at night"
+    kind: trap
+    intent: setting
+    note: "complaint, no command; implies dark"
+    expected:
+      setting: theme
+      value: dark
+
+  - id: set-trap-dad-arabic
+    message: "my dad only reads arabic, can you switch everything to arabic for him?"
+    kind: trap
+    intent: setting
+    note: "could read as translating documents; it's the interface"
+    expected:
+      setting: language
+      value: ar
+
+  - id: set-trap-translate-app
+    message: "translate the app to arabic"
+    kind: trap
+    intent: setting
+    note: "'translate' = interface language, not translating text"
+    expected:
+      setting: language
+      value: ar
+
+  - id: set-fu-back-to-light
+    message: "hmm go back to light"
+    kind: follow_up
+    intent: setting
+    note: "'go back' after a theme change; not undo_organize"
+    context:
+      history:
+        - {role: user, content: "dark mode"}
+        - {role: assistant, content: "Switched to the dark theme."}
+    expected:
+      setting: theme
+      value: light
+
+  # ===========================================================================
+  # open_document
+  # ===========================================================================
+  - id: od-lease
+    message: "open the lease"
+    kind: request
+    intent: open_document
+    note: "direct"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: od-rami
+    message: "open Rami's contract"
+    kind: request
+    intent: open_document
+    note: "by person's name"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: od-kickoff-show
+    message: "show me the kickoff slides"
+    kind: request
+    intent: open_document
+    note: "'show me' a document by name = open it"
+    expected:
+      document: "Project kickoff slides"
+
+  - id: od-pull-up-march
+    message: "pull up the board minutes from March"
+    kind: request
+    intent: open_document
+    note: "'pull up'; the month picks the English minutes"
+    expected:
+      document: "Board minutes March 2024"
+
+  - id: od-loan-thing
+    message: "open the loan thing from the bank"
+    kind: request
+    intent: open_document
+    note: "vague name"
+    expected:
+      document: "Bank loan offer"
+
+  - id: od-typo-invoice
+    message: "opne the office supplies invoice"
+    kind: request
+    intent: open_document
+    note: "typo"
+    expected:
+      document: "Invoice 2291 - Office supplies"
+
+  - id: od-ambiguous-minutes
+    message: "open the minutes"
+    kind: request
+    intent: open_document
+    note: "two minutes documents; should ask which, not guess"
+
+  - id: od-ambiguous-contract
+    message: "I wanna look at the contract"
+    kind: request
+    intent: open_document
+    note: "lease and employment contract both match; should ask"
+
+  - id: od-ar-msa-lease
+    message: "افتح عقد الإيجار"
+    kind: request
+    intent: open_document
+    note: "MSA"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: od-ar-arabic-minutes
+    message: "افتحلي محضر اجتماع مجلس الإدارة"
+    kind: request
+    intent: open_document
+    note: "exact Arabic title; the English minutes mean the same words"
+    expected:
+      document: "محضر اجتماع مجلس الإدارة"
+
+  - id: od-trap-can-i-see
+    message: "can I see invoice 2291?"
+    kind: trap
+    intent: open_document
+    note: "question form; wants the document, not an amount"
+    expected:
+      document: "Invoice 2291 - Office supplies"
+
+  - id: od-trap-let-me-read
+    message: "let me read Rami's contract myself"
+    kind: trap
+    intent: open_document
+    note: "no 'open' word; 'read' could pull toward ask"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: od-trap-ar-march-2024
+    message: "افتحلي محضر اجتماع آذار ٢٠٢٤"
+    kind: trap
+    intent: open_document
+    note: "Arabic message, but March 2024 is the English document"
+    expected:
+      document: "Board minutes March 2024"
+
+  - id: od-fu-first-one
+    message: "open the first one"
+    kind: follow_up
+    intent: open_document
+    note: "ordinal into search results"
+    context:
+      history:
+        - {role: user, content: "find contracts"}
+        - {role: assistant, content: "Found 2 documents: 1. Lease agreement - Sara Khalil 2. Employment contract - Rami Haddad"}
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: od-fu-arabic-one
+    message: "the arabic one"
+    kind: follow_up
+    intent: open_document
+    note: "fragment; 'arabic' must not become a language setting"
+    context:
+      history:
+        - {role: user, content: "open the board minutes"}
+        - {role: assistant, content: "There are two: Board minutes March 2024 and محضر اجتماع مجلس الإدارة. Which one?"}
+    expected:
+      document: "محضر اجتماع مجلس الإدارة"
+
+  - id: od-fu-ok-open-it
+    message: "ok open it"
+    kind: follow_up
+    intent: open_document
+    note: "'it' = the document the answer came from"
+    context:
+      history:
+        - {role: user, content: "who's the landlord in the lease?"}
+        - {role: assistant, content: "The landlord is Nabil Khoury; the tenant is Sara Khalil."}
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  # ===========================================================================
+  # search
+  # ===========================================================================
+  - id: srch-invoices
+    message: "find all invoices"
+    kind: request
+    intent: search
+    note: "'find all' = a list"
+    expected:
+      query: "invoices"
+      category: Invoice
+
+  - id: srch-loans
+    message: "show me documents about loans"
+    kind: request
+    intent: search
+    note: "'show me documents' = list"
+    expected:
+      query: "loans"
+
+  - id: srch-rami
+    message: "search for rami"
+    kind: request
+    intent: search
+    note: "direct"
+    expected:
+      query: "rami"
+
+  - id: srch-2024
+    message: "anything from 2024?"
+    kind: request
+    intent: search
+    note: "fragment question; result is a list"
+    expected:
+      query: "2024"
+
+  - id: srch-termination
+    message: "docs with the word termination"
+    kind: request
+    intent: search
+    note: "no verb"
+    expected:
+      query: "termination"
+
+  - id: srch-reports
+    message: "show all the reports"
+    kind: request
+    intent: search
+    note: "category as a search"
+    expected:
+      query: "reports"
+      category: Report
+
+  - id: srch-typo
+    message: "saerch kickoff"
+    kind: request
+    intent: search
+    note: "typo"
+    expected:
+      query: "kickoff"
+
+  - id: srch-where-bank-doc
+    message: "where's that document about the bank loan"
+    kind: request
+    intent: search
+    note: "'where's' = locate; could also be open_document"
+    expected:
+      query: "bank loan"
+
+  - id: srch-ar-contracts
+    message: "دورلي على كل العقود"
+    kind: request
+    intent: search
+    note: "Lebanese 'look for all the contracts for me'"
+    expected:
+      query: "العقود"
+      category: Contract
+
+  - id: srch-ar-sara
+    message: "فتّشلي على أي ملف فيه اسم سارة خليل"
+    kind: request
+    intent: search
+    note: "Lebanese; the name is in Arabic letters, titles are in English"
+    expected:
+      query: "سارة خليل"
+
+  - id: srch-ar-msa-loan
+    message: "ابحث عن المستندات التي تذكر القرض"
+    kind: request
+    intent: search
+    note: "MSA"
+    expected:
+      query: "القرض"
+
+  - id: srch-arabizi
+    message: "dawwerle 3al invoices"
+    kind: request
+    intent: search
+    note: "Arabizi 'look for the invoices'"
+    expected:
+      query: "invoices"
+      category: Invoice
+
+  - id: srch-trap-which-docs-mention
+    message: "which documents mention Sara Khalil?"
+    kind: trap
+    intent: search
+    note: "question form but the answer is a list of documents"
+    expected:
+      query: "Sara Khalil"
+
+  - id: srch-trap-anything-rami
+    message: "do I have anything signed by Rami?"
+    kind: trap
+    intent: search
+    note: "yes/no question; the useful answer is the documents"
+    expected:
+      query: "Rami"
+
+  - id: srch-trap-list-office
+    message: "list every document that talks about office supplies"
+    kind: trap
+    intent: search
+    note: "'list' of documents = search, not list_templates"
+    expected:
+      query: "office supplies"
+
+  - id: srch-fu-only-rami
+    message: "just the ones with rami"
+    kind: follow_up
+    intent: search
+    note: "narrows the previous search"
+    context:
+      history:
+        - {role: user, content: "find all contracts"}
+        - {role: assistant, content: "Found 2 documents: Lease agreement - Sara Khalil, Employment contract - Rami Haddad."}
+    expected:
+      query: "rami"
+
+  # ===========================================================================
+  # open_screen
+  # ===========================================================================
+  - id: os-settings
+    message: "open settings"
+    kind: request
+    intent: open_screen
+    note: "direct"
+    expected:
+      screen: settings
+
+  - id: os-templates-library
+    message: "take me to the templates library"
+    kind: request
+    intent: open_screen
+    note: "screen, not list_templates"
+    expected:
+      screen: templates
+
+  - id: os-people-places
+    message: "show the people and places page"
+    kind: request
+    intent: open_screen
+    note: "screen by its label"
+    expected:
+      screen: entities
+
+  - id: os-health
+    message: "open the health check"
+    kind: request
+    intent: open_screen
+    note: "'health' is an app screen"
+    expected:
+      screen: health
+
+  - id: os-saved-searches
+    message: "my saved searches"
+    kind: request
+    intent: open_screen
+    note: "noun phrase only; not a new search"
+    expected:
+      screen: saved_searches
+
+  - id: os-house-style
+    message: "open house style"
+    kind: request
+    intent: open_screen
+    note: "screen, not restyle"
+    expected:
+      screen: house_style
+
+  - id: os-saved-details
+    message: "show me my saved details"
+    kind: request
+    intent: open_screen
+    note: "personal details screen"
+    expected:
+      screen: saved_details
+
+  - id: os-overview
+    message: "go to the overview"
+    kind: request
+    intent: open_screen
+    note: "direct"
+    expected:
+      screen: overview
+
+  - id: os-search-page
+    message: "open the search page"
+    kind: request
+    intent: open_screen
+    note: "the screen, not a search for 'page'"
+    expected:
+      screen: search
+
+  - id: os-ar-settings
+    message: "افتحلي الإعدادات"
+    kind: request
+    intent: open_screen
+    note: "Lebanese"
+    expected:
+      screen: settings
+
+  - id: os-ar-templates-where
+    message: "وين صفحة القوالب؟"
+    kind: request
+    intent: open_screen
+    note: "'where is the templates page?' question form"
+    expected:
+      screen: templates
+
+  - id: os-ar-msa-entities
+    message: "افتح شاشة الأشخاص والأماكن"
+    kind: request
+    intent: open_screen
+    note: "MSA"
+    expected:
+      screen: entities
+
+  - id: os-trap-import-screen
+    message: "open the import screen"
+    kind: trap
+    intent: open_screen
+    note: "names an action but asks for its screen"
+    expected:
+      screen: import
+
+  - id: os-trap-export-menu
+    message: "take me to the export menu, I'll pick the options myself"
+    kind: trap
+    intent: open_screen
+    note: "'export' but the person wants to do it by hand"
+    expected:
+      screen: export
+
+  - id: os-trap-organize-screen
+    message: "I'd rather do the organizing myself, where's that screen?"
+    kind: trap
+    intent: open_screen
+    note: "organize vocabulary; explicitly not organize"
+    expected:
+      screen: organize
+
+  - id: os-trap-needs-review
+    message: "what's waiting in needs review?"
+    kind: trap
+    intent: open_screen
+    note: "question about a queue; the screen shows it"
+    expected:
+      screen: needs_review
+
+  - id: os-trap-change-house-style
+    message: "I want to change my house style to Calibri and navy blue"
+    kind: trap
+    intent: open_screen
+    note: "edits the house style itself, not applying it (restyle)"
+    expected:
+      screen: house_style
+
+  - id: os-fu-settings-then
+    message: "open settings then"
+    kind: follow_up
+    intent: open_screen
+    note: "after a how-to answer"
+    context:
+      history:
+        - {role: user, content: "where do I change the font size?"}
+        - {role: assistant, content: "Font size is in Settings, under Appearance."}
+    expected:
+      screen: settings
+
+  # ===========================================================================
+  # send_file (future)
+  # ===========================================================================
+  - id: sf-lease
+    message: "send me the lease"
+    kind: request
+    intent: send_file
+    note: "the file, not a summary"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: sf-attach-invoice
+    message: "attach the invoice here"
+    kind: request
+    intent: send_file
+    note: "'attach' into the chat"
+    expected:
+      document: "Invoice 2291 - Office supplies"
+
+  - id: sf-kickoff-drop
+    message: "drop the kickoff slides here in the chat so I can save them"
+    kind: request
+    intent: send_file
+    note: "'drop here'"
+    expected:
+      document: "Project kickoff slides"
+
+  - id: sf-q3-boss
+    message: "I need the Q3 report file to forward to my boss"
+    kind: request
+    intent: send_file
+    note: "indirect; 'file' marks the document itself"
+    expected:
+      document: "Quarterly sales report Q3"
+
+  - id: sf-ar-lease
+    message: "ابعتلي عقد الإيجار"
+    kind: request
+    intent: send_file
+    note: "Lebanese 'send me the lease'"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: sf-ar-invoice-here
+    message: "بعتلي الفاتورة هون بالشات"
+    kind: request
+    intent: send_file
+    note: "colloquial spelling 'بعتلي'; 'here in the chat'"
+    expected:
+      document: "Invoice 2291 - Office supplies"
+
+  - id: sf-ar-msa-loan
+    message: "أرسل لي ملف عرض القرض"
+    kind: request
+    intent: send_file
+    note: "MSA"
+    expected:
+      document: "Bank loan offer"
+
+  - id: sf-trap-can-i-download
+    message: "can I download Rami's contract from here?"
+    kind: trap
+    intent: send_file
+    note: "question form; wants the file"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: sf-fu-filled-cv-pdf
+    message: "give me the filled CV as PDF"
+    kind: follow_up
+    intent: send_file
+    note: "'as PDF' could suggest convert; the person wants the file delivered"
+    context:
+      history:
+        - {role: user, content: "fill CV (modern) with my new job at Touch"}
+        - {role: assistant, content: "Done. I filled CV (modern): Ahmad_CV_modern.docx"}
+
+  - id: sf-fu-send-it
+    message: "send it to me"
+    kind: follow_up
+    intent: send_file
+    note: "'it' = the document just opened"
+    context:
+      history:
+        - {role: user, content: "open the lease"}
+        - {role: assistant, content: "Opened Lease agreement - Sara Khalil."}
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: sf-fu-where-download
+    message: "where can I download it?"
+    kind: follow_up
+    intent: send_file
+    note: "question form after a generated document"
+    context:
+      history:
+        - {role: user, content: "write my internship report for the Murex internship"}
+        - {role: assistant, content: "Done. I filled the Internship report: Internship_report_Murex.docx"}
+
+  - id: sf-fu-csv-here
+    message: "send me the csv here too"
+    kind: follow_up
+    intent: send_file
+    note: "'csv' could trigger another export; the file already exists"
+    context:
+      history:
+        - {role: user, content: "export everything as csv"}
+        - {role: assistant, content: "Exported 8 records to Downloads/library.csv."}
+
+  - id: sf-fu-ar-ab3atli
+    message: "ابعتلي ياه"
+    kind: follow_up
+    intent: send_file
+    note: "Lebanese 'send it to me'; 'it' = the filled CV"
+    context:
+      history:
+        - {role: user, content: "عبّيلي السيرة الذاتية بالعربي"}
+        - {role: assistant, content: "خلصت، عبّيت السيرة الذاتية: Ahmad_CV_ar.docx"}
+
+  # ===========================================================================
+  # rewrite_document (future)
+  # ===========================================================================
+  - id: rw-rami-numbered
+    message: "reorganize Rami's contract into clear numbered sections"
+    kind: request
+    intent: rewrite_document
+    note: "'reorganize' one document's content, not the library"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: rw-clean-march-minutes
+    message: "clean up the formatting of the March board minutes"
+    kind: request
+    intent: rewrite_document
+    note: "'formatting' could pull toward restyle"
+    expected:
+      document: "Board minutes March 2024"
+
+  - id: rw-arabic-minutes-structure
+    message: "the arabic minutes are a mess, restructure them into attendees, decisions and action items"
+    kind: request
+    intent: rewrite_document
+    note: "complaint first; new structure given"
+    expected:
+      document: "محضر اجتماع مجلس الإدارة"
+
+  - id: rw-lease-headings
+    message: "make a clean version of the lease with proper headings"
+    kind: request
+    intent: rewrite_document
+    note: "'clean version' = a new copy"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: rw-sales-easier
+    message: "rewrite the sales report so it's easier to read, keep all the numbers"
+    kind: request
+    intent: rewrite_document
+    note: "whole document, not a passage in chat"
+    expected:
+      document: "Quarterly sales report Q3"
+
+  - id: rw-loan-table
+    message: "the loan offer is impossible to follow, can you redo it as a clean document with the terms in a table?"
+    kind: request
+    intent: rewrite_document
+    note: "asks for a document, not a chat answer"
+    expected:
+      document: "Bank loan offer"
+
+  - id: rw-invoice-broken-table
+    message: "tidy up invoice 2291, the table is all broken"
+    kind: request
+    intent: rewrite_document
+    note: "'tidy up' one document, not organize"
+    expected:
+      document: "Invoice 2291 - Office supplies"
+
+  - id: rw-kickoff-to-plan
+    message: "turn the kickoff slides into a proper project plan document"
+    kind: request
+    intent: rewrite_document
+    note: "changes format too, but the point is restructuring the content"
+    expected:
+      document: "Project kickoff slides"
+
+  - id: rw-ar-msa-numbered
+    message: "أعد صياغة عقد العمل في أقسام مرقّمة وواضحة"
+    kind: request
+    intent: rewrite_document
+    note: "MSA"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: rw-trap-organize-lease
+    message: "organize the lease into proper sections with headings"
+    kind: trap
+    intent: rewrite_document
+    note: "'organize' a single document's content = rewrite, not organize the library"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: rw-trap-ar-rattib-minutes
+    message: "رتّبلي محضر الاجتماع بالعربي بشكل أوضح، بعناوين وبنود"
+    kind: trap
+    intent: rewrite_document
+    note: "'رتّبلي' usually means organize; here it restructures one document"
+    expected:
+      document: "محضر اجتماع مجلس الإدارة"
+
+  - id: rw-fu-notes-report
+    message: "turn these notes into a proper report"
+    kind: follow_up
+    intent: rewrite_document
+    note: "'report' could pull toward the Internship report template"
+    context:
+      attached: ["meeting_notes_oct.docx"]
+    expected:
+      document: "@attached:meeting_notes_oct.docx"
+
+  - id: rw-fu-ar-notes
+    message: "رتّبلي هالملاحظات وعملّي منها تقرير مرتّب"
+    kind: follow_up
+    intent: rewrite_document
+    note: "'رتّبلي' + 'تقرير' (report) pull toward organize and write_document"
+    context:
+      attached: ["ملاحظات_المشروع.docx"]
+    expected:
+      document: "@attached:ملاحظات_المشروع.docx"
+
+  # ===========================================================================
+  # convert_document (future)
+  # ===========================================================================
+  - id: cvt-lease-pdf
+    message: "convert the lease to PDF"
+    kind: request
+    intent: convert_document
+    note: "direct; target PDF"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: cvt-minutes-word
+    message: "save the march board minutes as a word file"
+    kind: request
+    intent: convert_document
+    note: "'save as' = conversion; target Word"
+    expected:
+      document: "Board minutes March 2024"
+
+  - id: cvt-q3-ppt
+    message: "turn the Q3 sales report into a PowerPoint"
+    kind: request
+    intent: convert_document
+    note: "target PowerPoint"
+    expected:
+      document: "Quarterly sales report Q3"
+
+  - id: cvt-rami-docx
+    message: "i need rami's contract in docx not pdf"
+    kind: request
+    intent: convert_document
+    note: "no verb; target Word"
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: cvt-kickoff-pdf
+    message: "pdf version of the kickoff deck please"
+    kind: request
+    intent: convert_document
+    note: "noun phrase; target PDF"
+    expected:
+      document: "Project kickoff slides"
+
+  - id: cvt-ar-lease-pdf
+    message: "حوّللي عقد الإيجار لـ PDF"
+    kind: request
+    intent: convert_document
+    note: "Lebanese; target PDF"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: cvt-ar-msa-invoice-word
+    message: "حوّل ملف الفاتورة إلى صيغة وورد"
+    kind: request
+    intent: convert_document
+    note: "MSA; target Word"
+    expected:
+      document: "Invoice 2291 - Office supplies"
+
+  - id: cvt-arabizi-lease
+    message: "7awwel el lease la pdf"
+    kind: request
+    intent: convert_document
+    note: "Arabizi; target PDF"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: cvt-trap-export-slides-pdf
+    message: "export the kickoff slides as a pdf"
+    kind: trap
+    intent: convert_document
+    note: "'export' + a document + pdf = conversion, not a data export"
+    expected:
+      document: "Project kickoff slides"
+
+  - id: cvt-fu-word-to-ppt
+    message: "make this Word file a PowerPoint"
+    kind: follow_up
+    intent: convert_document
+    note: "attached file; target PowerPoint"
+    context:
+      attached: ["Project_Summary.docx"]
+    expected:
+      document: "@attached:Project_Summary.docx"
+
+  - id: cvt-fu-now-pdf
+    message: "now convert it to pdf"
+    kind: follow_up
+    intent: convert_document
+    note: "'it' = the generated cover letter (not in the library)"
+    context:
+      history:
+        - {role: user, content: "write a cover letter for the UNDP project assistant job"}
+        - {role: assistant, content: "Done. I filled the Cover letter: Cover_letter_UNDP.docx"}
+
+  - id: cvt-fu-ar
+    message: "حوّلي هيدا لملف PDF"
+    kind: follow_up
+    intent: convert_document
+    note: "Lebanese; 'this' = attached deck"
+    context:
+      attached: ["عرض_المشروع.pptx"]
+    expected:
+      document: "@attached:عرض_المشروع.pptx"
+
+  # ===========================================================================
+  # Files of every kind, delete, modify, rename, and asking when unclear
+  # (Ali, 2026-11-05: "make the model send files directly, all kinds of files
+  # ... it should recognize what i want create, delete, modify, add etc ... if
+  # something is not clear let it ask"). Written before the rules for them.
+  # ===========================================================================
+  - id: sf-md-lease
+    message: "send me the lease as an md file"
+    kind: request
+    intent: send_file
+    expected:
+      document: "Lease agreement - Sara Khalil"
+      file_format: md
+
+  - id: sf-markdown-board
+    message: "give me the board minutes in markdown"
+    kind: request
+    intent: send_file
+    expected:
+      document: "Board minutes March 2024"
+      file_format: md
+
+  - id: sf-txt-sales
+    message: "send me the sales report as a txt file"
+    kind: trap
+    intent: send_file
+    note: "one document as text, not an export of the Report category"
+    expected:
+      document: "Quarterly sales report Q3"
+      file_format: txt
+
+  - id: sf-html-lease
+    message: "i need the lease as html"
+    kind: request
+    intent: send_file
+    expected:
+      document: "Lease agreement - Sara Khalil"
+      file_format: html
+
+  - id: sf-word-loan
+    message: "can I get the bank loan offer as a word document"
+    kind: request
+    intent: send_file
+    expected:
+      document: "Bank loan offer"
+      file_format: docx
+
+  - id: sf-plain-text-contract
+    message: "download Rami's employment contract as plain text"
+    kind: request
+    intent: send_file
+    expected:
+      document: "Employment contract - Rami Haddad"
+      file_format: txt
+
+  - id: sf-excel-invoice
+    message: "send the invoice 2291 tables to me in excel"
+    kind: request
+    intent: send_file
+    expected:
+      document: "Invoice 2291 - Office supplies"
+      file_format: xlsx
+
+  - id: sf-selected-word
+    message: "send me a word document that has the selected document"
+    kind: request
+    intent: send_file
+    note: "the documents ticked in Documents; Word"
+    expected:
+      file_format: docx
+
+  - id: sf-ar-markdown
+    message: "ابعتلي محضر اجتماع مجلس الإدارة ملف markdown"
+    kind: request
+    intent: send_file
+    expected:
+      document: "محضر اجتماع مجلس الإدارة"
+      file_format: md
+
+  - id: sf-fu-which-loan
+    message: "the loan one"
+    kind: follow_up
+    intent: send_file
+    note: "answers the chat's 'which document?'"
+    context:
+      history:
+        - {role: user, content: "send me a word document of it"}
+        - {role: assistant, content: "Which document should I send? Say its name, or search for it."}
+    expected:
+      document: "Bank loan offer"
+
+  - id: sf-fu-wrap-it-up
+    message: "yes this one wrap it up and send it as a word document"
+    kind: follow_up
+    intent: send_file
+    note: "'this one' = the document the last reply named"
+    context:
+      history:
+        - {role: user, content: "which document talks about the loan?"}
+        - {role: assistant, content: "The document about the loan is Bank loan offer."}
+    expected:
+      document: "Bank loan offer"
+      file_format: docx
+
+  - id: sf-fu-as-md-now
+    message: "now as markdown please"
+    kind: follow_up
+    intent: send_file
+    context:
+      history:
+        - {role: user, content: "send me the lease"}
+        - {role: assistant, content: "Here is Lease agreement - Sara Khalil."}
+    expected:
+      document: "Lease agreement - Sara Khalil"
+      file_format: md
+
+  - id: ask-as-file-facts
+    message: "give me 7 facts about lebanon in a word file"
+    kind: request
+    intent: ask
+    note: "an answer, handed over as a Word file"
+    expected:
+      answer_as: docx
+
+  - id: ask-as-file-summary-md
+    message: "summarize the board minutes and send it as a markdown file"
+    kind: request
+    intent: ask
+    expected:
+      answer_as: md
+
+  - id: ask-as-file-pdf
+    message: "list the payment terms in the loan offer as a pdf"
+    kind: request
+    intent: ask
+    expected:
+      answer_as: pdf
+
+  - id: ask-as-file-txt
+    message: "write the key dates of the lease to a text file"
+    kind: request
+    intent: ask
+    expected:
+      answer_as: txt
+
+  - id: ask-not-file-word
+    message: "what does the word indemnity mean in the contract?"
+    kind: trap
+    intent: ask
+    note: "'word' is not Word"
+    expected:
+      answer_as: null
+
+  - id: del-lease
+    message: "delete the lease"
+    kind: request
+    intent: delete_document
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: del-invoice-library
+    message: "remove the invoice from my library"
+    kind: trap
+    intent: delete_document
+    note: "not undoing an organize"
+    expected:
+      document: "Invoice 2291 - Office supplies"
+
+  - id: del-get-rid
+    message: "get rid of the kickoff slides, I don't need them"
+    kind: request
+    intent: delete_document
+    expected:
+      document: "Project kickoff slides"
+
+  - id: del-ar
+    message: "احذف عقد الإيجار"
+    kind: request
+    intent: delete_document
+
+  - id: del-fu-it
+    message: "ok delete it"
+    kind: follow_up
+    intent: delete_document
+    context:
+      history:
+        - {role: user, content: "open the bank loan offer"}
+        - {role: assistant, content: "Opened Bank loan offer."}
+    expected:
+      document: "Bank loan offer"
+
+  - id: del-selected
+    message: "delete the selected documents"
+    kind: request
+    intent: delete_document
+
+  - id: ask-how-delete
+    message: "how do I delete a document?"
+    kind: trap
+    intent: ask
+
+  - id: ask-lease-removal-clause
+    message: "what does the lease say about removing the tenant?"
+    kind: trap
+    intent: ask
+
+  - id: edit-tenant-name
+    message: "modify the lease and change the tenant name to Ali"
+    kind: request
+    intent: edit_document
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: edit-add-section
+    message: "add a section about payment terms to the lease"
+    kind: trap
+    intent: edit_document
+    note: "a change to a library document, not a template to fill"
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: edit-remove-paragraph
+    message: "remove the last paragraph from the board minutes"
+    kind: trap
+    intent: edit_document
+    note: "removing part of a document, not the document"
+    expected:
+      document: "Board minutes March 2024"
+
+  - id: edit-board-no-change
+    message: "edit my board minutes"
+    kind: request
+    intent: edit_document
+    note: "what to change is asked next"
+    expected:
+      document: "Board minutes March 2024"
+
+  - id: edit-change-in
+    message: "in the loan offer change the interest rate to 6%"
+    kind: request
+    intent: edit_document
+    expected:
+      document: "Bank loan offer"
+
+  - id: edit-replace
+    message: "replace Sara Khalil with Maya Haddad in the lease agreement"
+    kind: request
+    intent: edit_document
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: edit-update-contract
+    message: "update Rami's employment contract: the salary is now 2,400 USD"
+    kind: request
+    intent: edit_document
+    expected:
+      document: "Employment contract - Rami Haddad"
+
+  - id: edit-ar
+    message: "عدّل عقد الإيجار وغيّر اسم المستأجر إلى علي"
+    kind: request
+    intent: edit_document
+
+  - id: edit-fu-what-to-change
+    message: "change the date of the meeting to 4 April"
+    kind: follow_up
+    intent: edit_document
+    note: "answers 'what should I change in ...?'"
+    context:
+      history:
+        - {role: user, content: "edit my board minutes"}
+        - {role: assistant, content: "What should I change in Board minutes March 2024?"}
+    expected:
+      document: "Board minutes March 2024"
+
+  - id: ask-what-changed
+    message: "what changed in the lease compared to last year?"
+    kind: trap
+    intent: ask
+
+  - id: ask-contract-modify-premises
+    message: "can the tenant modify the premises under the lease?"
+    kind: trap
+    intent: ask
+
+  - id: ren-loan
+    message: "rename the loan offer to Loan 2024"
+    kind: request
+    intent: rename_document
+    expected:
+      document: "Bank loan offer"
+      value: "Loan 2024"
+
+  - id: ren-call-it
+    message: "call the kickoff slides 'Kickoff deck' from now on"
+    kind: request
+    intent: rename_document
+    expected:
+      document: "Project kickoff slides"
+      value: "Kickoff deck"
+
+  - id: ren-title
+    message: "change the title of the invoice to Office supplies invoice"
+    kind: request
+    intent: rename_document
+    expected:
+      document: "Invoice 2291 - Office supplies"
+      value: "Office supplies invoice"
+
+  - id: ask-rename-how
+    message: "can I rename documents?"
+    kind: trap
+    intent: ask
+
+  - id: clr-something-lease
+    message: "do something with the lease"
+    kind: request
+    intent: clarify
+    note: "names a document, no action: ask what to do"
+
+  - id: clr-handle-invoice
+    message: "deal with the invoice"
+    kind: request
+    intent: clarify
+
+  - id: clr-the-loan-file
+    message: "the loan offer file"
+    kind: request
+    intent: clarify
+
+  - id: clr-fix-it
+    message: "fix it"
+    kind: follow_up
+    intent: clarify
+    note: "fix what, how?"
+    context:
+      history:
+        - {role: user, content: "open the lease"}
+        - {role: assistant, content: "Opened Lease agreement - Sara Khalil."}
+
+  - id: ask-lease-short
+    message: "the lease?"
+    kind: trap
+    intent: ask
+    note: "a question about it"
+
+  - id: ask-update-me-on
+    message: "update me on the lease"
+    kind: trap
+    intent: ask
+    note: "'update me' is tell me, not a change"
+
+  - id: ask-correct-me
+    message: "correct me if I'm wrong, the lease ends in May"
+    kind: trap
+    intent: ask
+
+  - id: ask-more-detail
+    message: "add more detail to your answer"
+    kind: trap
+    intent: ask
+
+  - id: ask-in-a-word
+    message: "describe the lease in a word"
+    kind: trap
+    intent: ask
+    note: "'in a word' is briefly, not Word"
+    expected:
+      answer_as: null
+
+  - id: exp-selected-csv
+    message: "export the selected documents as csv"
+    kind: trap
+    intent: export
+    expected:
+      scope: selected
+      format: csv
+
+  - id: edit-possessive-clause
+    message: "remove the lease's last clause"
+    kind: request
+    intent: edit_document
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: sf-fu-answer-as-md
+    message: "save it as markdown"
+    kind: follow_up
+    intent: send_file
+    note: "the answer just given, as a file"
+    context:
+      history:
+        - {role: user, content: "what are the key dates in the lease?"}
+        - {role: assistant, content: "The lease starts on 1 May 2024 and ends on 30 April 2025."}
+    expected:
+      answer_as: md
+
+  - id: sf-fu-opened-to-pdf
+    message: "convert it to pdf"
+    kind: follow_up
+    intent: send_file
+    context:
+      history:
+        - {role: user, content: "open the bank loan offer"}
+        - {role: assistant, content: "Opened Bank loan offer."}
+    expected:
+      document: "Bank loan offer"
+      file_format: pdf
+
+  # ===========================================================================
+  # Full access onto actions (Ali, 2026-11-05, task 1): "change the text of that
+  # specific document, change the category, organize this document's content,
+  # change into dark mode, change language, etc."
+  # ===========================================================================
+  - id: cat-change-of
+    message: "change the category of the lease to Contract"
+    kind: request
+    intent: set_category
+    expected:
+      document: "Lease agreement - Sara Khalil"
+      category: Contract
+
+  - id: cat-is-not
+    message: "the loan offer is a letter, not a contract"
+    kind: request
+    intent: set_category
+    expected:
+      document: "Bank loan offer"
+      category: Letter
+
+  - id: cat-move-under
+    message: "move the invoice to the Report category"
+    kind: trap
+    intent: set_category
+    note: "a category, not folders"
+    expected:
+      document: "Invoice 2291 - Office supplies"
+      category: Report
+
+  - id: cat-classify-pointed
+    message: "classify it as an invoice"
+    kind: follow_up
+    intent: set_category
+    context:
+      history:
+        - {role: user, content: "open the kickoff slides"}
+        - {role: assistant, content: "Opened Project kickoff slides."}
+    expected:
+      document: "Project kickoff slides"
+      category: Invoice
+
+  - id: ask-is-a-good-deal
+    message: "the lease is a good deal, isn't it"
+    kind: trap
+    intent: ask
+
+  - id: ask-should-be-cancelled
+    message: "this contract should be cancelled"
+    kind: trap
+    intent: ask
+
+  - id: ask-what-category
+    message: "what category is the lease in?"
+    kind: trap
+    intent: ask
+
+  - id: rw-organize-content
+    message: "organize the content of the board minutes"
+    kind: trap
+    intent: rewrite_document
+    note: "one document's content, not folders"
+    expected:
+      document: "Board minutes March 2024"
+
+  - id: rw-fu-this-content
+    message: "organize this document's content"
+    kind: follow_up
+    intent: rewrite_document
+    context:
+      history:
+        - {role: user, content: "what does the lease say about rent?"}
+        - {role: assistant, content: "Lease agreement - Sara Khalil sets the rent at 1,200 USD a month."}
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: edit-fu-text-of-that
+    message: "change the text of that document: the rent is now 1,300 USD"
+    kind: follow_up
+    intent: edit_document
+    context:
+      history:
+        - {role: user, content: "what does the lease say about rent?"}
+        - {role: assistant, content: "Lease agreement - Sara Khalil sets the rent at 1,200 USD a month."}
+    expected:
+      document: "Lease agreement - Sara Khalil"
+
+  - id: set-change-language
+    message: "change language"
+    kind: request
+    intent: setting
+    note: "which one is asked"
+    expected:
+      setting: language
+
+  - id: set-into-dark
+    message: "change into dark mode"
+    kind: request
+    intent: setting
+    expected:
+      setting: theme
+      value: dark
+
+  - id: cmd-check-health
+    message: "check health again"
+    kind: request
+    intent: run_command
+
+  - id: cmd-tasks-running
+    message: "show me the tasks running"
+    kind: request
+    intent: run_command
+
+  - id: ask-health-of-tenant
+    message: "is the tenant in good health according to the lease?"
+    kind: trap
+    intent: ask
+
+  - id: make-word-doc-listing-facts
+    message: "create me a word document listing 7 facts about lebanon"
+    kind: trap
+    intent: make_document
+    note: "the model writes it (Ali, 2026-11-05: everything made in the chat, no templates)"
+
+  - id: make-pdf-about-history
+    message: "make me a pdf about the history of beirut"
+    kind: trap
+    intent: make_document
+
+  - id: wd-word-doc-template-named
+    message: "write a word document about my internship"
+    kind: trap
+    intent: write_document
+    note: "a template of theirs is that"
+    expected:
+      template: "Internship report"

@@ -1,0 +1,244 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "meeting_notes",
+ "name": "Meeting minutes",
+ "language": "en",
+ "format": "docx",
+ "header": {
+  "title": "{{meeting_title}}",
+  "subtitle": "Meeting minutes",
+  "details": [
+   "{{date}}",
+   "{{time}}",
+   "{{location}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "attendees",
+   "title": "Attendees",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{attendees}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "attendees",
+   "charts": []
+  },
+  {
+   "id": "agenda",
+   "title": "Agenda",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{agenda}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "agenda",
+   "charts": []
+  },
+  {
+   "id": "discussion",
+   "title": "Discussion",
+   "kind": "text",
+   "paragraphs": [
+    "{{discussion}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "decisions",
+   "title": "Decisions",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{decisions}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "decisions",
+   "charts": []
+  },
+  {
+   "id": "action_items",
+   "title": "Action Items",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "Action",
+     "Owner",
+     "Due"
+    ],
+    "rows": [
+     [
+      "{{actions.task}}",
+      "{{actions.owner}}",
+      "{{actions.due}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "actions",
+   "charts": []
+  },
+  {
+   "id": "next_meeting",
+   "title": "Next Meeting",
+   "kind": "text",
+   "paragraphs": [
+    "{{next_meeting}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Georgia",
+  "heading_font": "Cambria",
+  "body_size": 11.5,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.35,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "left",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": true,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F5F7FA"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.2,
+  "margin_bottom": 2.2,
+  "margin_left": 2.5,
+  "margin_right": 2.5,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "meeting_notes",
+ "fill": null,
+ "hints": {
+  "discussion": "write: a short summary of what was discussed, from the notes given",
+  "actions.task": "what is to be done",
+  "actions.owner": "who does it",
+  "actions.due": "by when",
+  "agenda": "a key topic or item to be discussed",
+  "attendees": "name of the person attending the meeting",
+  "decisions": "a key decision made during the meeting",
+  "next_meeting": "write: details about the next meeting (date, time, location)",
+  "meeting_title": "what the meeting was, e.g. Weekly product sync",
+  "actions": "one row per action"
+ }
+}

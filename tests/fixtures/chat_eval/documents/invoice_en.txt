@@ -1,0 +1,5 @@
+INVOICE 2024-902
+
+Billed to: Northwind Trading
+Parts, freight and assembly labour for the Beirut office fit-out.
+Total due: 780 EUR, payable within 30 days of the invoice date.

@@ -1,0 +1,7 @@
+CONTRAT DE PRESTATION DE SERVICES — N° 45
+
+Ce contrat est conclu entre la société Lumière Conseil (le prestataire) et ACME Holding Ltd (le client).
+Le prestataire assure la maintenance informatique du bureau de Beyrouth.
+Le montant est de 1200 EUR par mois, payable à la fin de chaque mois.
+Le contrat prend effet le 1er janvier 2025 pour une durée de deux ans.
+Chaque partie peut résilier le contrat avec un préavis de quatre-vingt-dix jours.

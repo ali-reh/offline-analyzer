@@ -1,0 +1,263 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "memo",
+ "name": "مذكرة داخلية",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "مذكرة داخلية",
+  "subtitle": "{{organization_name}}",
+  "details": [
+   "{{memo_date}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "sender_information",
+   "title": "المعلومات الأساسية",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "المُرسل من",
+     "value": "{{from}}"
+    },
+    {
+     "label": "المُرسل إلى",
+     "value": "{{to}}"
+    },
+    {
+     "label": "التاريخ",
+     "value": "{{date}}"
+    },
+    {
+     "label": "الموضوع",
+     "value": "{{subject}}"
+    }
+   ],
+   "table": {
+    "columns": [
+     "المُرسل من",
+     "المُرسل إلى",
+     "التاريخ",
+     "الموضوع"
+    ],
+    "rows": [
+     [
+      "{{from}}",
+      "{{to}}",
+      "{{date}}",
+      "{{subject}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "body",
+   "title": "المحتوى",
+   "kind": "text",
+   "paragraphs": [
+    "{{body}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "المحتوى"
+    ],
+    "rows": [
+     [
+      "{{body}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "actions_required",
+   "title": "الإجراءات المطلوبة",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{actions}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "الإجراءات المطلوبة"
+    ],
+    "rows": [
+     [
+      "{{actions}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "actions",
+   "charts": []
+  },
+  {
+   "id": "الملاحظات_الإضافية",
+   "title": "الملاحظات الإضافية",
+   "kind": "text",
+   "paragraphs": [
+    "{{additional_notes}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "الملاحظات الإضافية"
+    ],
+    "rows": [
+     [
+      "{{additional_notes}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "التوقيعات",
+   "title": "التوقيعات",
+   "kind": "signature",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [
+    "{{from}}, المُرسل",
+    "{{to}}, المُستلم"
+   ],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Tahoma",
+  "heading_font": "Arial",
+  "body_size": 12.0,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.45,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "justify",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F0F6FF"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.24,
+  "margin_bottom": 2.24,
+  "margin_left": 2.54,
+  "margin_right": 2.54,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "memo",
+ "fill": null,
+ "hints": {
+  "body": "write: the message: what, why, and what readers must do; only facts given",
+  "actions": "اكتب إجراءً مطلوبًا في كل عنصر",
+  "additional_notes": "اكتب أي ملاحظات إضافية هنا",
+  "from": "اسم المُرسل",
+  "to": "اسم المُستلم",
+  "date": "تاريخ إرسال المذكرة",
+  "subject": "عنوان المذكرة",
+  "memo_date": "تاريخ إعداد المذكرة"
+ }
+}

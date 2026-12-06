@@ -1,0 +1,9 @@
+Applicant details (typed from the paper form, 2 October 2026)
+
+Full name: Lina Farah
+Born: 5 May 1999
+Nationality: Lebanese
+Address: 14 Olive Tree Road, Zahle
+Phone: +961 3 555 742
+Email: lina.farah@example.com
+Emergency contact: Samir Farah (brother), +961 3 555 109

@@ -1,0 +1,299 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "internship_report",
+ "name": "تقرير التدريب",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "{{report_title}}",
+  "subtitle": "تقرير التدريب",
+  "details": [
+   "{{student_name}}",
+   "{{university}}",
+   "{{company}}",
+   "{{internship_dates}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "acknowledgements",
+   "title": "الشكر والتقدير",
+   "kind": "text",
+   "paragraphs": [
+    "{{acknowledgements}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "introduction",
+   "title": "المقدمة",
+   "kind": "text",
+   "paragraphs": [
+    "{{introduction}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "about_the_company",
+   "title": "نبذة عن الشركة",
+   "kind": "text",
+   "paragraphs": [
+    "{{company_overview}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "supervision",
+   "title": "المشرفون",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "المشرف",
+     "value": "{{supervisor}}"
+    },
+    {
+     "label": "القسم",
+     "value": "{{department}}"
+    },
+    {
+     "label": "المشرف الأكاديمي",
+     "value": "{{academic_advisor}}"
+    }
+   ],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "tasks_and_responsibilities",
+   "title": "المهام والمسؤوليات",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{tasks}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "tasks",
+   "charts": []
+  },
+  {
+   "id": "skills_gained",
+   "title": "المهارات المكتسبة",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{skills_gained}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "skills_gained",
+   "charts": []
+  },
+  {
+   "id": "challenges",
+   "title": "التحديات",
+   "kind": "text",
+   "paragraphs": [
+    "{{challenges}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "conclusion",
+   "title": "الخاتمة",
+   "kind": "text",
+   "paragraphs": [
+    "{{conclusion}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Tahoma",
+  "heading_font": "Arial",
+  "body_size": 12.0,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.45,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "justify",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5A88",
+  "text_color": null,
+  "table_header_color": "#F5F7FA"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.24,
+  "margin_bottom": 2.24,
+  "margin_left": 2.54,
+  "margin_right": 2.54,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "internship_report",
+ "fill": null,
+ "hints": {
+  "acknowledgements": "write: thanks to the people named",
+  "introduction": "write: the internship: where, when, the role",
+  "company_overview": "write: what the company does, from the facts given",
+  "supervisor": "اسم المشرف في الشركة",
+  "department": "اسم القسم أو الوحدة في الشركة",
+  "academic_advisor": "اسم المشرف الأكاديمي من الجامعة",
+  "tasks": "اذكر هنا المهام التي قمت بها خلال فترة التدريب",
+  "skills_gained": "اذكر هنا المهارات التي اكتسبتها خلال فترة التدريب",
+  "challenges": "write: the challenges named and how they were handled",
+  "conclusion": "write: what the internship taught, 2-3 sentences",
+  "report_title": "e.g. Internship at Cedar Retail"
+ }
+}

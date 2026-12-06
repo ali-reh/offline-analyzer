@@ -1,0 +1,156 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "letter",
+ "name": "Formal letter",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "{{sender_name}}",
+  "subtitle": "",
+  "details": [
+   "{{sender_address}}",
+   "{{sender_email}}",
+   "{{sender_phone}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "recipient",
+   "title": "Recipient",
+   "kind": "text",
+   "paragraphs": [
+    "{{date}}",
+    "{{recipient_name}}",
+    "{{recipient_title}}",
+    "{{recipient_organization}}",
+    "{{recipient_address}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "letter",
+   "title": "Letter",
+   "kind": "text",
+   "paragraphs": [
+    "**Subject:** {{subject}}",
+    "حضرة {{recipient_name}},",
+    "{{body}}",
+    "وتفضلوا بقبول فائق الاحترام،"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "signature",
+   "title": "Signature",
+   "kind": "signature",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [
+    "{{sender_name}}, {{sender_title}}"
+   ],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Tahoma",
+  "heading_font": "Arial",
+  "body_size": 12.0,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.45,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "justify",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F5F5F5"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.2,
+  "margin_bottom": 2.2,
+  "margin_left": 2.5,
+  "margin_right": 2.5,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "letter",
+ "fill": null,
+ "hints": {
+  "sender_name": "who writes",
+  "sender_title": "their role",
+  "sender_address": "their address",
+  "date": "the date",
+  "recipient_name": "who it goes to",
+  "recipient_organization": "their organisation",
+  "subject": "what the letter is about, in a few words",
+  "body": "write: the letter: why you write, the details, what you ask or what happens next; only facts given"
+ }
+}

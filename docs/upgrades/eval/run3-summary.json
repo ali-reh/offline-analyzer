@@ -1,0 +1,58 @@
+{
+ "create": {
+  "run": 100,
+  "passed": 100,
+  "rate": 100.0,
+  "seconds": 466,
+  "failures": []
+ },
+ "fill": {
+  "run": 117,
+  "passed": 117,
+  "rate": 100.0,
+  "seconds": 1276,
+  "failures": []
+ },
+ "edit-styling": {
+  "run": 121,
+  "passed": 121,
+  "rate": 100.0,
+  "seconds": 145,
+  "failures": []
+ },
+ "edit-structure": {
+  "run": 100,
+  "passed": 100,
+  "rate": 100.0,
+  "seconds": 216,
+  "failures": []
+ },
+ "fit": {
+  "run": 104,
+  "passed": 104,
+  "rate": 100.0,
+  "seconds": 42,
+  "failures": []
+ },
+ "chains": {
+  "run": 146,
+  "passed": 146,
+  "rate": 100.0,
+  "seconds": 188,
+  "failures": []
+ },
+ "in-place": {
+  "run": 100,
+  "passed": 100,
+  "rate": 100.0,
+  "seconds": 363,
+  "failures": []
+ },
+ "export": {
+  "run": 100,
+  "passed": 100,
+  "rate": 100.0,
+  "seconds": 119,
+  "failures": []
+ }
+}

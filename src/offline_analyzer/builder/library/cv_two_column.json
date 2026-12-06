@@ -1,0 +1,373 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "cv_two_column",
+ "name": "CV (two columns)",
+ "language": "en",
+ "format": "docx",
+ "header": {
+  "title": "{{full_name}}",
+  "subtitle": "{{headline}}",
+  "details": [
+   "{{location}}",
+   "{{phone}}",
+   "{{email}}",
+   "{{links}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "contact",
+   "title": "Contact",
+   "kind": "pairs",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [
+    {
+     "label": "Email",
+     "value": "{{email}}"
+    },
+    {
+     "label": "Phone",
+     "value": "{{phone}}"
+    },
+    {
+     "label": "Location",
+     "value": "{{location}}"
+    },
+    {
+     "label": "Links",
+     "value": "{{links}}"
+    }
+   ],
+   "table": {
+    "columns": [
+     "Label",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Email",
+      "{{email}}"
+     ],
+     [
+      "Phone",
+      "{{phone}}"
+     ],
+     [
+      "Location",
+      "{{location}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "side",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "skills",
+   "title": "Skills",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{skills}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "side",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "skills",
+   "charts": []
+  },
+  {
+   "id": "languages",
+   "title": "Languages",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{languages}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "Language"
+    ],
+    "rows": [
+     [
+      "{{languages}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "side",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "languages",
+   "charts": []
+  },
+  {
+   "id": "summary",
+   "title": "Summary",
+   "kind": "text",
+   "paragraphs": [
+    "{{summary}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "experience",
+   "title": "Experience",
+   "kind": "entries",
+   "paragraphs": [],
+   "items": [],
+   "entries": [
+    {
+     "title": "{{experience.title}}",
+     "org": "{{experience.company}}",
+     "location": "{{experience.location}}",
+     "dates": "{{experience.dates}}",
+     "text": "",
+     "bullets": [
+      "{{experience.achievements}}"
+     ]
+    }
+   ],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "experience",
+   "charts": []
+  },
+  {
+   "id": "education",
+   "title": "Education",
+   "kind": "entries",
+   "paragraphs": [],
+   "items": [],
+   "entries": [
+    {
+     "title": "{{education.degree}}",
+     "org": "{{education.school}}",
+     "location": "",
+     "dates": "{{education.dates}}",
+     "text": "{{education.details}}",
+     "bullets": []
+    }
+   ],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "education",
+   "charts": []
+  },
+  {
+   "id": "projects",
+   "title": "Projects",
+   "kind": "entries",
+   "paragraphs": [],
+   "items": [],
+   "entries": [
+    {
+     "title": "{{projects.project}}",
+     "org": "",
+     "location": "",
+     "dates": "{{projects.dates}}",
+     "text": "{{projects.description}}",
+     "bullets": [
+      "{{projects.details}}"
+     ]
+    }
+   ],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "projects",
+   "charts": []
+  },
+  {
+   "id": "certifications",
+   "title": "Certifications",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{certifications}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "side",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "certifications",
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Georgia",
+  "heading_font": "Cambria",
+  "body_size": 11.5,
+  "heading_size": 15.0,
+  "title_size": 24.0,
+  "line_height": 1.35,
+  "paragraph_spacing": 4.0,
+  "section_spacing": 12.0,
+  "align": "left",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": true,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "disc",
+  "dividers": true,
+  "compact_entries": false,
+  "accent": "#2E5AAC",
+  "text_color": null,
+  "table_header_color": "#F0F6FF"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 1.5,
+  "margin_bottom": 1.5,
+  "margin_left": 1.5,
+  "margin_right": 1.5,
+  "columns": 2,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [],
+ "source_template": "cv_two_column",
+ "fill": null,
+ "hints": {
+  "summary": "write: 2-3 sentences on who they are and what they offer, from the facts given",
+  "experience.achievements": "what they did and achieved there, one per bullet, as given",
+  "education.details": "option or track, grade, honours, thesis -- if given",
+  "projects.description": "what it is and what it was built with, as given",
+  "projects.details": "its further points as given, one per bullet; else null",
+  "certifications": "one certificate per item, with year if given",
+  "full_name": "the person's full name",
+  "headline": "their job title or target role, e.g. Data Analyst",
+  "email": "email address",
+  "phone": "phone number",
+  "location": "city, country",
+  "links": "every link given (LinkedIn, GitHub, portfolio), as written",
+  "experience": "jobs, newest first",
+  "experience.title": "job title",
+  "experience.company": "employer",
+  "experience.location": "city of that job, only when the sources say where that job was (the person's home city is not the job's); else null",
+  "experience.dates": "e.g. 2021 - Present",
+  "education": "degrees and schools, newest first",
+  "education.degree": "degree and field",
+  "education.school": "school or university",
+  "education.dates": "years",
+  "skills": "as the sources group them, one group per item ('Programming languages: TypeScript, SQL, Python'); one skill per item when they are not grouped",
+  "languages": "one language per item, with level if given",
+  "projects": "every project given, newest first",
+  "projects.dates": "when, only if given; else null",
+  "projects.project": "the project's name"
+ }
+}

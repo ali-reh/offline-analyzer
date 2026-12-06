@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Screens Review</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #1b1f24;
+    --muted: #5b6470;
+    --line: #dde1e6;
+    --accent: #2563a8;
+    --note-bg: #fff6e0;
+    --note-line: #e6c36a;
+    --note-text: #5a4300;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --pin: #d9480f;
+    --pin-text: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111418;
+      --surface: #1a1e24;
+      --text: #e6e9ed;
+      --muted: #9aa3ad;
+      --line: #2c323a;
+      --accent: #6ea8e6;
+      --note-bg: #2e2612;
+      --note-line: #7a6326;
+      --note-text: #f1d68a;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111418;
+    --surface: #1a1e24;
+    --text: #e6e9ed;
+    --muted: #9aa3ad;
+    --line: #2c323a;
+    --accent: #6ea8e6;
+    --note-bg: #2e2612;
+    --note-line: #7a6326;
+    --note-text: #f1d68a;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
+  .how {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 24px; box-shadow: var(--shadow);
+  }
+  .how strong { display: block; margin-bottom: 4px; }
+  .how ol { margin: 6px 0 0; padding-left: 20px; }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
+  nav.toc a {
+    text-decoration: none; color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 0.9rem;
+  }
+  nav.toc a:hover { border-color: var(--accent); color: var(--accent); }
+  section.screen {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px; margin: 0 0 28px; box-shadow: var(--shadow); scroll-margin-top: 16px;
+  }
+  section.screen h2 { margin: 0 0 4px; font-size: 1.35rem; }
+  section.screen h2 .n { color: var(--muted); font-weight: 500; margin-right: 6px; }
+  .for { color: var(--muted); margin: 0 0 12px; }
+  .on { margin: 0 0 14px; padding-left: 20px; }
+  .on li { margin: 2px 0; }
+  .noticed {
+    background: var(--note-bg); border: 1px solid var(--note-line); color: var(--note-text);
+    border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; font-size: 0.95rem;
+  }
+  .noticed strong { display: block; margin-bottom: 2px; }
+  .noticed ul { margin: 4px 0 0; padding-left: 18px; }
+  figure { margin: 0 0 12px; }
+  figure img {
+    display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line);
+  }
+  figure.tall img { max-width: 820px; margin: 0 auto; }
+  figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+  figcaption a { color: var(--accent); }
+  .pair { display: grid; gap: 16px; }
+  footer { color: var(--muted); font-size: 0.9rem; margin-top: 32px; }
+  .bar {
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: var(--bg); padding: 10px 0; margin-bottom: 16px; border-bottom: 1px solid var(--line);
+  }
+  .bar .count { color: var(--muted); font-size: 0.9rem; margin-right: auto; }
+  button {
+    font: inherit; font-size: 0.9rem; cursor: pointer; border-radius: 8px; padding: 6px 12px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  button.link { border: none; background: none; color: var(--muted); padding: 2px 6px; }
+  .shot { position: relative; cursor: crosshair; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  figure.tall .shot { max-width: 820px; margin: 0 auto; }
+  .pin {
+    position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 50%;
+    background: var(--pin); color: var(--pin-text); font-size: 0.8rem; font-weight: 700;
+    display: grid; place-items: center; box-shadow: 0 0 0 3px var(--surface); cursor: pointer;
+  }
+  .notes { margin-top: 12px; display: grid; gap: 8px; }
+  .notes h3 { margin: 4px 0 0; font-size: 1rem; }
+  .note { display: flex; gap: 8px; align-items: flex-start; }
+  .note .tag {
+    flex: none; min-width: 26px; height: 26px; border-radius: 50%; background: var(--pin); color: var(--pin-text);
+    font-size: 0.8rem; font-weight: 700; display: grid; place-items: center; margin-top: 4px;
+  }
+  textarea {
+    width: 100%; min-height: 44px; resize: vertical; font: inherit; font-size: 0.95rem; padding: 8px 10px;
+    border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+  }
+  .hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
+  #out { display: none; margin-bottom: 16px; }
+  #out textarea { min-height: 220px; }
+  @media (max-width: 600px) {
+    .wrap { padding-top: 20px; }
+    h1 { font-size: 1.5rem; }
+    section.screen { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Offline Analyzer: every screen</h1>
+  <p class="lead">All 12 screens of the app as they are today (3 November 2026), plus the document
+    workspace with More options open and the Create a template window. Shown in the dark theme with
+    the demo library.</p>
+
+  <div class="how">
+    <strong>How to comment</strong>
+    <ol>
+      <li><b>On a spot:</b> click anywhere on a screenshot. A numbered pin appears there, with a box under the
+        picture to say what to change about it.</li>
+      <li><b>On the whole screen:</b> write in the "About this screen" box at the end of its section.</li>
+      <li><b>When you're done:</b> press <b>Save comments as a file</b> (or <b>Copy all comments</b>) at the top and
+        send it to me in the chat. Each pin goes with its place on the picture, so I know exactly what you mean.</li>
+    </ol>
+    Your comments stay in this browser while you work, even if you close the page. The yellow boxes are
+    problems I noticed while taking the screenshots.
+  </div>
+
+  <div class="bar">
+    <span class="count" id="count">No comments yet</span>
+    <button type="button" id="copy">Copy all comments</button>
+    <button type="button" class="primary" id="save">Save comments as a file</button>
+    <button type="button" class="link" id="clear">Clear all</button>
+  </div>
+  <div id="out"><p class="hint">Copy this and send it to me in the chat:</p><textarea id="outText" readonly></textarea></div>
+
+  <nav class="toc" aria-label="Screens">
+    <a href="#overview">1 Overview</a>
+    <a href="#documents">2 Documents</a>
+    <a href="#document-open">3 A document, opened</a>
+    <a href="#search">4 Search</a>
+    <a href="#import">5 Import</a>
+    <a href="#organize">6 Organize</a>
+    <a href="#export">7 Export</a>
+    <a href="#templates">8 Templates</a>
+    <a href="#workspace">9 Filling a document</a>
+    <a href="#more-options">10 More options</a>
+    <a href="#create-template">11 Create a template</a>
+    <a href="#entities">12 Entities</a>
+    <a href="#ask">13 Ask</a>
+    <a href="#settings">14 Settings &amp; health</a>
+  </nav>
+
+  <section class="screen" id="overview">
+    <h2><span class="n">1</span>Overview</h2>
+    <p class="for">The first screen: what is in the library, what needs attention, and what to do next.</p>
+    <ul class="on">
+      <li>"Start here": three steps (add documents, ask or search, fill a template), each with its button.</li>
+      <li>Needs review, Health, Last import.</li>
+      <li>By category, and Recent documents with their status.</li>
+      <li>Top right: Refresh, Search, Import documents.</li>
+    </ul>
+    <figure><div class="shot" data-src="screens/01-overview.png"><img src="screens/01-overview.png" alt="Overview screen" loading="lazy"></div><figcaption><a href="screens/01-overview.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="documents">
+    <h2><span class="n">2</span>Documents</h2>
+    <p class="for">Every document in the library, with filters; selecting one shows it on the right.</p>
+    <ul class="on">
+      <li>Filters: Type, Status, Date, Category; Clear filters; Select all.</li>
+      <li>Table: name, pages, status, modified.</li>
+      <li>Right side, when nothing is selected: an empty-state message.</li>
+    </ul>
+    <figure><div class="shot" data-src="screens/02-documents.png"><img src="screens/02-documents.png" alt="Documents screen" loading="lazy"></div><figcaption><a href="screens/02-documents.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="document-open">
+    <h2><span class="n">3</span>A document, opened</h2>
+    <p class="for">One document on the right of the Documents screen: its summary, its text page by page, and the people in it.</p>
+    <ul class="on">
+      <li>Name, path, type, pages, date; Open, Ask about it, More.</li>
+      <li>Tags (status, category, language); tabs Summary / Text / Entities.</li>
+      <li>Text tab: page arrows, OCR status, and "Click any word to change it".</li>
+    </ul>
+    <div class="noticed"><strong>Noticed</strong>
+      <ul><li>The rail's "Overview" item keeps a focus outline while another screen is open (also on Organize).</li></ul>
+    </div>
+    <figure><div class="shot" data-src="screens/03-document-open.png"><img src="screens/03-document-open.png" alt="A document opened in Documents" loading="lazy"></div><figcaption><a href="screens/03-document-open.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="search">
+    <h2><span class="n">4</span>Search</h2>
+    <p class="for">Find documents by words or by meaning, with filters; here searching "rent".</p>
+    <figure><div class="shot" data-src="screens/04-search.png"><img src="screens/04-search.png" alt="Search screen with results for rent" loading="lazy"></div><figcaption><a href="screens/04-search.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="import">
+    <h2><span class="n">5</span>Import</h2>
+    <p class="for">Bring files or a folder into the library; shows progress while files are read.</p>
+    <figure><div class="shot" data-src="screens/05-import.png"><img src="screens/05-import.png" alt="Import screen" loading="lazy"></div><figcaption><a href="screens/05-import.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="organize">
+    <h2><span class="n">6</span>Organize</h2>
+    <p class="for">A plan to file documents into folders by category and year. Nothing moves until you apply it.</p>
+    <ul class="on">
+      <li>Copy / Move; Copy 16 files; Undo last run; Done.</li>
+      <li>Table: file, where it goes, category, confidence; a guessed category is tinted and listed first.</li>
+      <li>Bottom: change the selected row's category.</li>
+    </ul>
+    <figure><div class="shot" data-src="screens/06-organize.png"><img src="screens/06-organize.png" alt="Organize screen" loading="lazy"></div><figcaption><a href="screens/06-organize.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="export">
+    <h2><span class="n">7</span>Export</h2>
+    <p class="for">Save the library's data (summaries, text, people) as CSV, JSONL, text or a SQLite copy.</p>
+    <figure><div class="shot" data-src="screens/07-export.png"><img src="screens/07-export.png" alt="Export screen" loading="lazy"></div><figcaption><a href="screens/07-export.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="templates">
+    <h2><span class="n">8</span>Templates</h2>
+    <p class="for">The template library, and the documents started from each template.</p>
+    <ul class="on">
+      <li>Template list with categories; right-click a template for: Start a document, New version, Duplicate, Extract as a template, Fill from a list, Archive, Delete.</li>
+      <li>Create with the model (top right).</li>
+    </ul>
+    <figure><div class="shot" data-src="screens/08-templates.png"><img src="screens/08-templates.png" alt="Templates screen" loading="lazy"></div><figcaption><a href="screens/08-templates.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="workspace">
+    <h2><span class="n">9</span>Filling a document</h2>
+    <p class="for">One document being filled from a template ("My CV"): the guide asks one question at a time, the values fill in on the right.</p>
+    <ul class="on">
+      <li>Top: Approve → Generate → Preview → Download, then More options.</li>
+      <li>Step card: where the document is and what to do next.</li>
+      <li>Your information: Add files, paste text, Read my files, Write the rest for me, saved details.</li>
+      <li>Conversation with the guide: question N of M, Skip, What should I write?, Go back, Stop guiding.</li>
+      <li>Right: the fields and their status, edit one value, Things to check.</li>
+    </ul>
+    <div class="noticed"><strong>Noticed</strong>
+      <ul>
+        <li>The grey "The assistant is not available …" notice sits between cards, outside any card, as a long line.</li>
+        <li>The screen is taller than the window; the whole page is shown in the second picture.</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <figure><div class="shot" data-src="screens/09-document-workspace.png"><img src="screens/09-document-workspace.png" alt="Document workspace as it first appears" loading="lazy"></div><figcaption><a href="screens/09-document-workspace.png" target="_blank">Open full size</a> &middot; As it first appears in the window.</figcaption></figure>
+      <figure><div class="shot" data-src="screens/09b-document-workspace-whole-page.png"><img src="screens/09b-document-workspace-whole-page.png" alt="Document workspace, whole page" loading="lazy"></div><figcaption><a href="screens/09b-document-workspace-whole-page.png" target="_blank">Open full size</a> &middot; The whole page.</figcaption></figure>
+    </div>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="more-options">
+    <h2><span class="n">10</span>Filling a document: More options open</h2>
+    <p class="for">What More options adds to the same screen.</p>
+    <ul class="on">
+      <li>A row with "Use my house style" and "Delete this document".</li>
+      <li>Versions: compare, delete, rename, restore, undo restore.</li>
+      <li>Lock (next to Save under the fields), and Suggestions: suggest improvements, accept, dismiss.</li>
+    </ul>
+    <div class="noticed"><strong>Noticed</strong>
+      <ul><li>The "Use my house style" check box shows no box in the dark theme, only its words.</li></ul>
+    </div>
+    <figure><div class="shot" data-src="screens/10-document-more-options-whole-page.png"><img src="screens/10-document-more-options-whole-page.png" alt="Document workspace with More options open, whole page" loading="lazy"></div><figcaption><a href="screens/10-document-more-options-whole-page.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="create-template">
+    <h2><span class="n">11</span>Create a template</h2>
+    <p class="for">A window opened from Templates → Create with the model: describe a template, watch it drawn, ask for changes, then save or extract it.</p>
+    <ul class="on">
+      <li>Top: the description and Draft it.</li>
+      <li>Preview and Real pages tabs; "Your changes" list on the right.</li>
+      <li>Bottom: the change box, Change it, Extract as a template, Save to the library.</li>
+    </ul>
+    <div class="noticed"><strong>Noticed</strong>
+      <ul><li>In the dark theme the preview's labels ("Project title:", "University:" …) are dark text on a dark background.</li></ul>
+    </div>
+    <figure><div class="shot" data-src="screens/11-create-a-template.png"><img src="screens/11-create-a-template.png" alt="Create a template window" loading="lazy"></div><figcaption><a href="screens/11-create-a-template.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="entities">
+    <h2><span class="n">12</span>Entities</h2>
+    <p class="for">The people, organisations, places and dates found across the documents, with where each appears.</p>
+    <figure><div class="shot" data-src="screens/12-entities.png"><img src="screens/12-entities.png" alt="Entities screen" loading="lazy"></div><figcaption><a href="screens/12-entities.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="ask">
+    <h2><span class="n">13</span>Ask</h2>
+    <p class="for">Chat with your documents: answers cite the pages they came from.</p>
+    <ul class="on">
+      <li>Scope (all documents, a category, one document); Rename; New chat.</li>
+      <li>Saved chats on the left, each with ×; the conversation on the right with source links and thumbs.</li>
+      <li>Bottom: attach a file to this message (paperclip), the question box, Ask.</li>
+    </ul>
+    <div class="noticed"><strong>Noticed</strong>
+      <ul><li>The odd start of this answer ("…docx" category="Minutes" …) comes from the demo's stand-in model, not your real one.</li></ul>
+    </div>
+    <figure><div class="shot" data-src="screens/13-ask.png"><img src="screens/13-ask.png" alt="Ask screen with an answer" loading="lazy"></div><figcaption><a href="screens/13-ask.png" target="_blank">Open full size</a></figcaption></figure>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <section class="screen" id="settings">
+    <h2><span class="n">14</span>Settings &amp; health</h2>
+    <p class="for">What this computer has and is missing, and the app's preferences.</p>
+    <ul class="on">
+      <li>Health checks: each model, OCR, chat, Neo4j, data folder, network, with Check again.</li>
+      <li>Preferences: summary language, GPU, OCR languages, data folder, theme, interface language.</li>
+      <li>What answers record; Your saved details; Your house style (with a sample and Restyle a Word file).</li>
+    </ul>
+    <div class="noticed"><strong>Noticed</strong>
+      <ul>
+        <li>In the dark theme the house-style sample at the bottom is dark text on a dark background.</li>
+        <li>It is one long scrolling page of five cards; the whole page is the second picture.</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <figure><div class="shot" data-src="screens/14-settings.png"><img src="screens/14-settings.png" alt="Settings and health as it first appears" loading="lazy"></div><figcaption><a href="screens/14-settings.png" target="_blank">Open full size</a> &middot; As it first appears in the window.</figcaption></figure>
+      <figure class="tall"><div class="shot" data-src="screens/14b-settings-whole-page.png"><img src="screens/14b-settings-whole-page.png" alt="Settings and health, whole page" loading="lazy"></div><figcaption><a href="screens/14b-settings-whole-page.png" target="_blank">Open full size</a> &middot; The whole page.</figcaption></figure>
+    </div>
+    <div class="notes"><h3>Your comments</h3><div class="pins"></div>
+      <label class="hint">About this screen</label><textarea class="general" placeholder="Anything about this screen as a whole: what to remove, add, move, rename ..."></textarea></div>
+  </section>
+
+  <footer>Screenshots taken from the app on 3 November 2026, dark theme, demo library. A light-theme or Arabic set can be added on request.</footer>
+</div>
+<script>
+(() => {
+  const KEY = "ui-review-comments-v1";
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} count(); };
+  const sections = [...document.querySelectorAll("section.screen")];
+  const nameOf = (sec) => sec.querySelector("h2").innerText.replace(/\s+/g, " ").trim();
+  const forSec = (id) => (state[id] = state[id] || { pins: [], general: "" });
+
+  function draw(sec) {
+    const data = forSec(sec.id);
+    sec.querySelectorAll(".pin").forEach((p) => p.remove());
+    const list = sec.querySelector(".pins");
+    list.innerHTML = "";
+    data.pins.forEach((pin, i) => {
+      const shot = sec.querySelector(`.shot[data-src="${pin.src}"]`);
+      if (shot) {
+        const dot = document.createElement("div");
+        dot.className = "pin";
+        dot.textContent = i + 1;
+        dot.style.left = pin.x + "%";
+        dot.style.top = pin.y + "%";
+        dot.title = pin.text || "Pin " + (i + 1);
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          list.querySelectorAll("textarea")[i].focus();
+        });
+        shot.appendChild(dot);
+      }
+      const row = document.createElement("div");
+      row.className = "note";
+      row.innerHTML =
+        '<span class="tag">' + (i + 1) + '</span>' +
+        '<textarea placeholder="What should change here?"></textarea>' +
+        '<button type="button" class="link" title="Remove this pin">Remove</button>';
+      const box = row.querySelector("textarea");
+      box.value = pin.text || "";
+      box.addEventListener("input", () => { pin.text = box.value; keep(); });
+      row.querySelector("button").addEventListener("click", () => {
+        data.pins.splice(i, 1);
+        keep();
+        draw(sec);
+      });
+      list.appendChild(row);
+    });
+  }
+
+  sections.forEach((sec) => {
+    const data = forSec(sec.id);
+    sec.querySelectorAll(".shot").forEach((shot) => {
+      shot.addEventListener("click", (e) => {
+        const r = shot.getBoundingClientRect();
+        const x = Math.round(((e.clientX - r.left) / r.width) * 1000) / 10;
+        const y = Math.round(((e.clientY - r.top) / r.height) * 1000) / 10;
+        data.pins.push({ src: shot.dataset.src, x, y, text: "" });
+        keep();
+        draw(sec);
+        const boxes = sec.querySelectorAll(".pins textarea");
+        boxes[boxes.length - 1].focus();
+      });
+    });
+    const general = sec.querySelector("textarea.general");
+    general.value = data.general || "";
+    general.addEventListener("input", () => { data.general = general.value; keep(); });
+    draw(sec);
+  });
+
+  function text() {
+    const lines = ["# Comments on the app's screens", ""];
+    sections.forEach((sec) => {
+      const data = forSec(sec.id);
+      const pins = data.pins.filter((p) => (p.text || "").trim());
+      if (!pins.length && !(data.general || "").trim()) return;
+      lines.push("## " + nameOf(sec));
+      if ((data.general || "").trim()) lines.push("- About this screen: " + data.general.trim());
+      data.pins.forEach((p, i) => {
+        if ((p.text || "").trim()) {
+          lines.push("- Pin " + (i + 1) + " on " + p.src.split("/").pop() + " at " + p.x +
+            "% across, " + p.y + "% down: " + p.text.trim());
+        }
+      });
+      lines.push("");
+    });
+    return lines.length > 2 ? lines.join("\n") : "";
+  }
+
+  function count() {
+    let n = 0;
+    sections.forEach((sec) => {
+      const d = forSec(sec.id);
+      n += d.pins.filter((p) => (p.text || "").trim()).length + ((d.general || "").trim() ? 1 : 0);
+    });
+    document.getElementById("count").textContent =
+      n ? n + " comment" + (n === 1 ? "" : "s") + " so far" : "No comments yet";
+  }
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    const t = text() || "(no comments yet)";
+    const out = document.getElementById("out");
+    const area = document.getElementById("outText");
+    area.value = t;
+    out.style.display = "block";
+    area.select();
+    try {
+      await navigator.clipboard.writeText(t);
+      document.getElementById("copy").textContent = "Copied";
+    } catch (e) {}
+  });
+  document.getElementById("save").addEventListener("click", () => {
+    const blob = new Blob([text() || "(no comments yet)"], { type: "text/markdown" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ui-review-comments.md";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+  document.getElementById("clear").addEventListener("click", () => {
+    if (!confirm("Remove every comment and pin on this page?")) return;
+    state = {};
+    keep();
+    sections.forEach(draw);
+    sections.forEach((s) => (s.querySelector("textarea.general").value = ""));
+  });
+  count();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+{
+ "schema_version": 1,
+ "role": "template",
+ "doc_type": "academic_article",
+ "name": "مقال علمي",
+ "language": "ar",
+ "format": "docx",
+ "header": {
+  "title": "{{paper_title}}",
+  "subtitle": "{{authors}}",
+  "details": [
+   "{{affiliation}}",
+   "المؤلف المراسل: {{email}}"
+  ]
+ },
+ "sections": [
+  {
+   "id": "abstract",
+   "title": "الملخص",
+   "kind": "text",
+   "paragraphs": [
+    "{{abstract}}",
+    "**الكلمات المفتاحية:** {{keywords}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": 15.0,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "introduction",
+   "title": "المقدمة",
+   "kind": "text",
+   "paragraphs": [
+    "{{introduction}}",
+    "{{study_aim}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "literature_review",
+   "title": "الإطار النظري والدراسات السابقة",
+   "kind": "text",
+   "paragraphs": [
+    "{{literature_review}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "methods",
+   "title": "المنهجية",
+   "kind": "text",
+   "paragraphs": [
+    "**تصميم الدراسة:** {{study_design}}",
+    "**العينة والبيانات:** {{participants}}",
+    "**الأدوات والإجراءات:** {{instruments}}",
+    "**تحليل البيانات:** {{data_analysis}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "results",
+   "title": "النتائج",
+   "kind": "text",
+   "paragraphs": [
+    "{{results}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "results_caption",
+   "title": "عنوان الجدول",
+   "kind": "text",
+   "paragraphs": [
+    "**جدول (1):** {{results_table_caption}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": 15.0,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": 6.0,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "results_table",
+   "title": "جدول النتائج",
+   "kind": "table",
+   "paragraphs": [],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": {
+    "columns": [
+     "المتغير / المقياس",
+     "النتيجة",
+     "ملاحظات"
+    ],
+    "rows": [
+     [
+      "{{result_rows.measure}}",
+      "{{result_rows.result}}",
+      "{{result_rows.notes}}"
+     ]
+    ],
+    "total_row": false
+   },
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": true,
+   "inline": false,
+   "repeat": "result_rows",
+   "charts": []
+  },
+  {
+   "id": "discussion",
+   "title": "المناقشة",
+   "kind": "text",
+   "paragraphs": [
+    "{{discussion}}",
+    "{{limitations}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "conclusion",
+   "title": "الخاتمة",
+   "kind": "text",
+   "paragraphs": [
+    "{{conclusion}}"
+   ],
+   "items": [],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": null,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": "justify",
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": null,
+   "charts": []
+  },
+  {
+   "id": "references",
+   "title": "المراجع",
+   "kind": "list",
+   "paragraphs": [],
+   "items": [
+    "{{references}}"
+   ],
+   "entries": [],
+   "pairs": [],
+   "table": null,
+   "signers": [],
+   "column": "main",
+   "style": {
+    "size": 15.0,
+    "font": null,
+    "bold": null,
+    "italic": null,
+    "align": null,
+    "space_before": null,
+    "color": null
+   },
+   "hide_title": false,
+   "inline": false,
+   "repeat": "references",
+   "charts": []
+  }
+ ],
+ "typography": {
+  "body_font": "Traditional Arabic",
+  "heading_font": null,
+  "body_size": 16.0,
+  "heading_size": 20.0,
+  "title_size": 28.0,
+  "line_height": 1.0,
+  "paragraph_spacing": 6.0,
+  "section_spacing": 12.0,
+  "align": "right",
+  "title_align": "center",
+  "heading_bold": true,
+  "heading_italic": false,
+  "heading_upper": false,
+  "body_bold": false,
+  "body_italic": false,
+  "title_bold": true,
+  "bullet": "square",
+  "dividers": false,
+  "compact_entries": false,
+  "accent": "#1F2D4D",
+  "text_color": null,
+  "table_header_color": "#E4E8EE"
+ },
+ "layout": {
+  "page_size": "A4",
+  "orientation": "portrait",
+  "margin_top": 2.5,
+  "margin_bottom": 2.5,
+  "margin_left": 2.5,
+  "margin_right": 2.5,
+  "columns": 1,
+  "side_width": 0.33,
+  "side": "left"
+ },
+ "page_target": null,
+ "formats": [
+  {
+   "target": "document",
+   "name": "",
+   "prop": "page_numbers",
+   "value": "bottom center"
+  }
+ ],
+ "source_template": "academic_article",
+ "fill": null,
+ "hints": {
+  "paper_title": "write: the paper's title as given; if none is given, a precise academic title (under 20 words) from the study described",
+  "authors": "the authors' full names, in order, separated by commas",
+  "affiliation": "the authors' department and institution, as given",
+  "email": "the corresponding author's email address",
+  "abstract": "write: the abstract in 4 sentences: background, method, main results (figures exactly as given) and conclusion; no figures, names or claims that were not given",
+  "keywords": "write: 4-6 keywords from the study's topic and method, separated by commas",
+  "introduction": "write: the research context and why the topic matters, 3-4 sentences, from the facts given; no figures, names or claims that were not given",
+  "study_aim": "write: the aim of the study and the question(s) it answers, 1-2 sentences",
+  "literature_review": "write: what the earlier studies named in the sources found and the gap this study fills, 3-4 sentences; cite only authors and studies given, never invent one",
+  "study_design": "write: the study design, 1-2 sentences, as given",
+  "participants": "write: the participants, sample or data set and how it was chosen, sizes only as given, 1-2 sentences",
+  "instruments": "write: the instruments, materials and procedure, 1-2 sentences, as given",
+  "data_analysis": "write: the analysis methods and software, 1-2 sentences, as given",
+  "results": "write: the main findings, 3-4 sentences, figures exactly as given; no interpretation here",
+  "results_table_caption": "write: a one-line caption for the results table saying what it shows; null when no results are given for the table",
+  "result_rows": "the results table: one row per measure or finding, values exactly as given",
+  "result_rows.measure": "what was measured: the variable, item or group",
+  "result_rows.result": "the value or finding, exactly as given (e.g. 64%, M = 3.2, p < .05)",
+  "result_rows.notes": "a short note on that result, as given; else null",
+  "discussion": "write: what the results mean and how they relate to the earlier studies given, 3-4 sentences; no new figures",
+  "limitations": "write: the study's limitations, 1-2 sentences, from the facts given; null if none are given",
+  "conclusion": "write: the main conclusion and its implications or recommendations, 2-3 sentences",
+  "references": "one reference per item, exactly as given (authors, year, title, source); never invent or complete a reference"
+ }
+}
